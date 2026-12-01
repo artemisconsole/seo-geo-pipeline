@@ -1,743 +1,2738 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
 <head>
-<meta charset="utf-8">
-<title>SEO/GEO Pipeline</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Heads On Pillows SEO/GEO pipeline — P01 Onboarding → P02 Access & Tracking → P03 Research → P04 Plan → P04′ Tracking Setup → P05 Audit & Quick-Win → P06 Execution → P07 Monitor → P08 Convert & Grow. Each stage shows owner, gate and where Claude helps.">
-<link rel="canonical" href="./pipeline-board.html">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<style>
-  :root{
-    --bg:#f3f4f2; --panel:#ffffff; --panel-2:#fafaf8; --ink:#24262b; --ink-2:#565a63; --ink-3:#8a8e97;
-    --line:#e3e4e0; --line-2:#d2d4cf;
-    --blue-bg:#e6f1fb; --blue-ink:#0c447c; --blue-ln:#378add;
-    --purple-bg:#eeedfe; --purple-ink:#3c3489; --purple-ln:#7f77dd;
-    --green-bg:#eaf3de; --green-ink:#27500a; --green-ln:#639922;
-    --amber-bg:#faeeda; --amber-ink:#633806; --amber-ln:#ba7517;
-    --teal-bg:#e1f5ee; --teal-ink:#085041; --teal-ln:#1d9e75;
-    --pink-bg:#fbeaf0; --pink-ink:#72243e; --pink-ln:#d4537e;
-    --violet-bg:#efeafe; --violet-ink:#4b2e86; --violet-ln:#8b63d4;
-    --coral-bg:#faece7; --coral-ink:#712b13; --coral-ln:#d85a30;
-    --gold:#f6c343; --gold-ink:#5a3d00; --gold-edge:#b8860b;
-    --radius:12px; --r-sm:8px;
-    --sans:"Inter",system-ui,sans-serif; --disp:"Space Grotesk",var(--sans);
-  }
-  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-    --bg:#15171a; --panel:#1e2024; --panel-2:#23262b; --ink:#e7e8e4; --ink-2:#aab0b8; --ink-3:#7c818b;
-    --line:#2e3238; --line-2:#3a3f46;
-    --blue-bg:#13314e; --blue-ink:#9fc6f2; --blue-ln:#4f93d8;
-    --purple-bg:#2a2555; --purple-ink:#c3bdf2; --purple-ln:#8d85e0;
-    --green-bg:#223616; --green-ink:#bcdd92; --green-ln:#79ad3f;
-    --amber-bg:#3e2c10; --amber-ink:#f3c683; --amber-ln:#c98f33;
-    --teal-bg:#0f352c; --teal-ink:#8fe0c6; --teal-ln:#2fab82;
-    --pink-bg:#3c1b28; --pink-ink:#eda9c0; --pink-ln:#d4679a;
-    --violet-bg:#2c2152; --violet-ink:#cbb8f2; --violet-ln:#9b79da;
-    --coral-bg:#3a1d12; --coral-ink:#e8a98f; --coral-ln:#d8713f;
-    --gold:#caa032; --gold-ink:#ffe9b0; --gold-edge:#e0b84a;
-    color-scheme:dark;
-  }}
-  :root[data-theme="dark"]{
-    --bg:#15171a; --panel:#1e2024; --panel-2:#23262b; --ink:#e7e8e4; --ink-2:#aab0b8; --ink-3:#7c818b;
-    --line:#2e3238; --line-2:#3a3f46;
-    --blue-bg:#13314e; --blue-ink:#9fc6f2; --blue-ln:#4f93d8;
-    --purple-bg:#2a2555; --purple-ink:#c3bdf2; --purple-ln:#8d85e0;
-    --green-bg:#223616; --green-ink:#bcdd92; --green-ln:#79ad3f;
-    --amber-bg:#3e2c10; --amber-ink:#f3c683; --amber-ln:#c98f33;
-    --teal-bg:#0f352c; --teal-ink:#8fe0c6; --teal-ln:#2fab82;
-    --pink-bg:#3c1b28; --pink-ink:#eda9c0; --pink-ln:#d4679a;
-    --violet-bg:#2c2152; --violet-ink:#cbb8f2; --violet-ln:#9b79da;
-    --coral-bg:#3a1d12; --coral-ink:#e8a98f; --coral-ln:#d8713f;
-    --gold:#caa032; --gold-ink:#ffe9b0; --gold-edge:#e0b84a;
-    color-scheme:dark;
-  }
-  *{box-sizing:border-box}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;margin:0}
-  .wrap{max-width:1320px;margin:0 auto;padding-block:28px 56px;
-    padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-  h1{font-family:var(--disp);font-weight:700;font-size:clamp(26px,4.4vw,40px);letter-spacing:-.02em;margin:0;text-wrap:balance}
-  .sub{color:var(--ink-2);margin:6px 0 0;max-width:80ch;font-size:14px}
-  h2{font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0}
-  a{color:var(--blue-ln)}
-  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--panel-2);padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
-  .ic{width:15px;height:15px;display:inline-block;vertical-align:-2px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heads on Pillows — SEO/GEO project pipeline</title>
+  <meta name="description" content="Heads on Pillows SEO/GEO project pipeline — interactive flowchart and timeline. P01 Onboarding through P08, with owners, inputs/outputs, gates and the Claude AI-support tag." />
+  <link rel="canonical" href="./pipeline-board.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== HEADS ON PILLOWS DESIGN TOKENS ==================== */
+    /* Poppins is loaded from Google Fonts (link in <head>). Local woff2 @font-face
+       declarations were removed so the brand font renders on GitHub Pages without
+       bundling the font files. Drop Poppins-*.woff2 into docs/fonts/ to self-host. */
 
-  .nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-  .nav a{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;text-decoration:none;
-    background:var(--panel);border:1px solid var(--line-2);border-radius:999px;padding:6px 13px;color:var(--ink-2)}
-  .nav a:hover{border-color:var(--blue-ln);color:var(--ink)}
-  .nav a.here{background:var(--blue-bg);border-color:var(--blue-ln);color:var(--blue-ink)}
+    :root, [data-theme="light"] {
+      --brand: #2e18cb;
+      --white: #ffffff;
+      --gradient-start: #2e17ca;
+      --gradient-end: #8411eb;
+      --surface: var(--white);
+      --surface-tint: #f4f2fd;
+      --ink: #111111;
+      --ink-muted: #5a5870;
+      --emphasis: var(--brand);
+      --on-emphasis: var(--white);
+      --on-brand: var(--white);
+      --border: #e3e0f5;
+      --focus-ring: var(--emphasis);
 
-  .parthd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:40px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
-  .parthd .note{font-size:12.5px;color:var(--ink-3)}
-  .seclabel{margin-top:18px;font-family:var(--disp);font-weight:600;font-size:13px;color:var(--ink-2)}
-  .seclabel span{font-weight:400;color:var(--ink-3)}
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
 
-  /* legends */
-  .legends{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-  .legend{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
-  .legend h3{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
-  .rolewrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  .chip{display:inline-flex;align-items:center;font-size:11px;font-weight:600;border-radius:999px;padding:3px 10px}
-  .c-ampm{background:var(--green-bg);color:var(--green-ink)} .c-sen{background:var(--violet-bg);color:var(--violet-ink)}
-  .c-pic{background:var(--blue-bg);color:var(--blue-ink)} .c-l{background:var(--amber-bg);color:var(--amber-ink)}
-  .c-dev{background:var(--teal-bg);color:var(--teal-ink)} .c-client{background:var(--coral-bg);color:var(--coral-ink)}
-  .legend p{font-size:11px;color:var(--ink-3);margin:2px 0 0;line-height:1.5}
-  .legend p b{color:var(--ink-2)}
-  .legitem{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);margin:5px 0}
-  .legitem b{color:var(--ink);font-weight:600}
-  .states{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink-3)}
-  .states span{display:inline-flex;align-items:center;gap:6px}
-  .dotc{width:9px;height:9px;border-radius:3px;display:inline-block}
-  .dotc.on{background:var(--green-ln)} .dotc.part{background:var(--amber-ln)} .dotc.off{background:var(--line-2)}
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
 
-  /* capability chips */
-  .caps{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px;align-items:center}
-  .cap{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:7px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink-3)}
-  .cap .ic{width:12px;height:12px}
-  .cap.on{background:var(--green-bg);border-color:var(--green-ln);color:var(--green-ink)}
-  .cap.part{background:var(--amber-bg);border-color:var(--amber-ln);color:var(--amber-ink);border-style:dashed}
-  .cap.off{opacity:.5}
+      --brand-gradient: linear-gradient(135deg, #2e17ca 0%, #8411eb 100%);
+      --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  .ptr{margin-top:12px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:var(--violet-bg);border:1px solid var(--violet-ln);border-radius:var(--radius);padding:11px 15px;font-size:12.5px;color:var(--violet-ink)}
-  .ptr a{color:var(--violet-ink);font-weight:600}
+      /* Accessible semantic accents (>= 4.5:1 contrast on light surfaces) */
+      --alert-ink: #9f1239;
+      --alert-bg: #fff1f2;
+      --alert-bd: #fda4af;
+      --ok-ink: #065f46;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #a7f3d0;
+    }
 
-  /* track + stages */
-  .track{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:16px 2px 8px;scrollbar-width:thin}
-  .start{flex:0 0 auto;align-self:center;font-family:var(--disp);font-weight:600;font-size:12px;color:var(--ink-3);text-align:center;line-height:1.3;padding:0 4px}
-  .cv{flex:0 0 auto;align-self:center;width:40px;height:34px;color:var(--line-2)}
-  .cv.lg{width:52px}
-  .stage{flex:0 0 258px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ln,var(--ink-3));border-radius:var(--radius);padding:0;display:flex;flex-direction:column}
-  .stage.wide{flex-basis:320px}
-  .edge-blue{--ln:var(--blue-ln)} .edge-purple{--ln:var(--purple-ln)} .edge-green{--ln:var(--green-ln)} .edge-amber{--ln:var(--amber-ln)}
-  .stage-hd{padding:11px 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .stage-hd .code{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--ink)}
-  .when{font-size:9.5px;font-weight:600;color:var(--ink-3);background:var(--panel-2);border:1px solid var(--line-2);border-radius:999px;padding:2px 8px;white-space:nowrap;flex:0 0 auto}
-  .stage-bd{padding:0 14px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
-  .kv{display:grid;grid-template-columns:50px 1fr;gap:8px;font-size:12px}
-  .kv .k{color:var(--ink-3);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;padding-top:1px}
-  .kv .v{color:var(--ink-2)}
-  .note-list{margin:0;padding-left:15px} .note-list li{font-size:11px;color:var(--ink-2);margin:3px 0}
-  .divline{height:1px;background:var(--line);margin:2px 0}
-  .gate{font-size:11px;color:var(--ink-2);background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:6px 9px;display:flex;flex-direction:column;gap:3px}
-  .gate .g{display:flex;gap:6px;align-items:baseline}
-  .gate .y{color:var(--green-ln);font-weight:700;flex:0 0 auto} .gate .n{color:var(--coral-ln);font-weight:700;flex:0 0 auto}
-  .subflow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px}
-  .sstep{background:var(--panel-2);border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;font-size:11px;line-height:1.25;display:flex;flex-direction:column;min-width:0}
-  .sstep b{font-weight:600;color:var(--ink);font-size:11.5px}
-  .sstep span{color:var(--ink-3);font-size:10px}
-  .sstep.ai{background:var(--green-bg);border-color:var(--green-ln)} .sstep.ai b{color:var(--green-ink)}
-  .sstep.no{background:var(--panel-2);border-style:dashed}
-  .mini-arrow{color:var(--ink-3);font-size:11px}
-  .wip{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.06em;border-radius:5px;padding:2px 7px;background:var(--amber-bg);color:var(--amber-ink);border:1px dashed var(--amber-ln)}
+    [data-theme="blue"] {
+      --surface: var(--brand);
+      --surface-tint: rgba(255, 255, 255, 0.12);
+      --ink: var(--white);
+      --ink-muted: #d6d2f6;
+      --emphasis: var(--white);
+      --on-emphasis: var(--brand);
+      --on-brand: var(--white);
+      --border: rgba(255, 255, 255, 0.25);
+      --focus-ring: var(--emphasis);
+    }
 
-  /* generic band */
-  .band{margin:22px 0 6px;border-radius:16px;padding:16px 18px}
-  .band.gold{background:linear-gradient(180deg,var(--amber-bg),var(--panel));border:1px solid var(--gold-edge);box-shadow:0 1px 0 var(--gold) inset}
-  .band.teal{background:linear-gradient(180deg,var(--teal-bg),var(--panel));border:1px solid var(--teal-ln)}
-  .band.plain{background:var(--panel);border:1px solid var(--line)}
-  .band-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-  .newpill{font-family:var(--disp);font-weight:700;font-size:10px;letter-spacing:.1em;border-radius:6px;padding:3px 8px}
-  .newpill.g{background:var(--gold);color:var(--gold-ink)} .newpill.t{background:var(--teal-ln);color:#fff} .newpill.b{background:var(--blue-ln);color:#fff}
-  .star{font-family:var(--disp);font-weight:700;font-size:17px;color:var(--ink)}
-  .band-sub{flex:1 1 300px;font-size:12px;color:var(--ink-2);min-width:220px}
-  .band-bd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
-  .col h4{margin:0 0 7px;font-size:12.5px;font-family:var(--disp);color:var(--ink)}
-  .tagq,.tags{font-size:10px;font-weight:700;letter-spacing:.05em;border-radius:5px;padding:2px 6px;margin-right:6px}
-  .tagq{background:var(--green-bg);color:var(--green-ink)} .tags{background:var(--blue-bg);color:var(--blue-ink)}
-  .items{margin:0;padding-left:16px} .items li{font-size:12px;color:var(--ink-2);margin:3px 0}
-  .col+.col{border-left:1px solid var(--line);padding-left:16px}
-  .band-ft{margin-top:12px;padding-top:10px;border-top:1px dashed var(--gold-edge)}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* three-output grid (P03) */
-  .outs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-  .ocard{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--oc,var(--ink-3));border-radius:var(--r-sm);padding:12px 14px}
-  .ocard.o1{--oc:var(--violet-ln)} .ocard.o2{--oc:var(--green-ln)} .ocard.o3{--oc:var(--blue-ln)}
-  .ocard h4{margin:0 0 3px;font-size:13px;font-family:var(--disp);color:var(--ink)}
-  .ocard .req{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--coral-ln)}
-  .ocard p{font-size:11px;color:var(--ink-2);margin:6px 0 0;line-height:1.5}
+    body {
+      font-family: var(--font-sans);
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* attribute tiers */
-  .attr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-  .atier{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;border-top:3px solid var(--at,var(--ink-3))}
-  .atier.unique{--at:var(--violet-ln)} .atier.rare{--at:var(--blue-ln)} .atier.root{--at:var(--ink-3)}
-  .atier .an{font-family:var(--disp);font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;justify-content:space-between}
-  .atier .meter{font-size:10px;font-weight:700;border-radius:5px;padding:1px 7px}
-  .atier.unique .meter{background:var(--violet-bg);color:var(--violet-ink)} .atier.rare .meter{background:var(--blue-bg);color:var(--blue-ink)} .atier.root .meter{background:var(--panel-2);color:var(--ink-3);border:1px solid var(--line-2)}
-  .atier p{font-size:11.5px;color:var(--ink-2);margin:6px 0 0}
-  .attr-out{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;font-size:12px;color:var(--ink-2)}
-  .attr-out b{color:var(--ink)}
+    button, input, select, textarea {
+      font-family: var(--font-sans);
+    }
 
-  .flow-gate{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .flow-gate .st{background:var(--panel);border:1px solid var(--line-2);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
-  .flow-gate .ar{color:var(--ink-3)}
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
 
-  /* lanes */
-  .lanes{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-  .lane{display:grid;grid-template-columns:200px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ll,var(--ink-3));border-radius:var(--radius);padding:13px 15px}
-  .lane.l-tech{--ll:var(--purple-ln)} .lane.l-onpage{--ll:var(--blue-ln)} .lane.l-content{--ll:var(--green-ln)} .lane.l-off{--ll:var(--amber-ln)}
-  .lane-hd{font-family:var(--disp);font-weight:600;font-size:14px;color:var(--ink);display:flex;flex-direction:column;gap:5px}
-  .lane-hd .mut{font-weight:400;font-size:11px;color:var(--ink-3)}
-  .lane-hd .own{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
-  .lane-right{display:flex;flex-direction:column;gap:6px;min-width:0}
-  .lane-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-  .lane-steps .sstep{flex-direction:row;align-items:center;gap:6px;padding:5px 9px;font-size:11.5px;color:var(--ink-2)}
-  .lane-steps .sstep .d{width:7px;height:7px;border-radius:50%;background:var(--line-2);flex:0 0 auto}
-  .lane-steps .sstep .d.ai{background:var(--green-ln)}
-  .lane-steps .sstep .d.need{background:var(--amber-ln)}
-  .lane-steps .sstep em{font-style:normal;font-size:9px;color:var(--ink-3);font-weight:600}
-  .lane-note{font-size:11px;color:var(--ink-3)}
-  .lane-gate{font-size:10.5px;color:var(--ink-2);margin-top:2px}
-  .lane-gate b{color:var(--ink)}
+    .hop-gradient-text {
+      background-image: var(--brand-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
 
-  /* tracking stack */
-  .tstack{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-  .tcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 13px}
-  .tcard .tn{font-weight:600;font-size:12.5px;color:var(--ink)}
-  .tcard .tr{font-size:11px;color:var(--ink-2);margin-top:4px}
-  .tcard .tt{display:inline-block;margin-top:8px;font-size:9px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:5px;padding:2px 6px;background:var(--panel-2);border:1px solid var(--line-2);color:var(--ink-3)}
-  .tcard.conn .tt{background:var(--blue-bg);border-color:var(--blue-ln);color:var(--blue-ink)}
-  .tcard.ext .tt{background:var(--coral-bg);border-color:var(--coral-ln);color:var(--coral-ink)}
+    .hop-arrow {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      display: inline-block;
+    }
 
-  /* monitor areas */
-  .mon{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
-  .mcard{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--mc,var(--ink-3));border-radius:var(--r-sm);padding:12px 13px}
-  .mcard.m1{--mc:var(--blue-ln)} .mcard.m2{--mc:var(--purple-ln)} .mcard.m3{--mc:var(--green-ln)} .mcard.m4{--mc:var(--teal-ln)} .mcard.m5{--mc:var(--coral-ln)}
-  .mcard h4{margin:0 0 6px;font-size:12.5px;font-family:var(--disp);color:var(--ink)}
-  .mcard .mw{font-size:11px;color:var(--ink-2);margin:0 0 8px}
-  .branch{font-size:10.5px;color:var(--ink-2);background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:5px 7px;margin:4px 0}
-  .branch b{color:var(--ink)} .branch .ar{color:var(--coral-ln);font-weight:700}
-  .mtag{display:inline-block;font-size:8.5px;font-weight:700;border-radius:4px;padding:1px 5px;margin-top:6px}
-  .mtag.ai{background:var(--green-bg);color:var(--green-ink)} .mtag.part{background:var(--amber-bg);color:var(--amber-ink)}
+    /* ==================== TOP NAVIGATION BAR ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-3) var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
 
-  /* reports */
-  .reports{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
-  .rcard{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ln,var(--ink-3));border-radius:var(--radius);padding:14px 15px}
-  .rcard.r-int{--ln:var(--ink-3)} .rcard.r-mon{--ln:var(--teal-ln)} .rcard.r-exe{--ln:var(--violet-ln)}
-  .rcard .rh{font-family:var(--disp);font-weight:600;font-size:14px;color:var(--ink)}
-  .rcard .rc{font-size:11px;color:var(--ink-3);margin-top:1px}
-  .rcard ul{margin:9px 0 0;padding-left:16px} .rcard li{font-size:12px;color:var(--ink-2);margin:2px 0}
-  .rcard .src{margin-top:10px;font-size:11.5px;display:flex;align-items:center;gap:6px;color:var(--ink-2);padding-top:8px;border-top:1px dashed var(--line)}
-  .rcard .src b{color:var(--ink)}
-  .feed{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-  .feed .f{font-size:10.5px;font-weight:600;background:var(--blue-bg);color:var(--blue-ink);border-radius:6px;padding:2px 7px}
+    .topbar-brand {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-3);
+    }
 
-  /* recurring */
-  .loop{margin-top:16px;background:var(--panel);border:1px dashed var(--line-2);border-radius:var(--radius);padding:15px 17px}
-  .loop-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
-  .rcol h5{margin:0 0 7px;font-family:var(--disp);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-  .rcol ul{margin:0;padding-left:16px} .rcol li{font-size:12px;color:var(--ink-2);margin:3px 0}
-  .adhoc{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-2)}
-  .adhoc b{color:var(--ink)}
+    .wordmark {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
 
-  /* P08 + support */
-  .two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:16px}
-  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;margin-top:10px}
-  .pcard .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .pcard .ph .code{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--ink)}
-  .pcard p{font-size:12px;color:var(--ink-2);margin:7px 0 0}
-  .support aside{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;margin-top:10px}
-  .support h4{margin:0 0 5px;font-size:13px;font-family:var(--disp);color:var(--ink)}
-  .support p{font-size:11.5px;color:var(--ink-2);margin:0 0 8px}
-  .onpurple{border-left:3px solid var(--purple-ln)} .oncoral{border-left:3px solid var(--coral-ln)}
+    .brand-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      align-self: center;
+    }
 
-  /* handover (bottom) */
-  .handover{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ink-3);border-radius:var(--radius);padding:14px 16px;display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
-  .handover .ttl{font-family:var(--disp);font-weight:600;font-size:14px;display:flex;flex-direction:column}
-  .handover .ttl span{font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:2px}
-  .hsteps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .brand-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
 
-  .foot{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px;display:flex;flex-direction:column;gap:9px}
-  .rule{font-size:12px;color:var(--coral-ln);font-weight:600}
-  .repo-note{margin-top:14px;font-size:12px;color:var(--ink-3);display:flex;gap:9px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 15px}
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--surface-tint);
+      padding: var(--space-1);
+      border-radius: var(--radius-full);
+      gap: var(--space-1);
+    }
 
-  @media (max-width:980px){ .legends{grid-template-columns:1fr} .band-bd{grid-template-columns:1fr} .col+.col{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:12px}
-    .loop-grid{grid-template-columns:1fr} .two{grid-template-columns:1fr} .mon{grid-template-columns:1fr 1fr} .tstack{grid-template-columns:1fr 1fr} .reports{grid-template-columns:1fr} .attr{grid-template-columns:1fr} .outs{grid-template-columns:1fr} }
-  @media (max-width:640px){ .lane{grid-template-columns:1fr} .handover{grid-template-columns:1fr} .mon{grid-template-columns:1fr} .tstack{grid-template-columns:1fr} }
-</style>
+    .nav-tab {
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 18px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <marker id="ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M1 1 L8 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  </marker>
-  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z"/></symbol>
-  <symbol id="i-claudecode" viewBox="0 0 24 24" fill="currentColor"><path clip-rule="evenodd" d="M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z"/></symbol>
-  <symbol id="i-claude" viewBox="0 0 24 24"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"/></symbol>
-  <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 13.5a4 4 0 005.657 0l2.122-2.122a4 4 0 00-5.657-5.657l-1 1"/><path d="M14.5 10.5a4 4 0 00-5.657 0L6.72 12.62a4 4 0 005.657 5.657l1-1"/></symbol>
-</defs></svg>
+    .nav-tab:hover { color: var(--brand); }
+    .nav-tab.active {
+      background: var(--brand);
+      color: var(--on-brand);
+    }
 
-<div class="wrap">
-  <header>
-    <h1>SEO/GEO Pipeline</h1>
-    <p class="sub">Heads On Pillows' SEO/GEO process on Claude Code — <b>P01 → P08 + Handover</b>. Each stage shows its <b>owner</b>, the <b>True/False gate</b> to the next step, and <b>where Claude helps well (green)</b> vs where a human owns it. The skills &amp; connectors behind the icons live in the <a href="./skill-map.html">Skill &amp; Connector map</a>; tier / automation / brand-strength inputs live in <a href="./project-setup.html">Project setup</a>.</p>
-    <nav class="nav">
-      <a href="./index.html"><svg class="ic"><use href="#i-claude"/></svg> Overview</a>
-      <a class="here" href="./pipeline-board.html"><svg class="ic"><use href="#i-claudecode"/></svg> SEO/GEO Pipeline</a>
-      <a href="./pipeline-flow.html">Flowchart</a>
-      <a href="./project-setup.html">Project setup</a>
-      <a href="./skill-map.html"><svg class="ic"><use href="#i-plug"/></svg> Skill &amp; Connector map</a>
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .ai-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--surface-tint);
+      color: var(--gradient-end);
+      border: 2px solid var(--gradient-end);
+      white-space: nowrap;
+    }
+
+    .ai-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-end);
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid var(--emphasis);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .ctrl-btn {
+      border: none;
+      background: transparent;
+      color: var(--emphasis);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: var(--surface-tint); }
+
+    .ctrl-btn-outline {
+      border: 2px solid var(--emphasis);
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      color: var(--emphasis);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+    .ctrl-btn-outline:hover { background: var(--surface-tint); }
+
+    .zoom-readout {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0 6px;
+      min-width: 48px;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* ==================== VIEWS ==================== */
+    .view-panel { display: none; flex: 1; }
+    .view-panel.active { display: block; }
+
+    /* ==================== FLOWCHART VIEWPORT ==================== */
+    .canvas-viewport {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 67px);
+      overflow: auto;
+      background: var(--surface);
+      cursor: grab;
+    }
+    .canvas-viewport.dragging { cursor: grabbing; user-select: none; }
+
+    .board-scale-wrapper {
+      transform-origin: 0 0;
+      padding: var(--space-6) var(--space-8) var(--space-12);
+      width: 1984px;
+      position: relative;
+    }
+
+    .board-canvas {
+      position: relative;
+      width: 1920px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+    }
+
+    #connector-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    /* ==================== BOARD HERO HEADER & ROLE KEY ==================== */
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 3;
+    }
+
+    .board-title-block { max-width: 820px; }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-1);
+    }
+
+    .board-title-block h1 {
+      font-size: 42px;
+      line-height: 48px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+    }
+
+    .board-lead {
+      margin-top: var(--space-2);
+      font-size: 14.5px;
+      line-height: 22px;
+      color: var(--ink-muted);
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-3);
+    }
+
+    .pillow-motif {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .pm-pill { height: 12px; border-radius: var(--radius-full); }
+    .pm-b { width: 44px; background: var(--brand); }
+    .pm-p { width: 44px; background: var(--gradient-end); }
+    .pm-t { width: 64px; background: var(--surface-tint); border: 1px solid var(--border); }
+
+    .role-key-box {
+      background: var(--surface-tint);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .role-key-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-2);
+    }
+
+    .role-key-head span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .role-key-head small {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .role-key-pills {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .role-filter-btn {
+      font-family: var(--font-sans);
+      border: 2px solid transparent;
+      background: transparent;
+      padding: 2px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: border-color 150ms ease;
+    }
+    .role-filter-btn:hover { border-color: var(--border); }
+    .role-filter-btn.selected { border-color: var(--ink); }
+
+    .r-pill {
+      font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .r-ampm { background: var(--brand); color: var(--white); }
+    .r-pic  { background: #e8e4fc; color: #2412a6; border: 1px solid #c5bdfa; }
+    .r-sen  { background: var(--gradient-end); color: var(--white); }
+    .r-lm   { background: #111111; color: var(--white); }
+    .r-dev  { background: var(--white); color: var(--brand); border: 1.5px solid var(--brand); }
+    .r-cli  { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+
+    [data-theme="blue"] .r-pic  { background: rgba(255,255,255,0.2); color: #ffffff; border-color: rgba(255,255,255,0.45); }
+    [data-theme="blue"] .r-sen  { background: var(--white); color: var(--brand); }
+    [data-theme="blue"] .r-dev  { background: transparent; color: var(--white); border-color: var(--white); }
+    [data-theme="blue"] .r-cli  { background: rgba(255,255,255,0.16); color: var(--white); border-color: rgba(255,255,255,0.4); }
+
+    /* ==================== FLOW ROWS ==================== */
+    .flow-row {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-6);
+      position: relative;
+      z-index: 3;
+    }
+
+    .flow-row-1 { margin-bottom: 68px; }
+    .flow-row-2 { margin-bottom: 72px; }
+    .flow-row-3 { margin-bottom: 48px; }
+
+    .start-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 84px;
+      flex-shrink: 0;
+    }
+
+    .start-node {
+      width: 112px;
+      padding: var(--space-3);
+      border-radius: var(--radius-full);
+      background: var(--brand-gradient);
+      color: var(--on-brand);
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .start-node small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* ==================== PILLOW PHASE CARDS ==================== */
+    .phase-card {
+      border-radius: var(--radius-lg);
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      cursor: pointer;
+      transition: border-color 150ms ease, opacity 180ms ease;
+      position: relative;
+    }
+
+    .phase-card:hover { border-color: var(--emphasis); }
+    .phase-card.dimmed { opacity: 0.24; }
+    .phase-card.highlighted { border: 2px solid var(--emphasis); }
+
+    .phase-card[data-theme="blue"] {
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--brand);
+    }
+    .phase-card[data-theme="blue"]:hover { border-color: var(--gradient-end); }
+
+    .w-p1  { width: 296px; flex-shrink: 0; }
+    .w-p2  { width: 320px; flex-shrink: 0; }
+    .w-p3  { width: 324px; flex-shrink: 0; }
+    .w-p4  { flex: 1; min-width: 700px; }
+
+    /* Row 2: P05 (388px) + gap (24px) + P06 (1444px for 4 generous parallel tracks) = 1856px */
+    .w-p5  { width: 388px; flex-shrink: 0; }
+    .w-p6  { flex: 1; min-width: 1420px; }
+
+    .w-p7a { width: 836px; flex-shrink: 0; }
+    .w-p7b { width: 540px; flex-shrink: 0; }
+    .w-p8  { flex: 1; min-width: 420px; }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phase-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .phase-code {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--brand);
+      color: var(--on-brand);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .phase-code.code-purple {
+      background: var(--gradient-end);
+      color: var(--on-brand);
+    }
+
+    .phase-code.code-outline {
+      background: var(--white);
+      color: var(--brand);
+      border: 2px solid var(--brand);
+      padding: 1px 8px;
+    }
+
+    [data-theme="blue"] .phase-code {
+      background: var(--white);
+      color: var(--brand);
+    }
+
+    .phase-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .time-pill {
+      font-size: 10.2px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    [data-theme="blue"] .time-pill {
+      background: var(--surface-tint);
+      color: var(--white);
+      border-color: var(--border);
+    }
+
+    .role-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+
+    [data-theme="blue"] .role-bar { background: var(--surface-tint); }
+
+    .role-kv {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .role-kv span.k {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .io-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 11.2px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .io-box.io-input  { border-left: 3px solid var(--ink-muted); }
+    .io-box.io-output { border-left: 3px solid var(--brand); }
+
+    [data-theme="blue"] .io-box {
+      background: var(--surface-tint);
+      border-color: var(--border);
+    }
+    [data-theme="blue"] .io-box.io-input,
+    [data-theme="blue"] .io-box.io-output {
+      border-left-color: var(--white);
+    }
+
+    .io-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .io-output .io-label { color: var(--brand); }
+    [data-theme="blue"] .io-output .io-label { color: var(--white); }
+
+    .io-text {
+      color: var(--ink);
+      line-height: 1.42;
+      font-size: 11.2px;
+    }
+
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-list li {
+      position: relative;
+      padding-left: 12px;
+      color: var(--ink);
+      line-height: 1.36;
+      font-size: 11px;
+    }
+
+    .item-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 5px;
+      height: 5px;
+      border-radius: var(--radius-full);
+      background: var(--brand);
+    }
+
+    [data-theme="blue"] .item-list li::before { background: var(--white); }
+
+    /* Display-Only Checkboxes strictly for P02 & P04' */
+    .static-check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .static-check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11.1px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .static-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 2px solid var(--brand);
+      background: var(--white);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .prio {
+      display: inline-block;
+      font-size: 8.8px;
+      font-weight: 600;
+      padding: 1px 5.5px;
+      border-radius: var(--radius-full);
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .prio-req { background: var(--brand); color: var(--white); }
+    .prio-imp { background: var(--surface-tint); color: var(--brand); border: 1px solid var(--brand); }
+    .prio-opt { background: var(--surface-tint); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    .flow-logic-box {
+      margin-top: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      font-size: 10.6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    [data-theme="blue"] .flow-logic-box {
+      background: var(--surface-tint);
+      border-color: var(--border);
+    }
+
+    .logic-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .logic-tag {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .lt-yes { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-bd); }
+    .lt-no  { background: var(--alert-bg); color: var(--alert-ink); border: 1px solid var(--alert-bd); }
+    [data-theme="blue"] .lt-no { background: var(--white); color: var(--brand); border-color: var(--white); }
+
+    /* ==================== P04 SPLIT ==================== */
+    .p4-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: var(--space-3);
+      flex: 1;
+    }
+
+    .plan-pillar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .plan-pill {
+      background: var(--surface-tint);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      font-size: 10.6px;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    .plan-pill strong { color: var(--brand); }
+
+    .p4-gate-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      background: var(--brand);
+      color: var(--on-brand);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 10.8px;
+      font-weight: 600;
+    }
+
+    .gate-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-full);
+      padding: 2px 9px;
+      font-size: 10.2px;
+      color: var(--white);
+    }
+
+    /* ==================== P06 EXECUTION (QUICK-WIN + 4 PARALLEL TRACKS) ==================== */
+    .quickwin-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      background: var(--brand);
+      color: var(--on-brand);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 11.2px;
+    }
+
+    .quickwin-strip .qw-pill {
+      background: var(--white);
+      color: var(--brand);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .p6-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      flex: 1;
+    }
+
+    .track-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: border-color 150ms ease;
+    }
+    .track-card:hover { border-color: var(--brand); }
+
+    .track-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .track-head h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      line-height: 1.25;
+    }
+
+    .track-meta-roles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+    }
+    .track-meta-roles span.k {
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .mini-io {
+      font-size: 10.6px;
+      line-height: 1.36;
+      color: var(--ink);
+      background: var(--surface-tint);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+    }
+
+    .mini-io strong.lbl {
+      font-size: 9.3px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Attribute Thinking tier pills in P06d */
+    .attr-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .attr-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 10.3px;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .attr-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .ab-root   { background: var(--surface-tint); color: var(--ink-muted); border: 1px solid var(--border); }
+    .ab-rare   { background: #e8e4fc; color: var(--brand); }
+    .ab-unique { background: var(--gradient-end); color: var(--white); }
+
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3px 4px;
+      background: var(--surface-tint);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      font-size: 9.8px;
+      font-weight: 600;
+      color: var(--brand);
+      margin-top: auto;
+      line-height: 1.35;
+    }
+
+    /* ==================== P07a MONITOR & P07b REPORT ==================== */
+    .p7-monitor-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.12fr 1.08fr;
+      gap: var(--space-2);
+    }
+
+    .mon-box {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mon-box.mon-obs  { border-top-color: var(--gradient-end); }
+    .mon-box.mon-tech { border-top-color: var(--ink); }
+
+    .mon-box h5 {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mon-box.mon-obs h5  { color: var(--gradient-end); }
+    .mon-box.mon-tech h5 { color: var(--ink); }
+
+    .mon-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 10.7px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .mon-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .mon-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .report-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+    }
+
+    .report-card {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .report-card.rep-purple { border-top-color: var(--gradient-end); }
+
+    .report-card h5 { font-size: 11.2px; font-weight: 600; color: var(--ink); }
+    .report-card .rep-sub { font-size: 9.8px; color: var(--ink-muted); }
+    .report-card p { font-size: 10.4px; color: var(--ink); line-height: 1.34; }
+    .report-card .rep-src {
+      margin-top: auto;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--brand);
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* FIX: Explicit high-contrast ink inside white Goals panel on blue ground */
+    .cro-goals-box {
+      background: var(--white);
+      color: #111111;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-bottom: 4px;
+    }
+    .cro-goals-box h5 {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #2e18cb;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .cro-goals-box .mon-list,
+    .cro-goals-box .mon-list li {
+      color: #111111;
+    }
+    .cro-goals-box .mon-num {
+      color: #2e18cb;
+    }
+
+    /* ==================== HANDOVER BLUE BAND ==================== */
+    .handover-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4) var(--space-6);
+      position: relative;
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .handover-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .handover-title h4 { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .handover-title small { font-size: 11px; color: var(--ink-muted); }
+
+    .handover-steps {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .ho-step {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .ho-target {
+      background: var(--white);
+      color: var(--brand);
+      font-weight: 700;
+      border-color: var(--white);
+    }
+
+    .legend-keys {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: 11px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .lk-item { display: inline-flex; align-items: center; gap: 6px; }
+    .lk-line { width: 22px; height: 0; border-top: 2px solid var(--white); }
+    .lk-line.lk-loop { border-top-style: dashed; border-top-color: #fda4af; }
+    .lk-line.lk-opt  { border-top-style: dashed; border-top-color: #d6d2f6; }
+
+    /* ==================== VIEW 2: TIMELINE AXIS ==================== */
+    .timeline-wrap {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-6) var(--space-12);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .tl-hero {
+      background: var(--surface-tint);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6) var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .tl-hero h2 { font-size: 28px; line-height: 36px; font-weight: 700; margin-bottom: var(--space-1); }
+    .tl-hero p { font-size: 14px; color: var(--ink-muted); max-width: 780px; }
+
+    .timeline-board {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+    }
+
+    .tl-inner { min-width: 1340px; }
+
+    .tl-axis-header {
+      display: grid;
+      grid-template-columns: 232px repeat(9, 1fr);
+      background: var(--brand);
+      color: var(--on-brand);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tl-axis-cell {
+      padding: var(--space-3);
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .tl-axis-cell:first-child {
+      text-align: left;
+      padding-left: var(--space-4);
+      background: #2311a3;
+    }
+    .tl-axis-cell small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: #d6d2f6;
+      margin-top: 2px;
+    }
+
+    .tl-lane {
+      display: grid;
+      grid-template-columns: 232px repeat(9, 1fr);
+      border-bottom: 1px solid var(--border);
+      min-height: 78px;
+    }
+    .tl-lane:last-child { border-bottom: none; }
+
+    .tl-lane-label {
+      padding: var(--space-3) var(--space-4);
+      background: var(--surface-tint);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+    .tl-lane-label strong { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .tl-lane-label span { font-size: 11px; color: var(--ink-muted); }
+
+    .tl-track-area {
+      grid-column: 2 / -1;
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      padding: var(--space-3) 0;
+      row-gap: var(--space-2);
+      align-items: center;
+      background-image: linear-gradient(to right, var(--border) 1px, transparent 1px);
+      background-size: calc(100% / 9) 100%;
+    }
+
+    .tl-bar {
+      margin: 0 var(--space-2);
+      border-radius: var(--radius-md);
+      background: var(--surface-tint);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--brand);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: border-color 150ms ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tl-bar:hover { border-color: var(--brand); }
+    .tl-bar.bar-purple { border-left-color: var(--gradient-end); }
+    .tl-bar.bar-blue {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--white);
+    }
+    .tl-bar.bar-blue .tl-bar-title,
+    .tl-bar.bar-blue .tl-bar-meta { color: var(--white); }
+
+    .tl-bar-title { font-size: 12px; font-weight: 600; color: var(--brand); }
+    .tl-bar.bar-purple .tl-bar-title { color: var(--gradient-end); }
+    .tl-bar-meta { font-size: 10.5px; color: var(--ink-muted); }
+
+    /* ==================== DETAIL SLIDE-OVER PANEL ==================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.32);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .detail-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(580px, 94vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 2px solid var(--brand);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 220ms ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .detail-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .drawer-header h3 { font-size: 20px; font-weight: 600; color: var(--ink); line-height: 28px; }
+
+    .drawer-close {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      border: 2px solid var(--emphasis);
+      background: var(--surface);
+      color: var(--emphasis);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .drawer-close:hover { background: var(--surface-tint); }
+
+    .drawer-body {
+      padding: var(--space-6);
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .drawer-section h4 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand);
+      margin-bottom: var(--space-2);
+    }
+
+    .drawer-card {
+      background: var(--surface-tint);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .drawer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .drawer-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    @media print {
+      .topbar, .drawer-backdrop, .detail-drawer { display: none !important; }
+      .canvas-viewport { height: auto !important; overflow: visible !important; }
+      .board-scale-wrapper { transform: none !important; padding: 0 !important; }
+      .board-canvas { border: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="wordmark">Heads on Pillows</span>
+      <span class="brand-divider"></span>
+      <span class="brand-sub">SEO/GEO project pipeline</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Pipeline views">
+      <button class="nav-tab active" data-view="flowchart">Pipeline flowchart</button>
+      <button class="nav-tab" data-view="timeline">Timeline axis</button>
     </nav>
+
+    <div class="topbar-controls">
+      <span class="ai-top-pill" title="Reserved tag for Claude AI-assisted phases">
+        <span class="ai-dot"></span>Claude AI support tag
+      </span>
+
+      <div id="canvas-controls" style="display:flex; align-items:center; gap:8px;">
+        <div class="ctrl-group" aria-label="Zoom controls">
+          <button class="ctrl-btn" id="btn-zoom-out" aria-label="Zoom out">-</button>
+          <span class="zoom-readout" id="zoom-readout">100%</span>
+          <button class="ctrl-btn" id="btn-zoom-in" aria-label="Zoom in">+</button>
+          <button class="ctrl-btn" id="btn-zoom-fit">Fit view</button>
+        </div>
+        <button class="ctrl-btn-outline" id="btn-reset-role" style="display:none;">Clear role filter</button>
+      </div>
+    </div>
   </header>
 
-  <!-- legends -->
-  <div class="legends">
-    <div class="legend">
-      <h3>Roles (who)</h3>
-      <div class="rolewrap">
-        <span class="chip c-ampm">AM/PM</span><span class="chip c-sen">SEN</span><span class="chip c-pic">PIC</span>
-        <span class="chip c-l">L</span><span class="chip c-dev">Dev</span><span class="chip c-client">Client</span>
+  <!-- ==================== VIEW 1: PIPELINE FLOWCHART ==================== -->
+  <main class="view-panel active" id="view-flowchart">
+    <div class="canvas-viewport" id="canvas-viewport">
+      <div class="board-scale-wrapper" id="board-scale-wrapper">
+        <div class="board-canvas" id="board-canvas">
+
+          <!-- Dynamic SVG Flow Connectors -->
+          <svg id="connector-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr-main" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2e18cb" />
+              </marker>
+              <marker id="arr-loop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9f1239" />
+              </marker>
+              <marker id="arr-opt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8411eb" />
+              </marker>
+            </defs>
+            <g id="connector-paths"></g>
+          </svg>
+
+          <!-- BOARD HEADER -->
+          <div class="board-header">
+            <div class="board-title-block">
+              <div class="eyebrow">Heads on Pillows · Delivery architecture</div>
+              <h1><span class="hop-gradient-text">SEO/GEO project pipeline</span></h1>
+              <p class="board-lead">Input defines what is required to start; Output defines the deliverable used for quality control. Select any phase or execution track to inspect full specifications.</p>
+            </div>
+
+            <div class="header-right">
+              <div class="pillow-motif" aria-hidden="true">
+                <span class="pm-pill pm-b"></span>
+                <span class="pm-pill pm-p"></span>
+                <span class="pm-pill pm-b"></span>
+                <span class="pm-pill pm-t"></span>
+              </div>
+              <div class="role-key-box">
+                <div class="role-key-head">
+                  <span>Role key</span>
+                  <small>Select a role to highlight</small>
+                </div>
+                <div class="role-key-pills">
+                  <button class="role-filter-btn" data-role="ampm"><span class="r-pill r-ampm">AM/PM</span></button>
+                  <button class="role-filter-btn" data-role="pic"><span class="r-pill r-pic">SEO PIC</span></button>
+                  <button class="role-filter-btn" data-role="sen"><span class="r-pill r-sen">SEO Senior</span></button>
+                  <button class="role-filter-btn" data-role="lm"><span class="r-pill r-lm">SEO Leader/ Manager</span></button>
+                  <button class="role-filter-btn" data-role="dev"><span class="r-pill r-dev">Dev</span></button>
+                  <button class="role-filter-btn" data-role="cli"><span class="r-pill r-cli">Client</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== ROW 1: START -> P01 -> P02 -> P03 -> P04 (+ P04') ==================== -->
+          <div class="flow-row flow-row-1">
+            <div class="start-col">
+              <div class="start-node" id="node-start">
+                New project /<br/>New client
+                <small>Kick-off</small>
+              </div>
+            </div>
+
+            <!-- P01 -->
+            <article class="phase-card w-p1" id="node-p01" data-phase="p01" data-roles="ampm pic cli">
+              <div class="phase-header">
+                <div class="phase-title-group">
+                  <span class="phase-code">P01</span>
+                  <div class="phase-title">Onboarding</div>
+                </div>
+                <span class="time-pill">W1</span>
+              </div>
+
+              <div class="role-bar">
+                <span class="role-kv"><span class="k">Owner</span><span class="r-pill r-ampm">AM/PM</span></span>
+                <span class="role-kv"><span class="k">Review</span><span class="r-pill r-pic">PIC</span></span>
+              </div>
+
+              <div class="io-box io-input">
+                <div class="io-label">Input</div>
+                <div class="io-text">Client Onboarding Form (Google Sheet)</div>
+              </div>
+
+              <div class="io-box io-output">
+                <div class="io-label">Output</div>
+                <ul class="item-list">
+                  <li><strong>Basic info:</strong> Brand, website, language, contract term and keyword themes</li>
+                  <li><strong>Product and USPs:</strong> SEO goals and direct-booking advantages</li>
+                  <li><strong>Market:</strong> Target audience, market and competitors</li>
+                  <li><strong>Access requested:</strong> GA4, GSC, CMS, GBP, GTM, PMS</li>
+                </ul>
+              </div>
+
+              <div class="flow-logic-box">
+                <div class="logic-line"><span class="logic-tag lt-yes">True</span><span>Proceed to P02: Access &amp; Tracking</span></div>
+                <div class="logic-line"><span class="logic-tag lt-no">False</span><span>AM/PM follows up Client and logs missing assets</span></div>
+              </div>
+            </article>
+
+            <!-- P02 (STATIC CHECKBOXES) -->
+            <article class="phase-card w-p2" id="node-p02" data-phase="p02" data-roles="pic ampm">
+              <div class="phase-header">
+                <div class="phase-title-group">
+                  <span class="phase-code">P02</span>
+                  <div class="phase-title">Access &amp; Tracking</div>
+                </div>
+                <span class="time-pill">W1–W2</span>
+              </div>
+
+              <div class="role-bar">
+                <span class="role-kv"><span class="k">Owner</span><span class="r-pill r-pic">PIC</span></span>
+                <span class="role-kv"><span class="k">Review</span><span class="r-pill r-pic">PIC</span></span>
+              </div>
+
+              <div class="io-box io-input">
+                <div class="io-label">Input</div>
+                <div class="io-text">Access invites and credentials collected in P01</div>
+              </div>
+
+              <div class="io-box io-output">
+                <div class="io-label">Output — Access checklist</div>
+                <ul class="static-check-list">
+                  <li><span class="static-box"></span><span><strong>GA4</strong> Admin/Manager and Historical Data <span class="prio prio-req">Required</span></span></li>
+                  <li><span class="static-box"></span><span><strong>GSC</strong> Owner/Manager (primary URL) <span class="prio prio-req">Required</span></span></li>
+                  <li><span class="static-box"></span><span><strong>CMS</strong> Admin/Editor access <span class="prio prio-req">Required</span></span></li>
+                  <li><span class="static-box"></span><span><strong>GBP</strong> Manager access <span class="prio prio-imp">Key</span></span></li>
+                  <li><span class="static-box"></span><span><strong>GTM</strong> G-Tag and Key Events logged <span class="prio prio-imp">Key</span></span></li>
+                  <li><span class="static-box"></span><span><strong>Booking / PMS</strong> Lead verification <span class="prio prio-opt">Optional</span></span></li>
+                </ul>
+              </div>
+
+              <div class="flow-logic-box">
+                <div class="logic-line"><span class="logic-tag lt-yes">True</span><span>Proceed to P03: Research &amp; Analysis</span></div>
+                <div class="logic-line"><span class="logic-tag lt-no">False</span><span>Return to P01: Onboarding</span></div>
+              </div>
+            </article>
+
+            <!-- P03 (BRANDING GUIDELINE SENT FOR CLIENT CONFIRMATION WITH P04) -->
+            <article class="phase-card w-p3" id="node-p03" data-phase="p03" data-roles="pic sen cli">
+              <div class="phase-header">
+                <div class="phase-title-group">
+                  <span class="phase-code">P03</span>
+                  <div class="phase-title">Research &amp; Analysis</div>
+                </div>
+                <span class="time-pill">W2</span>
+              </div>
+
+              <div class="role-bar">
+                <span class="role-kv"><span class="k">Owner</span><span class="r-pill r-pic">PIC</span></span>
+                <span class="role-kv"><span class="k">Review</span><span class="r-pill r-pic">PIC</span><span class="r-pill r-sen">SEN</span></span>
+                <span class="role-kv"><span class="k">Approve</span><span class="r-pill r-sen">SEN</span></span>
+              </div>
+
+              <div class="io-box io-input">
+                <div class="io-label">Input</div>
+                <div class="io-text">P01 and P02 verified outputs plus market and competitor data (SE Ranking / SEMrush)</div>
+              </div>
+
+              <div class="io-box io-output">
+                <div class="io-label">Output</div>
+                <ul class="item-list">
+                  <li><strong>Branding guideline</strong> <span class="prio prio-req">Required</span> — Overview, ICP, tone and rules <em>(sent to Client for confirmation with P04 Plan)</em></li>
+                  <li><strong>Quick-win tactics / Quick audit</strong> <span class="prio prio-req">Required</span> — High-impact SEO and UX opportunities</li>
+                  <li><strong>SEO/GEO winning strategy</strong> <span class="prio prio-req">Required</span> — Content, Technical, On/Off-page, Local and pSEO</li>
+                </ul>
+              </div>
+
+              <div class="flow-logic-box">
+                <div class="logic-line"><span class="logic-tag lt-yes">True</span><span>Proceed to P04 (confirm Brand Guideline + Plan with Client)</span></div>
+                <div class="logic-line"><span class="logic-tag lt-no">False</span><span>Align with <span class="r-pill r-sen">SEN</span></span></div>
+              </div>
+            </article>
+
+            <!-- P04 + P04' (STATIC CHECKBOXES) -->
+            <article class="phase-card w-p4" id="node-p04" data-phase="p04" data-roles="pic sen ampm cli">
+              <div class="phase-header">
+                <div class="phase-title-group">
+                  <span class="phase-code">P04</span>
+                  <div class="phase-title">SEO/GEO Plan &amp; P04' Report/Tracking Setup</div>
+                </div>
+                <span class="time-pill">W3 (+ 2h setup)</span>
+              </div>
+
+              <div class="role-bar">
+                <span class="role-kv"><span class="k">Owner</span><span class="r-pill r-pic">PIC</span></span>
+                <span class="role-kv"><span class="k">Review</span><span class="r-pill r-pic">PIC</span><span class="r-pill r-sen">SEN</span></span>
+                <span class="role-kv"><span class="k">Bridge</span><span class="r-pill r-ampm">AM/PM</span></span>
+                <span class="role-kv"><span class="k">Approve</span><span class="r-pill r-cli">Client</span></span>
+              </div>
+
+              <div class="io-box io-input">
+                <div class="io-label">Input</div>
+                <div class="io-text">Approved P03 Research &amp; Analysis (Branding guideline, Quick audit and Winning strategy)</div>
+              </div>
+
+              <div class="p4-split">
+                <div class="io-box io-output">
+                  <div class="io-label">P04 output — Client SEO/GEO plan (7 tabs) + Brand guideline</div>
+                  <div class="plan-pillar-grid">
+                    <div class="plan-pill"><strong>1. Foundation:</strong> Brief, ICPs, market and goals</div>
+                    <div class="plan-pill"><strong>2. Problem pattern:</strong> Customer pain points and solutions</div>
+                    <div class="plan-pill"><strong>3. Technical baseline:</strong> Initial 4-layer audit</div>
+                    <div class="plan-pill"><strong>4. Offsite:</strong> GBP, entity and link plan</div>
+                    <div class="plan-pill"><strong>5. Tracking:</strong> Category keywords and AI prompts</div>
+                    <div class="plan-pill"><strong>6. Content plan:</strong> Infrastructure and Velocity</div>
+                    <div class="plan-pill" style="grid-column:span 2;"><strong>7. Measurement:</strong> Committed KPIs — Organic and AI traffic, Bookings, Leads, AI visibility</div>
+                  </div>
+                </div>
+
+                <div class="io-box io-output" style="border-left-color:var(--gradient-end);">
+                  <div class="io-label" style="color:var(--gradient-end);">P04' output — Tracking &amp; alert setup checklist</div>
+                  <ul class="static-check-list">
+                    <li><span class="static-box"></span><span>Drive folder, Masterfile and Asana template</span></li>
+                    <li><span class="static-box"></span><span>Claude Project / GitHub repo</span></li>
+                    <li><span class="static-box"></span><span>SE Ranking and Agency Analytics (alerts enabled)</span></li>
+                    <li><span class="static-box"></span><span>elaphos / INGENTIQ (alerts enabled)</span></li>
+                    <li><span class="static-box"></span><span>Ahrefs Audit, Bing WMT, MS Clarity and Umbrella (alerts enabled)</span></li>
+                    <li><span class="static-box"></span><span>Google Merchant Center and GBP Post Auto</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p4-gate-strip">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="gate-pill">Plan + Brand guideline</span>
+                  <svg class="hop-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                  <span class="gate-pill">AM/PM</span>
+                  <svg class="hop-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                  <span class="gate-pill">Client confirmation</span>
+                  <svg class="hop-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                  <span class="gate-pill" style="background:#ffffff; color:#2e18cb;">Approved: P04' &amp; P05</span>
+                </div>
+                <span style="font-size:10.2px; color:#d6d2f6;">Not approved: revise P04</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- ==================== ROW 2: P05 AUDIT -> P06 EXECUTION (QUICK-WIN + 4 TRACKS: P06a–P06d) ==================== -->
+          <div class="flow-row flow-row-2">
+
+            <!-- P05 AUDIT -->
+            <article class="phase-card w-p5" id="node-p05" data-phase="p05" data-roles="pic sen">
+              <div class="phase-header">
+                <div class="phase-title-group">
+                  <span class="phase-code">P05</span>
+                  <div class="phase-title">Audit</div>
+                </div>
+                <span class="time-pill">W4–W5</span>
+              </div>
+
+              <div class="role-bar">
+                <span class="role-kv"><span class="k">Owner</span><span class="r-pill r-pic">PIC</span></span>
+                <span class="role-kv"><span class="k">Review</span><span class="r-pill r-pic">PIC</span><span class="r-pill r-sen">SEN</span></span>
+              </div>
+
+              <div class="io-box io-input">
+                <div class="io-label">Input</div>
+                <div class="io-text">Approved P04 SEO/GEO Plan plus P03 Quick audit and Winning strategy</div>
+              </div>
+
+              <div class="io-box io-output">
+                <div class="io-label">Output — Comprehensive site audit</div>
+                <ul class="item-list">
+                  <li><strong>Technical audit:</strong> Crawl/Index, <code>llms.txt</code>, UI-UX, Security and On-page</li>
+                  <li><strong>Content audit:</strong> Categorise URLs into Remove, NoIndex, Redirect, Revamp or Follow</li>
+                  <li><strong>Brand and Local audit:</strong> Google/AI entity consistency and brand-intent keywords</li>
+                  <li><strong>Backlinks audit and plan:</strong> Link roadmap and disavow domain list</li>
+                </ul>
+              </div>
+
+              <div class="flow-logic-box">
+                <div class="logic-line"><span class="logic-tag lt-yes">Reviewed</span><span>Proceed to <strong>P06: Execution</strong></span></div>
+                <div class="logic-line"><span class="logic-tag lt-no">Rework</span><span>Refine audit findings with <span class="r-pill r-sen">SEN</span></span></div>
+              </div>
+            </article>
+
+            <!-- P06 EXECUTION (QUICK-WIN LAUNCH + 4 TRACKS: P06a, P06b, P06c, P06d) -->
+            <article class="phase-card w-p6" id="node-p06" data-phase="p06" data-roles="pic sen ampm cli dev lm">
+              <div class="phase-header">
+                <div class="phase-title-group">
+                  <span class="phase-code code-purple">P06</span>
+                  <div class="phase-title">Execution</div>
+                </div>
+                <span class="time-pill">W4–W8+ · Recurring</span>
+              </div>
+
+              <div class="role-bar">
+                <span class="role-kv"><span class="k">Owner</span><span class="r-pill r-pic">PIC</span></span>
+                <span class="role-kv"><span class="k">Review</span><span class="r-pill r-pic">PIC</span><span class="r-pill r-sen">SEN</span></span>
+                <span class="role-kv"><span class="k">Tech fix</span><span class="r-pill r-dev">Dev</span></span>
+                <span class="role-kv"><span class="k">Content / Tech</span><span class="r-pill r-cli">Client</span></span>
+                <span class="role-kv"><span class="k">Off-site / GEO</span><span class="r-pill r-lm">SEO Leader/ Manager</span></span>
+              </div>
+
+              <div class="quickwin-strip">
+                <span><strong>Step 1 — Quick-win tactics:</strong> Deploy immediate fast-impact fixes from P03 Quick audit before scaling the four core execution workstreams below</span>
+                <span class="qw-pill">First sprint</span>
+              </div>
+
+              <div class="p6-grid-4">
+                <!-- P06a: Content Execution -->
+                <div class="track-card" data-subphase="p06a">
+                  <div class="track-head">
+                    <h4>P06a · Content execution</h4>
+                    <span class="time-pill">Monthly</span>
+                  </div>
+                  <div class="track-meta-roles">
+                    <span class="k">Approve:</span><span class="r-pill r-cli">Client</span>
+                  </div>
+                  <div class="mini-io">
+                    <strong class="lbl">Input</strong>
+                    Content audit &amp; plan (P05) / Strategy (P04)
+                  </div>
+                  <div class="mini-io" style="background:var(--white); border:1px solid var(--border);">
+                    <strong class="lbl">Output — 3–5 articles / month</strong>
+                    <ul class="item-list">
+                      <li>Matches search intent and user query needs</li>
+                      <li>Aligned with confirmed Branding Guidelines</li>
+                      <li>Accurate, complete and up-to-date facts</li>
+                      <li>Strong Experience, Expertise &amp; Authority</li>
+                    </ul>
+                  </div>
+                  <div class="flow-chain">
+                    <span>Drafts</span><span>&rarr;</span><span>AM/PM</span><span>&rarr;</span><span>Client</span><span>&rarr;</span><span>Update Brand Guide</span><span>&rarr;</span><span>Publish</span>
+                  </div>
+                </div>
+
+                <!-- P06b: Technical Execution -->
+                <div class="track-card" data-subphase="p06b">
+                  <div class="track-head">
+                    <h4>P06b · Technical execution</h4>
+                    <span class="time-pill">W4–W6 · 2w</span>
+                  </div>
+                  <div class="track-meta-roles">
+                    <span class="k">Approve:</span><span class="r-pill r-cli">Client</span>
+                    <span class="r-pill r-dev">Dev</span>
+                  </div>
+                  <div class="mini-io">
+                    <strong class="lbl">Input</strong>
+                    P04 SEO/GEO Plan &amp; Technical audit file
+                  </div>
+                  <div class="mini-io" style="background:var(--white); border:1px solid var(--border);">
+                    <strong class="lbl">Output</strong>
+                    <ul class="item-list">
+                      <li>Fix and resolve all issues in the Technical Audit file</li>
+                      <li>Set up recurring technical audits &amp; daily/weekly status reports (Ahrefs, SE Ranking, elaphos, Umbrella)</li>
+                    </ul>
+                  </div>
+                  <div class="flow-chain">
+                    <span>Tech audit</span><span>&rarr;</span><span>AM/PM</span><span>&rarr;</span><span>Client</span><span>&rarr;</span><span>PIC/Dev fix</span><span>&rarr;</span><span>Report</span>
+                  </div>
+                </div>
+
+                <!-- P06c: Off-site Execution -->
+                <div class="track-card" data-subphase="p06c">
+                  <div class="track-head">
+                    <h4>P06c · Off-site execution</h4>
+                    <span class="time-pill">W6–W8 · 1m</span>
+                  </div>
+                  <div class="track-meta-roles">
+                    <span class="k">Approve:</span><span class="r-pill r-lm">SEO Leader/ Manager</span>
+                  </div>
+                  <div class="mini-io">
+                    <strong class="lbl">Input</strong>
+                    P04 SEO/GEO Plan &amp; P05 Backlinks Plan &amp; Audit
+                  </div>
+                  <div class="mini-io" style="background:var(--white); border:1px solid var(--border);">
+                    <strong class="lbl">Output</strong>
+                    <ul class="item-list">
+                      <li><strong>GBP</strong> <span class="prio prio-req">Req</span> &amp; <strong>GBP Post Auto</strong> <span class="prio prio-imp">Key</span></li>
+                      <li><strong>Disavow in GSC</strong> <span class="prio prio-imp">Key</span></li>
+                      <li>Social/Citation (50–100), Textlink (1,000), PR (1–2), Outreach (10–20/m) <span class="prio prio-opt">Opt</span></li>
+                    </ul>
+                  </div>
+                  <div class="flow-chain">
+                    <span>SEO Leader/ Manager</span><span>&rarr;</span><span>Vendors</span><span>&rarr;</span><span>Reporting file</span>
+                  </div>
+                </div>
+
+                <!-- P06d: GEO Execution -->
+                <div class="track-card" data-subphase="p06d">
+                  <div class="track-head">
+                    <h4>P06d · GEO execution</h4>
+                    <span class="time-pill">W6–W8 · 1m</span>
+                  </div>
+                  <div class="track-meta-roles">
+                    <span class="k">Approve:</span><span class="r-pill r-lm">SEO Leader/ Manager</span>
+                  </div>
+                  <div class="mini-io">
+                    <strong class="lbl">Input</strong>
+                    P04 SEO/GEO Plan &amp; P05 Brand &amp; Local Audit
+                  </div>
+                  <div class="mini-io" style="background:var(--white); border:1px solid var(--border);">
+                    <strong class="lbl">Output — Brand &amp; GEO · Attribute thinking</strong>
+                    <div class="attr-tiers">
+                      <div class="attr-row"><span class="attr-badge ab-root">Root</span><span>Low diff. — table stakes every rival has</span></div>
+                      <div class="attr-row"><span class="attr-badge ab-rare">Rare</span><span>Med diff. — luxury, private beach, boutique</span></div>
+                      <div class="attr-row"><span class="attr-badge ab-unique">Unique</span><span>High diff. — AI recommends most readily</span></div>
+                    </div>
+                    <p style="font-size:10.2px; color:var(--ink-muted); margin-top:5px; line-height:1.32;">Standout attribute drives Tracking prompts, Entity consistency &amp; Content angle.</p>
+                  </div>
+                  <div class="flow-chain">
+                    <span>Attribute</span><span>&rarr;</span><span>SEN / Leader</span><span>&rarr;</span><span>Sync Entity, Prompts &amp; Content</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- ==================== ROW 3: P07a MONITOR | P07b REPORT | P08 CRO (BLUE THEME) ==================== -->
+          <div class="flow-row flow-row-3">
+
+            <!-- P07a MONITOR -->
+            <article class="phase-card w-p7a" id="node-p07a" data-phase="p07a" data-roles="pic sen">
+              <div class="phase-header">
+                <div class="phase-title-group">
+                  <span class="phase-code code-outline">P07a</span>
+                  <div class="phase-title">Monitor</div>
+                </div>
+                <span class="time-pill">W5+ · Ongoing</span>
+              </div>
+
+              <div class="role-bar">
+                <span class="role-kv"><span class="k">Owner</span><span class="r-pill r-pic">PIC</span></span>
+                <span class="role-kv"><span class="k">Review</span><span class="r-pill r-sen">SEN</span></span>
+                <span style="font-size:10.5px; color:var(--ink-muted); margin-left:auto;">Follow automated alerts configured in P04'</span>
+              </div>
+
+              <div class="io-box io-input">
+                <div class="io-label">Input</div>
+                <div class="io-text">Live P06 deliverables, P04 Measurement KPIs and automated alert feeds configured in P04'</div>
+              </div>
+
+              <div class="io-box io-output">
+                <div class="io-label">Output — Tracked KPIs, Observe signals and Automated tool alerts</div>
+                <div class="p7-monitor-grid">
+                  <div class="mon-box">
+                    <h5>KPIs</h5>
+                    <ul class="mon-list">
+                      <li><span class="mon-num">1.</span><span>Organic / AI Session</span></li>
+                      <li><span class="mon-num">2.</span><span>AI Visibility</span></li>
+                      <li><span class="mon-num">3.</span><span>Keyword Ranking</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="mon-box mon-obs">
+                    <h5>Observe</h5>
+                    <ul class="mon-list">
+                      <li><span class="mon-num">1.</span><span>Branded Clicks</span></li>
+                      <li><span class="mon-num">2.</span><span>Total Keyword Ranking Improvement</span></li>
+                      <li><span class="mon-num">3.</span><span>GBP's Impression &amp; Interactions</span></li>
+                      <li><span class="mon-num">4.</span><span>GSC Impressions</span></li>
+                      <li><span class="mon-num">5.</span><span>Direct Traffic</span></li>
+                      <li><span class="mon-num">6.</span><span>Revenue-page Traffic</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="mon-box mon-tech">
+                    <h5>Tool alerts (auto from P04')</h5>
+                    <ul class="mon-list">
+                      <li><span class="mon-num">-</span><span><strong>Site Health</strong> (Ahrefs Audit)</span></li>
+                      <li><span class="mon-num">-</span><span><strong>Crawl &amp; Index</strong> (GSC)</span></li>
+                      <li><span class="mon-num">-</span><span><strong>Site Audit</strong> (SE Ranking)</span></li>
+                      <li><span class="mon-num">-</span><span><strong>Security</strong> (Plugin Umbrella)</span></li>
+                      <li><span class="mon-num">-</span><span><strong>Page Speed</strong> (elaphos)</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flow-logic-box">
+                <div class="logic-line"><span class="logic-tag lt-no">KPI drop / alert</span><span>KPIs declining or tool alert triggered: loop back to <strong>P06: Execution</strong></span></div>
+                <div class="logic-line"><span class="logic-tag lt-yes">KPIs on-track</span><span>Send verified metrics to <strong>P07b: Report</strong> and advance to <strong>P08: CRO</strong></span></div>
+              </div>
+            </article>
+
+            <!-- P07b REPORT (EXECUTIVE REPORT -> CANVA) -->
+            <article class="phase-card w-p7b" id="node-p07b" data-phase="p07b" data-roles="pic sen ampm">
+              <div class="phase-header">
+                <div class="phase-title-group">
+                  <span class="phase-code code-outline">P07b</span>
+                  <div class="phase-title">Report</div>
+                </div>
+                <span class="time-pill">Weekly · Monthly · 6/12m</span>
+              </div>
+
+              <div class="role-bar">
+                <span class="role-kv"><span class="k">Owner</span><span class="r-pill r-pic">PIC</span></span>
+                <span class="role-kv"><span class="k">Review</span><span class="r-pill r-sen">SEN</span></span>
+                <span class="role-kv"><span class="k">Client call</span><span class="r-pill r-ampm">AM/PM</span></span>
+              </div>
+
+              <div class="io-box io-input">
+                <div class="io-label">Input</div>
+                <div class="io-text">Verified KPIs, Observe and alert logs from P07a, Goals from P08, plus Asana and Agency Analytics</div>
+              </div>
+
+              <div class="io-box io-output">
+                <div class="io-label">Output — Three reporting deliverables</div>
+                <div class="report-stack">
+                  <div class="report-card">
+                    <h5>Weekly / Bi-weekly</h5>
+                    <div class="rep-sub">Internal status</div>
+                    <p>Run-rate vs plan, tasks done and undone, blockers and next steps</p>
+                    <div class="rep-src">Asana</div>
+                  </div>
+                  <div class="report-card">
+                    <h5>Monthly report</h5>
+                    <div class="rep-sub">Client reporting</div>
+                    <p>KPIs, Goals and Observe vs targets, shipped work and next-month plan</p>
+                    <div class="rep-src">Agency Analytics</div>
+                  </div>
+                  <div class="report-card rep-purple">
+                    <h5>Executive report</h5>
+                    <div class="rep-sub">Every 6 / 12 months</div>
+                    <p>Leads, direct bookings, revenue, AI visibility and strategic roadmap</p>
+                    <div class="rep-src">Canva</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flow-logic-box">
+                <div class="logic-line"><span class="logic-tag lt-no">Below KPI</span><span>Metrics declining or off-target: return to <strong>P06: Execution</strong></span></div>
+                <div class="logic-line"><span class="logic-tag lt-yes">On-track</span><span>KPIs stable: continue conversion optimisation in <strong>P08: CRO</strong></span></div>
+              </div>
+            </article>
+
+            <!-- P08 CRO (BLUE GROUND WITH FIXED HIGH-CONTRAST GOALS TEXT) -->
+            <article class="phase-card w-p8" data-theme="blue" id="node-p08" data-phase="p08" data-roles="pic sen dev cli">
+              <div class="phase-header">
+                <div class="phase-title-group">
+                  <span class="phase-code">P08</span>
+                  <div class="phase-title">CRO</div>
+                </div>
+                <span class="time-pill">Month 3+ · Scale</span>
+              </div>
+
+              <div class="role-bar">
+                <span class="role-kv"><span class="k">Owner</span><span class="r-pill r-pic">PIC</span></span>
+                <span class="role-kv"><span class="k">Review</span><span class="r-pill r-sen">SEN</span></span>
+                <span class="role-kv"><span class="k">UI edits</span><span class="r-pill r-dev">Dev</span><span class="r-pill r-cli">Client</span></span>
+              </div>
+
+              <div class="io-box io-input">
+                <div class="io-label">Input</div>
+                <div class="io-text">Stable, on-track KPIs from P07a Monitor plus Microsoft Clarity behaviour insights</div>
+              </div>
+
+              <div class="io-box io-output">
+                <div class="io-label">Output — Conversion goals &amp; optimisation</div>
+                <div class="cro-goals-box">
+                  <h5>Goals</h5>
+                  <ul class="mon-list">
+                    <li><span class="mon-num">1.</span><span>Lead (direct booking, revenue)</span></li>
+                    <li><span class="mon-num">2.</span><span>Lead Pipeline (booknow clicks, contact us)</span></li>
+                  </ul>
+                </div>
+                <ul class="item-list">
+                  <li><strong>CRO execution:</strong> Optimise booking and organic-lead funnels (UI, CTA, friction)</li>
+                  <li><strong>AI conversion:</strong> Expand prompts and optimise AI-cited standout pages</li>
+                  <li><strong>On-demand UI/UX audit:</strong> Annotated UX report and Clarity records</li>
+                </ul>
+              </div>
+
+              <div class="flow-logic-box">
+                <div class="logic-line"><span class="logic-tag lt-no">Not working</span><span>Loop back to the previous relevant step (P06 / P07a)</span></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- HANDOVER BLUE BAND -->
+          <div class="handover-band" data-theme="blue" id="node-handover" data-phase="handover">
+            <div class="handover-left">
+              <div class="handover-title">
+                <h4>Handover — Taking over an existing project</h4>
+                <small>Enters directly at P05 Audit and P06 Execution</small>
+              </div>
+              <div class="handover-steps">
+                <span class="ho-step">Handover from previous owner</span>
+                <svg class="hop-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                <span class="ho-step">Review existing plan</span>
+                <svg class="hop-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                <span class="ho-step">Review onboarding form</span>
+                <svg class="hop-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                <span class="ho-step">Catch-up with old PIC + AM/PM</span>
+                <svg class="hop-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                <span class="ho-step ho-target">P05 Audit &amp; P06 Execution</span>
+              </div>
+            </div>
+
+            <div class="legend-keys">
+              <span class="lk-item"><span class="lk-line"></span> Primary flow</span>
+              <span class="lk-item"><span class="lk-line lk-loop"></span> Return loop</span>
+              <span class="lk-item"><span class="lk-line lk-opt"></span> Feedback / CRO gate</span>
+            </div>
+          </div>
+
+        </div>
       </div>
-      <p><b>PIC</b> (SEO Senior/Junior/Intern) runs the work; <b>SEN</b> reviews &amp; owns quality; <b>AM/PM</b> is the only one who sends to the client. <b>L</b> (SEO Leader/Manager) approves the <b>backlink budget</b>, sets direction &amp; reviews when there's a problem. <b>Dev</b> (internal) and the <b>Client</b> / client's dev make website changes.</p>
     </div>
-    <div class="legend">
-      <h3>What each stage needs — and where Claude helps</h3>
-      <div class="legitem"><svg class="ic"><use href="#i-claudecode"/></svg> <b>Claude Code</b> can run it</div>
-      <div class="legitem"><svg class="ic"><use href="#i-claude"/></svg> <b>Claude skill</b> · <svg class="ic"><use href="#i-plug"/></svg> <b>Connector</b> · <svg class="ic"><use href="#i-github"/></svg> <b>GitHub context</b></div>
-      <div class="states">
-        <span><span class="dotc on"></span> Claude supports well</span>
-        <span><span class="dotc part"></span> partial — needs data / a human to finish</span>
-        <span><span class="dotc off"></span> human-owned (left blank)</span>
-      </div>
-    </div>
-  </div>
+  </main>
 
-  <div class="ptr">
-    <svg class="ic" style="color:var(--violet-ln)"><use href="#i-claude"/></svg>
-    <span>Pick <b>tier</b>, <b>automation level</b> and <b>brand / website strength</b> at project start — they set the KPI, effort and what AI can do. They live on the <a href="./project-setup.html">Project setup dashboard</a>.</span>
-  </div>
-
-  <!-- PART A -->
-  <div class="parthd"><h2>Part A · Diagnose &amp; Plan</h2><span class="note">P01 → P04 build evidence and lock the plan. Each gate must pass before the next stage. Weeks 1–3.</span></div>
-
-  <div class="track">
-    <div class="start">New project /<br>new client</div>
-    <svg class="cv" viewBox="0 0 44 38" fill="none" aria-hidden="true"><path d="M3 12 C 20 12, 24 26, 40 26" stroke="currentColor" stroke-width="1.6" marker-end="url(#ca)"/></svg>
-
-    <article class="stage edge-blue">
-      <div class="stage-hd"><span class="code">P01 · Onboarding</span><span class="when">Week 1</span></div>
-      <div class="stage-bd">
-        <div class="kv"><span class="k">Own</span><span class="v"><span class="chip c-ampm">AM/PM</span> · review <span class="chip c-pic">PIC</span></span></div>
-        <div class="kv"><span class="k">In</span><span class="v">Onboarding Form (Google Sheet)</span></div>
-        <div class="kv"><span class="k">Out</span><span class="v">Brand &amp; site · main SEO language · contract term · keyword themes · product &amp; USP (direct vs OTA) · market, audience, competitors</span></div>
-        <div class="kv"><span class="k">Access</span><span class="v">GBP · GA4* · GSC* · CMS* · GTM · Booking/PMS (opt) &nbsp;<span style="font-size:10px;color:var(--ink-3)">*required</span></span></div>
-        <div class="gate">
-          <div class="g"><span class="y">OK →</span><span>P02 Access &amp; Tracking</span></div>
-          <div class="g"><span class="n">Gap →</span><span>AM/PM → Client (note assets with no access granted)</span></div>
+  <!-- ==================== VIEW 2: TIMELINE AXIS ==================== -->
+  <section class="view-panel" id="view-timeline">
+    <div class="timeline-wrap">
+      <div class="tl-hero">
+        <div>
+          <h2><span class="hop-gradient-text">Delivery timeline axis</span></h2>
+          <p>Each phase aligns directly to the Week 1 to Month 3+ delivery schedule so parallel workstreams, handoffs and ongoing loops are clear at a glance. Select any phase bar to open full Input, Output and Gate details.</p>
         </div>
-        <div class="caps">
-          <span class="cap on"><svg class="ic"><use href="#i-claudecode"/></svg>Claude Code</span>
-          <span class="cap on"><svg class="ic"><use href="#i-plug"/></svg>Sheets</span>
-          <span class="cap part"><svg class="ic"><use href="#i-github"/></svg>grant access = human</span>
+        <span class="ai-top-pill"><span class="ai-dot"></span>Claude AI support tag</span>
+      </div>
+
+      <div class="timeline-board">
+        <div class="tl-inner">
+          <div class="tl-axis-header">
+            <div class="tl-axis-cell">Workstream<small>Select any bar for details</small></div>
+            <div class="tl-axis-cell">Week 1<small>Kick-off</small></div>
+            <div class="tl-axis-cell">Week 2<small>Research</small></div>
+            <div class="tl-axis-cell">Week 3<small>Plan sign-off</small></div>
+            <div class="tl-axis-cell">Week 4<small>Audit / Tech</small></div>
+            <div class="tl-axis-cell">Week 5<small>Audit to Fix</small></div>
+            <div class="tl-axis-cell">Week 6<small>Execution</small></div>
+            <div class="tl-axis-cell">Week 7<small>Off-site &amp; GEO</small></div>
+            <div class="tl-axis-cell">Week 8<small>KPI review</small></div>
+            <div class="tl-axis-cell">Month 3+<small>Ongoing &amp; CRO</small></div>
+          </div>
+          <div id="tl-lanes-container"></div>
         </div>
       </div>
-    </article>
-    <svg class="cv" viewBox="0 0 44 38" fill="none" aria-hidden="true"><path d="M3 19 C 18 19, 26 19, 40 19" stroke="currentColor" stroke-width="1.6" marker-end="url(#ca)"/></svg>
-
-    <article class="stage edge-purple">
-      <div class="stage-hd"><span class="code">P02 · Access &amp; Tracking</span><span class="when">Week 1–2</span></div>
-      <div class="stage-bd">
-        <div class="kv"><span class="k">Own</span><span class="v"><span class="chip c-pic">PIC</span></span></div>
-        <div class="kv"><span class="k">Out</span><span class="v">Correct permission levels verified + <b>historical data</b> + GTM key events set &amp; logged</span></div>
-        <ul class="note-list">
-          <li>Brand-new accounts have <b>no historical data</b> → ask the client to share the <b>already-tracked</b> GA4 / GSC / GBP for past data.</li>
-          <li>GSC domain / URL version must match the site's main version (e.g. <code>www.domain.com</code>).</li>
-          <li><b>GTM:</b> G-Tag correct across the whole site + Booking page; Key Events set correctly &amp; completely; note Tag / Trigger / Event name in a Sheet <span style="color:var(--ink-3)">(Claude Code helps)</span>.</li>
-          <li>Booking / PMS / Lead tracking (opt) → see Lead, Contact, Form or Booking Success to compare with the Key Events.</li>
-        </ul>
-        <div class="gate">
-          <div class="g"><span class="y">OK →</span><span>P03 Research &amp; Analysis</span></div>
-          <div class="g"><span class="n">Not OK →</span><span>back to P01</span></div>
-        </div>
-        <div class="caps">
-          <span class="cap on"><svg class="ic"><use href="#i-claudecode"/></svg>GTM events</span>
-          <span class="cap on"><svg class="ic"><use href="#i-plug"/></svg>Connector</span>
-          <span class="cap part"><svg class="ic"><use href="#i-github"/></svg>access = human</span>
-        </div>
-      </div>
-    </article>
-    <svg class="cv" viewBox="0 0 44 38" fill="none" aria-hidden="true"><path d="M3 19 C 18 19, 26 19, 40 19" stroke="currentColor" stroke-width="1.6" marker-end="url(#ca)"/></svg>
-
-    <article class="stage edge-green">
-      <div class="stage-hd"><span class="code">P03 · Research &amp; Analysis</span><span class="when">Week 2–3</span></div>
-      <div class="stage-bd">
-        <div class="kv"><span class="k">Own</span><span class="v"><span class="chip c-pic">PIC</span> · approve <span class="chip c-sen">SEN</span></span></div>
-        <div class="kv"><span class="k">In</span><span class="v">P01 + P02 + market &amp; competitor data (SE Ranking / SEMrush)</span></div>
-        <div class="kv"><span class="k">Out</span><span class="v"><b>3 required deliverables</b> → Branding Guideline · Quick-Win Tactics · SEO/GEO Winning Strategy <span style="font-size:10px;color:var(--ink-3)">(bands ↓)</span></span></div>
-        <div class="gate">
-          <div class="g"><span class="y">OK →</span><span>P04 SEO/GEO Plan</span></div>
-          <div class="g"><span class="n">Not OK →</span><span>SEN / SEO Leader</span></div>
-        </div>
-        <div class="caps">
-          <span class="cap on"><svg class="ic"><use href="#i-claudecode"/></svg>Claude Code</span>
-          <span class="cap on"><svg class="ic"><use href="#i-claude"/></svg>Skill</span>
-          <span class="cap on"><svg class="ic"><use href="#i-plug"/></svg>Connector</span>
-          <span class="cap on"><svg class="ic"><use href="#i-github"/></svg>Context</span>
-        </div>
-      </div>
-    </article>
-    <svg class="cv lg" viewBox="0 0 60 38" fill="none" aria-hidden="true"><path d="M3 19 C 26 19, 36 19, 56 19" stroke="currentColor" stroke-width="1.6" marker-end="url(#ca)"/></svg>
-
-    <article class="stage wide edge-amber">
-      <div class="stage-hd"><span class="code">P04 · SEO/GEO Plan</span><span class="when">Week 2–3</span></div>
-      <div class="stage-bd">
-        <div class="kv"><span class="k">Own</span><span class="v"><span class="chip c-pic">PIC</span> · review <span class="chip c-sen">SEN</span> · approve <span class="chip c-client">Client</span></span></div>
-        <div class="kv"><span class="k">In</span><span class="v">P03 Research &amp; Analysis</span></div>
-        <div class="kv"><span class="k">AI</span><span class="v">Claude drafts 4 of the 7 Format-chung tabs well:</span></div>
-        <div class="subflow">
-          <div class="sstep ai"><b>Foundation</b></div>
-          <div class="sstep ai"><b>Problem Pattern</b></div>
-          <div class="sstep ai"><b>Technical Baseline</b></div>
-          <div class="sstep ai"><b>Offsite</b></div>
-        </div>
-        <div class="kv"><span class="k">Human</span><span class="v">Needs a human / data:</span></div>
-        <div class="subflow">
-          <div class="sstep no"><b>Tracking</b></div>
-          <div class="sstep no"><b>Content Plan</b></div>
-          <div class="sstep no"><b>Measurement</b></div>
-        </div>
-        <div class="gate">
-          <div class="g"><span style="color:var(--ink-3);font-weight:700">Flow</span><span>Plan → AM/PM → Client → PIC</span></div>
-          <div class="g"><span class="y">Approved →</span><span>P04′ Tracking Setup + P05</span></div>
-          <div class="g"><span class="n">Not →</span><span>revise P04</span></div>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <!-- GEO attribute band (part of P03 Branding Guideline) -->
-  <section class="band teal" aria-label="Brand and GEO attribute thinking">
-    <div class="band-hd">
-      <span class="newpill t">P03 · GEO</span>
-      <span class="star">Brand &amp; GEO · the standout attribute</span>
-      <span class="band-sub">The heart of P03's <b>Branding Guideline</b>. Before prompts and content, find the brand's <em>standout attribute</em>. In AI search, the more unique the attribute, the more readily AI recommends the brand for it — so this decides the prompt set, the entity audit and the content angle.</span>
-    </div>
-    <div class="attr">
-      <div class="atier root">
-        <div class="an">Root <span class="meter">low diff.</span></div>
-        <p>Every competitor has it — "for families", "for business", "in &lt;city&gt;". Table stakes; hard to get cited for it alone.</p>
-      </div>
-      <div class="atier rare">
-        <div class="an">Rare <span class="meter">med diff.</span></div>
-        <p>Harder to match — "luxury", "private beach", "boutique". A real edge over most rivals.</p>
-      </div>
-      <div class="atier unique">
-        <div class="an">Unique <span class="meter">high diff.</span></div>
-        <p>One of a kind — "under-water hotel". Highest differentiation → AI recommends it most readily.</p>
-      </div>
-    </div>
-    <div class="attr-out">
-      <b>Pick the standout attribute the brand wants to own</b> — e.g. <i>"luxury beachfront in Phu Quoc"</i>. That single decision drives the <b>prompt set</b> (Plan · Tracking tab), the <b>Entity Audit</b> (is that attribute consistently tied to the brand on-site and across the web?), and the <b>content angle</b>. It also shapes the <b>Branding Guideline</b> (<code>/brand-init</code>) the writers use.
     </div>
   </section>
 
-  <!-- P03 outputs: Quick-Win + Winning Strategy -->
-  <section class="band gold" aria-label="P03 output Quick-Win Tactics and Winning Strategy">
-    <div class="band-hd">
-      <span class="newpill g">P03 · PIVOTAL</span>
-      <span class="star">★ Quick-Win Tactics &amp; SEO/GEO Winning Strategy</span>
-      <span class="band-sub">The other two required P03 outputs. <em>Quick-Win</em> = what to do first for fast results; the <em>Winning Strategy</em> = the path that hits KPI and drives bookings, submits, revenue. Together they order P05 &amp; P06.</span>
-    </div>
-    <div class="band-bd">
-      <div class="col">
-        <h4><span class="tagq">A · DO FIRST</span> Quick-Win Tactics / Quick Audit</h4>
-        <ul class="items">
-          <li><b>Keyword cannibalisation</b> — merge/route competing URLs, pick the money page</li>
-          <li><b>Branding keywords</b> — own brand + "menu / price / offer / review" intent</li>
-          <li><b>Technical issues</b> — index blockers, missing schema on revenue pages</li>
-          <li><b>Optimise money pages</b> — title / H1 / meta / schema / CTA</li>
-          <li><b>Page speed &amp; UI-UX</b> — quick wins on core pages</li>
-        </ul>
+  <!-- ==================== DETAIL SLIDE-OVER PANEL ==================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="detail-drawer" id="detail-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="time-pill" id="d-time" style="margin-bottom:8px; display:inline-block;"></span>
+        <h3 id="d-title">Phase title</h3>
       </div>
-      <div class="col">
-        <h4><span class="tags">B · WIN</span> SEO/GEO Winning Strategy (path to KPI)</h4>
-        <ul class="items">
-          <li><b>Content strategy</b> — own the whole problem-pattern cluster</li>
-          <li><b>On-page &amp; Programmatic</b> — templates: best-time-to-visit, food guide, best-hotel-near-X</li>
-          <li><b>Local SEO</b> — GBP, local landing pages, reviews, map pack</li>
-          <li><b>Off-page / authority</b> — digital PR, lift GEO citations <span style="font-size:10px;color:var(--ink-3)">(cost → L approves)</span></li>
-          <li><b>Technical (UI/UX) + GEO</b> — answer chunks, entities, the standout attribute</li>
-        </ul>
-      </div>
+      <button class="drawer-close" id="drawer-close">Close</button>
     </div>
-  </section>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
 
-  <!-- P04' Report & Tracking Setup -->
-  <section class="band plain" aria-label="P04 prime Report and Tracking Setup">
-    <div class="band-hd">
-      <span class="newpill b">P04′</span>
-      <span class="star">Report &amp; Tracking Setup</span>
-      <span class="band-sub">Runs the moment the Plan is approved — <span class="chip c-pic">PIC</span> provisions the full workspace &amp; tool stack (~2 hours). This is where all the tracking tools are wired up, not P02.</span>
-    </div>
-    <div class="tstack">
-      <div class="tcard conn"><div class="tn">Project Folder</div><div class="tr">Drive — all project files</div><span class="tt">Google Drive</span></div>
-      <div class="tcard conn"><div class="tn">SEO/GEO Masterfile</div><div class="tr">Plan + delivery tabs</div><span class="tt">Google Sheets</span></div>
-      <div class="tcard conn"><div class="tn">Asana Project</div><div class="tr">From template — tasks</div><span class="tt">Asana</span></div>
-      <div class="tcard conn"><div class="tn">Claude Project / GitHub</div><div class="tr">Repo + skills</div><span class="tt">GitHub</span></div>
+  <script>
+    const PHASE_DATA = {
+      p01: {
+        title: "P01 — Onboarding",
+        timeline: "Week 1 (1 week)",
+        roles: { owner: ["AM/PM"], reviewer: ["SEO PIC"], approver: ["None"] },
+        input: "Client Onboarding Form (Google Sheet)",
+        outputs: [
+          { group: "1. Core project information", items: ["Brand and target website / landing pages for SEO", "Primary SEO language(s)", "Contract duration and committed keyword themes"] },
+          { group: "2. Priority products, services and USPs", items: ["SEO/GEO growth expectations and objectives", "Unique selling propositions (for example, direct-booking advantages vs OTAs)"] },
+          { group: "3. Market and competitive landscape", items: ["Target audience / Ideal Customer Profiles (ICPs)", "Target geographic market and sector", "Direct business and organic competitors"] },
+          { group: "4. Asset access requests", items: ["Google Analytics 4 (Required)", "Google Search Console (Required)", "CMS — WordPress, Shopify, etc. (Required)", "Google Business Profile / GMB (Key)", "Google Tag Manager (Key)", "Booking Engine / PMS (Optional)"] }
+        ],
+        flow: [
+          "If output is complete (True): proceed to P02: Access & Tracking",
+          "If information or access is missing (False): AM/PM follows up with Client and logs inaccessible assets"
+        ]
+      },
+      p02: {
+        title: "P02 — Access & Tracking",
+        timeline: "Week 1–2 (GA4 and GSC in W1; GTM by W2)",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC"], approver: ["None"] },
+        input: "Access credentials and asset links collected in P01",
+        outputs: [
+          {
+            group: "Access and tracking verification checklist",
+            items: [
+              "GA4 (Required): Admin/Manager permission with verified historical data.",
+              "GSC (Required): Owner/Manager permission with historical data; domain or URL version matches the primary canonical site.",
+              "CMS (Required): Admin/Editor role (WordPress, Shopify...). Note any custom CMS or restricted permissions.",
+              "Google Business Profile (Key): Manager access across all brand locations.",
+              "GTM (Key): G-Tag firing across all pages and Booking Flow; Key Events configured and logged (Tag, Trigger, Event Name).",
+              "Booking Engine / PMS / Lead Tracking (Optional): Visibility into leads, forms or booking confirmations to cross-check Key Events."
+            ]
+          }
+        ],
+        flow: [
+          "If all critical access and tracking pass (True): proceed to P03: Research & Analysis",
+          "If incomplete or blocked (False): return to P01: Onboarding for AM/PM follow-up"
+        ]
+      },
+      p03: {
+        title: "P03 — Research & Analysis",
+        timeline: "Week 2 (1 week)",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["SEO Senior (internal)", "Client (Branding Guideline confirmed with P04 Plan)"] },
+        input: "Verified P01 and P02 outputs plus market and competitor data (SE Ranking / SEMrush)",
+        outputs: [
+          { group: "1. Branding guideline (Required)", items: ["Brand overview and standout attributes", "Target audience and tone of voice", "Core products/services and editorial content rules", "Sent to Client for approval and confirmation together with the P04 SEO/GEO Plan"] },
+          { group: "2. Quick-win tactics / Quick audit (Required)", items: ["Keyword cannibalisation and branding keywords", "High-impact technical issues", "Money page optimisation, page speed and UI-UX quick wins"] },
+          { group: "3. SEO/GEO winning strategy (Required)", items: ["Content strategy and Programmatic SEO strategy", "Technical optimisation (UI/UX) and On-page strategy", "Off-page strategy and Local SEO strategy"] }
+        ],
+        flow: [
+          "If approved by SEO Senior (True): proceed to P04 (Branding Guideline is sent for Client confirmation alongside the SEO/GEO Plan)",
+          "If revisions are needed (False): align with SEO Senior"
+        ]
+      },
+      p04: {
+        title: "P04 — SEO/GEO Plan & P04' Report/Tracking Setup",
+        timeline: "Week 3 (Plan) + 2 hours post-approval (P04' setup)",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["Client"] },
+        input: "Approved P03 Research & Analysis (Branding guideline, Quick audit and Winning strategy)",
+        outputs: [
+          {
+            group: "P04 — Client SEO/GEO plan (7 sections) + Branding guideline sign-off",
+            items: [
+              "1. Foundation: Core information from Onboarding Form (products/services, ICPs, target market, competitors, SEO/GEO goals).",
+              "2. Problem pattern: Customer journey analysis (Pattern, Trigger, Need, Constraints, Buying Criteria, Objections, Proof) and SEO/GEO solutions.",
+              "3. Technical baseline: Baseline technical audit structured across 4 layers — Access, Legibility, Entity and Architecture.",
+              "4. Offsite: GBP optimisation, posting cadence, OTA entity audit, citations/directories, partnerships and link roadmap.",
+              "5. Tracking: Committed keywords grouped by Category, matched URLs and AI prompt tracking.",
+              "6. Content plan: Content strategy split into Infrastructure (optimising core money pages) and Velocity (monthly new SEO/GEO content).",
+              "7. Measurement: Committed KPIs and forecasts — Organic traffic, AI traffic, Bookings, Leads, AI visibility and citations.",
+              "Branding guideline (from P03) confirmed and approved by Client together with this Plan."
+            ],
+            link: { label: "Open sample SEO/GEO Plan sheet", url: "https://docs.google.com/spreadsheets/d/12UUCJkcj8BoajqievFm5jukEBe_brdP_rZVX5vEmmGY/edit?usp=sharing" }
+          },
+          {
+            group: "P04' — Report, tracking and automated alert setup (2 hours)",
+            items: [
+              "Workspace and ops: Project Folder (Drive), SEO/GEO Masterfile, Asana Project Template, Claude Project / GitHub Repo.",
+              "Rank and reporting: SE Ranking (alerts enabled), Agency Analytics, elaphos / INGENTIQ (alerts enabled).",
+              "Technical and analytics: Ahrefs Audit (alerts enabled), Bing Webmaster Tools, Microsoft Clarity, Plugin Umbrella (security alerts enabled).",
+              "Local and commerce: Google Merchant Center (e-commerce), GBP Post Auto."
+            ]
+          }
+        ],
+        flow: [
+          "SEO/GEO Plan + Branding Guideline -> AM/PM -> Client approval & confirmation -> SEO PIC",
+          "If approved: trigger P04' (Tracking & alert setup) and P05 (Audit)",
+          "If not approved: revise P04: SEO/GEO Plan"
+        ]
+      },
+      p05: {
+        title: "P05 — Audit",
+        timeline: "Week 4–5 (2 weeks)",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["None"] },
+        input: "Approved P04 SEO/GEO Plan plus P03 Quick audit and Winning strategy",
+        outputs: [
+          {
+            group: "1. Technical audit",
+            items: [
+              "Crawl, index and ranking: Crawl budget, index/rank issues, status codes, JS rendering, semantic HTML, bot access, robots.txt, sitemap.xml, llms.txt.",
+              "UI-UX and security: Booking flow, Core Web Vitals/page speed, readability, mobile UX; plugins, updates, malware, firewall.",
+              "On-site / On-page: Meta tags, headings, titles, alt text, internal linking, crawl depth, canonical, hreflang, follow/index tags."
+            ]
+          },
+          { group: "2. Content audit", items: ["Categorise all URLs: High Traffic, Underperforming, Low/No Traffic", "Assign concrete actions: Remove, NoIndex, Redirect, Revamp & Update, or Follow"] },
+          { group: "3. Brand audit / Local SEO", items: ["Ensure brand entity consistency across Google/AI Search and key entity pages (company details, T&Cs, privacy policy, team)", "Resolve brand-related keywords missing user search intent (brand + menu, price, offer, deal, promotions, review)"] },
+          { group: "4. Backlinks audit and plan", items: ["Prioritised backlink acquisition plan and list of toxic domains to disavow"] }
+        ],
+        flow: [
+          "SEO PIC completes all four audits -> SEO Senior reviews quality and locks prioritised sheets",
+          "Reviewed: hand off prioritised audit backlog to P06: Execution",
+          "Rework needed: refine audit findings with SEO Senior"
+        ]
+      },
+      p06: {
+        title: "P06 — Execution (Overview)",
+        timeline: "Quick-wins first · P06a Monthly · P06b W4–W6 · P06c & P06d W6–W8",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["Client (P06a, P06b)", "SEO Leader/ Manager (P06c, P06d)"] },
+        input: "Approved P04 SEO/GEO Plan, confirmed Branding Guideline, P03 Quick-win tactics, P05 Audit sheets and corrective loops from P07a / P07b",
+        outputs: [
+          { group: "Step 1 — Quick-win tactics", items: ["Deploy immediate fast-impact fixes identified in P03 Quick audit before scaling the four execution tracks."] },
+          { group: "Four main execution tracks (select any track card for full details)", items: ["P06a · Content execution (Monthly · Client approve): 3–5 intent-matched, Brand-compliant E-E-A-T articles/month + multilingual proofreading loop.", "P06b · Technical execution (W4–W6 · Client approve): Fix Technical Audit issues + enable recurring automated daily/weekly status audits.", "P06c · Off-site execution (W6–W8 · SEO Leader/ Manager approve): GBP, GBP Post Auto, Disavow in GSC + optional Citations, Textlink, Digital PR & Outreach.", "P06d · GEO execution (W6–W8 · SEO Leader/ Manager approve): Brand & GEO Attribute Thinking (Root / Rare / Unique) driving Tracking prompts, Entity Audit & Content angle."] }
+        ],
+        flow: [
+          "All shipped work across P06a–P06d enters P07a Monitor for KPI, Observe and automated alert tracking."
+        ]
+      },
+      p06a: {
+        title: "P06a — Content execution",
+        timeline: "Monthly (recurring)",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["Client"] },
+        input: "Content Audit & Content Plan (P05: Audit) / Strategy (P04: SEO/GEO Plan)",
+        outputs: [
+          {
+            group: "3–5 articles per month — Quality criteria",
+            items: [
+              "Search intent match: Directly satisfies user needs behind each target keyword.",
+              "Brand compliance: Strictly adheres to the Client-confirmed Branding Guidelines.",
+              "Accuracy and freshness: Verified, complete and up-to-date information.",
+              "E-E-A-T signals: Demonstrates clear Experience, Expertise and Authority."
+            ]
+          }
+        ],
+        flow: [
+          "Primary flow: Content Drafts -> AM/PM -> Client Feedback -> Incorporate into the Brand Guidelines -> SEO PIC -> Publish",
+          "Other languages (Thai, Japanese, Korean, Chinese, etc.): Proofread -> AM/PM -> Client Feedback -> Incorporate into the Brand Guidelines"
+        ]
+      },
+      p06b: {
+        title: "P06b — Technical execution",
+        timeline: "Week 4–6 (2 weeks)",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["Client"] },
+        input: "P04: SEO/GEO Plan & Technical Audit file (from P05)",
+        outputs: [
+          {
+            group: "Technical deliverables",
+            items: [
+              "Fix and resolve all prioritised issues in the Technical Audit file (SEO PIC / Dev coordination).",
+              "Set up recurring website technical audits and status reports (daily/weekly) using Ahrefs Audit, SE Ranking Audit, elaphos, Plugin Umbrella, etc."
+            ]
+          }
+        ],
+        flow: [
+          "Technical Audit -> AM/PM -> Client Approve -> SEO PIC / Dev Fix -> Report"
+        ]
+      },
+      p06c: {
+        title: "P06c — Off-site execution",
+        timeline: "Week 6–8 (1 month)",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["SEO Leader/ Manager"] },
+        input: "P04: SEO/GEO Plan & P05: Backlinks Plan & Audit",
+        outputs: [
+          {
+            group: "Off-site & local authority deliverables",
+            items: [
+              "Google Business Profile (Required): Optimise category, name, address, phone, contact, description, amenities and images.",
+              "GBP Post (Key): Set up automated posting and content plan in Google Sheet.",
+              "Submit List of Domains to Disavow in Google Search Console (Key).",
+              "Social Profile, Forum & Citation (Optional): 50–100 links.",
+              "Textlink (Optional): 1,000 links for 3–6 months.",
+              "Digital PR (Optional): 1–2 packages.",
+              "Outreach (Optional): 10–20 outreach/month."
+            ],
+            link: { label: "Open GBP Post plan sheet", url: "https://docs.google.com/spreadsheets/d/1Ms8QRiSUr4A3jd5N1kSx91cMfFgOOE8_OwWJkp_fNSU/edit?usp=sharing" }
+          }
+        ],
+        flow: [
+          "SEO Leader/ Manager Approve -> Work with backlink vendors -> Reporting file"
+        ]
+      },
+      p06d: {
+        title: "P06d — GEO execution",
+        timeline: "Week 6–8 (1 month)",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["SEO Leader/ Manager"] },
+        input: "P04: SEO/GEO Plan & P05: Brand & Local Audit",
+        outputs: [
+          {
+            group: "Brand & GEO · Attribute thinking",
+            items: [
+              "Before prompts and content, identify the brand's standout attribute. In AI search, the more unique an attribute, the more readily AI recommends the brand for it.",
+              "Root (low diff.): Every competitor has it — 'for families', 'for business', 'in <city>'. Table stakes; hard to get cited for it alone.",
+              "Rare (med diff.): Harder to match — 'luxury', 'private beach', 'boutique'. A real edge over most rivals.",
+              "Unique (high diff.): One of a kind — 'under-water hotel'. Highest differentiation; AI recommends it most readily."
+            ]
+          },
+          {
+            group: "Downstream execution driven by the chosen standout attribute",
+            items: [
+              "Pick the standout attribute to own (for example, 'luxury beachfront in Phu Quoc').",
+              "Prompt set: Shapes the committed AI prompts in the Plan (Tracking tab).",
+              "Entity Audit & execution: Ensures the attribute is consistently tied to the brand on-site and across the web.",
+              "Content angle & Brand Guideline: Shapes editorial positioning for writers (writing for a luxury guest differs from a business guest)."
+            ]
+          }
+        ],
+        flow: [
+          "Proposed flow (confirm): Define standout attribute -> SEN review -> SEO Leader/ Manager approve -> Sync across Entity, Tracking prompts and Content angle"
+        ]
+      },
+      p07a: {
+        title: "P07a — Monitor",
+        timeline: "Week 5+ · Ongoing (automated alerts + KPI tracking)",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO Senior"], approver: ["None"] },
+        input: "Live P06 deliverables, P04 Measurement KPIs and automated alerts configured during P04' setup",
+        outputs: [
+          { group: "1. KPIs (Core outcome metrics)", items: ["1. Organic / AI Session", "2. AI Visibility", "3. Keyword Ranking"] },
+          {
+            group: "2. Observe (Supporting trend signals)",
+            items: [
+              "1. Branded Clicks",
+              "2. Total Keyword Ranking Improvement",
+              "3. GBP's Impression & Interactions",
+              "4. GSC Impressions",
+              "5. Direct Traffic",
+              "6. Revenue-page Traffic"
+            ]
+          },
+          {
+            group: "3. Automated tool alerts (configured in P04' — no manual daily check)",
+            items: [
+              "Site Health alerts from Ahrefs Audit",
+              "Crawl & Index alerts from Google Search Console",
+              "Site Audit alerts from SE Ranking",
+              "Security and plugin alerts from Plugin Umbrella",
+              "Page Speed alerts from elaphos"
+            ]
+          }
+        ],
+        flow: [
+          "If KPIs drop, miss target or a tool alert fires: SEO Senior reviews and loops corrective actions back to P06: Execution",
+          "Verified KPIs and Observe signals feed into P07b: Report",
+          "Once KPIs are stable and on-track: advance to conversion optimisation in P08: CRO"
+        ]
+      },
+      p07b: {
+        title: "P07b — Report",
+        timeline: "Weekly / Bi-weekly · Monthly · Every 6 / 12 months",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO Senior"], approver: ["None"] },
+        input: "Verified KPIs, Observe and alert logs from P07a, Goals from P08 CRO, plus Asana and Agency Analytics",
+        outputs: [
+          {
+            group: "Three reporting deliverables",
+            items: [
+              "1. Weekly / Bi-weekly report (Asana): Internal project status, run-rate vs plan, done/undone tasks, blockers and next steps.",
+              "2. Monthly report (Agency Analytics): Client report covering KPIs, Goals and Observe vs target, work delivered and next-month plan plus Client call.",
+              "3. Executive report (Every 6 / 12 months — Canva): Business outcomes (leads, direct bookings, revenue), AI visibility and leadership roadmap."
+            ]
+          }
+        ],
+        flow: [
+          "If KPIs decline or miss targets: return to P06: Execution",
+          "If KPIs are stable and on-track: continue conversion optimisation in P08: CRO"
+        ]
+      },
+      p08: {
+        title: "P08 — CRO",
+        timeline: "Month 3+ · Conversion optimisation & scale",
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO Senior"], approver: ["Client (for live UI/site edits)"] },
+        input: "Stable, on-track KPIs from P07a Monitor plus Microsoft Clarity user behaviour insights",
+        outputs: [
+          { group: "1. Conversion goals", items: ["1. Lead (direct booking, revenue)", "2. Lead Pipeline (booknow clicks, contact us)"] },
+          {
+            group: "2. CRO and AI conversion execution",
+            items: [
+              "CRO execution (PIC, SEN): Optimise direct-booking and organic-lead conversion — interface clarity, CTA placement and booking-funnel friction.",
+              "AI conversion (PIC): Expand competitive prompts and optimise the pages AI search cites for standout brand attributes.",
+              "On-demand UI/UX audit (Dev / Client): Annotated UX report and Microsoft Clarity recordings tied to design updates."
+            ]
+          }
+        ],
+        flow: [
+          "If any conversion optimisation step is not working: loop back to the previous relevant step (P06 Execution or P07a Monitor)"
+        ]
+      },
+      handover: {
+        title: "Handover — Taking over an existing project",
+        timeline: "Transition -> Enters directly at P05 Audit and P06 Execution",
+        roles: { owner: ["SEO PIC", "AM/PM"], reviewer: ["SEO Senior"], approver: ["None"] },
+        input: "Existing approved SEO/GEO Plan, original Onboarding Form, performance history and previous owner notes",
+        outputs: [
+          {
+            group: "Handover sequence",
+            items: [
+              "1. Receive project handover from previous owner",
+              "2. Review existing approved SEO/GEO Plan",
+              "3. Review original Client Onboarding Form and asset access",
+              "4. Catch-up alignment call with previous SEO PIC and AM/PM"
+            ]
+          }
+        ],
+        flow: [
+          "Handover completed -> Enter directly at P05 (Audit) and P06 (Execution)"
+        ]
+      }
+    };
 
-      <div class="tcard conn"><div class="tn">SE Ranking</div><div class="tr">Rank, audit, AI visibility</div><span class="tt">Connector</span></div>
-      <div class="tcard conn"><div class="tn">Agency Analytics</div><div class="tr">GA4/GSC data, reports</div><span class="tt">Connector</span></div>
-      <div class="tcard ext"><div class="tn">INGENTIC</div><div class="tr">SEO tooling</div><span class="tt">External</span></div>
-      <div class="tcard ext"><div class="tn">elaphos</div><div class="tr">Monitoring / audit</div><span class="tt">External</span></div>
+    /* ==================== TABS ==================== */
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const viewPanels = document.querySelectorAll('.view-panel');
+    const canvasControls = document.getElementById('canvas-controls');
 
-      <div class="tcard ext"><div class="tn">Umbrella plugin</div><div class="tr">WordPress only</div><span class="tt">External · WP</span></div>
-      <div class="tcard ext"><div class="tn">Bing Webmaster Tools</div><div class="tr">Bing index &amp; search</div><span class="tt">External</span></div>
-      <div class="tcard ext"><div class="tn">Microsoft Clarity</div><div class="tr">Session records, UX</div><span class="tt">External</span></div>
-      <div class="tcard ext"><div class="tn">Ahrefs Audit</div><div class="tr">Technical audit</div><span class="tt">External</span></div>
+    navTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.view;
+        navTabs.forEach(t => t.classList.toggle('active', t === tab));
+        viewPanels.forEach(p => p.classList.toggle('active', p.id === `view-${target}`));
+        canvasControls.style.display = target === 'flowchart' ? 'flex' : 'none';
+        if (target === 'flowchart') requestAnimationFrame(drawConnectors);
+      });
+    });
 
-      <div class="tcard ext"><div class="tn">Google Merchant Center</div><div class="tr">E-commerce only</div><span class="tt">External</span></div>
-      <div class="tcard conn"><div class="tn">GBP Post Auto</div><div class="tr">Scheduled posts via Sheet</div><span class="tt">Google Sheets</span></div>
-    </div>
-  </section>
+    /* ==================== ZOOM, PAN & FIT ==================== */
+    const viewport = document.getElementById('canvas-viewport');
+    const wrapper = document.getElementById('board-scale-wrapper');
+    const board = document.getElementById('board-canvas');
+    const zoomReadout = document.getElementById('zoom-readout');
 
-  <!-- PART B -->
-  <div class="parthd"><h2>Part B · Audit, Execute &amp; Grow</h2><span class="note">After the plan is approved. Audit (P05) → Execute in three streams (P06) → Monitor (P07) → Convert &amp; Grow (P08). Re-audit quarterly.</span></div>
+    let currentZoom = 1;
 
-  <div class="flow-gate" style="margin-top:14px">
-    <span class="st">Plan approved</span><span class="ar">→</span>
-    <span class="st">P05 Audit &amp; Quick-Win</span><span class="ar">→</span>
-    <span class="st">P06 Execution</span><span class="ar">→</span>
-    <span class="st">P07 Monitor &amp; Report</span><span class="ar">→</span>
-    <span class="st">P08 Convert &amp; Grow</span>
-  </div>
+    function applyZoom(z) {
+      currentZoom = Math.max(0.45, Math.min(1.35, Number(z.toFixed(2))));
+      wrapper.style.transform = `scale(${currentZoom})`;
+      zoomReadout.textContent = `${Math.round(currentZoom * 100)}%`;
+      requestAnimationFrame(drawConnectors);
+    }
 
-  <!-- P05 Audit -->
-  <div class="seclabel">P05 · Audit &amp; Quick-Win Tactics <span>· <span class="chip c-pic" style="padding:1px 7px">PIC</span> → review SEN → approve <span class="chip c-client" style="padding:1px 7px">Client</span> · Week 4–6 · <span style="color:var(--green-ln)">●</span> Claude does it well · <span style="color:var(--amber-ln)">●</span> needs data / a human</span></div>
-  <div class="lanes">
-    <div class="lane l-tech">
-      <div class="lane-hd">Technical Audit<span class="mut">crawl · index · rank · UX · security · on-page</span><div class="own"><span class="chip c-pic">PIC</span><span class="chip c-dev">Dev</span></div></div>
-      <div class="lane-right">
-        <div class="lane-steps">
-          <span class="sstep"><i class="d ai"></i>Crawl budget</span>
-          <span class="sstep"><i class="d need"></i>Index &amp; rank issues <em>+GSC</em></span>
-          <span class="sstep"><i class="d ai"></i>Response codes</span>
-          <span class="sstep"><i class="d ai"></i>JS · semantic HTML</span>
-          <span class="sstep"><i class="d ai"></i>Bot access · robots.txt · sitemap.xml · llms.txt</span>
-          <span class="sstep"><i class="d need"></i>Booking flow · page speed · mobile · readability</span>
-          <span class="sstep"><i class="d need"></i>Security — plugins · updates · malware · firewall</span>
-          <span class="sstep"><i class="d ai"></i>On-page — meta · heading · title · alt · internal link · canonical · hreflang · follow/index</span>
+    function fitToViewport() {
+      const vw = viewport.clientWidth - 28;
+      const bw = 1984;
+      applyZoom(Math.min(1, Math.max(0.5, vw / bw)));
+      viewport.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => applyZoom(currentZoom + 0.1));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => applyZoom(currentZoom - 0.1));
+    document.getElementById('btn-zoom-fit').addEventListener('click', fitToViewport);
+
+    let isDragging = false, dragStartX = 0, dragStartY = 0, scrollStartX = 0, scrollStartY = 0, movedDist = 0;
+
+    viewport.addEventListener('mousedown', e => {
+      if (e.target.closest('.phase-card, .track-card, .handover-band, .role-filter-btn, button, a')) return;
+      isDragging = true;
+      movedDist = 0;
+      viewport.classList.add('dragging');
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      scrollStartX = viewport.scrollLeft;
+      scrollStartY = viewport.scrollTop;
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      movedDist = Math.hypot(dx, dy);
+      viewport.scrollLeft = scrollStartX - dx;
+      viewport.scrollTop = scrollStartY - dy;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      viewport.classList.remove('dragging');
+    });
+
+    /* ==================== ROLE FILTER ==================== */
+    let activeRole = null;
+    const roleBtns = document.querySelectorAll('.role-filter-btn');
+    const phaseCards = document.querySelectorAll('.phase-card');
+    const btnResetRole = document.getElementById('btn-reset-role');
+
+    function setRoleFilter(role) {
+      activeRole = activeRole === role ? null : role;
+      roleBtns.forEach(el => el.classList.toggle('selected', el.dataset.role === activeRole));
+      btnResetRole.style.display = activeRole ? 'inline-flex' : 'none';
+
+      phaseCards.forEach(card => {
+        if (!activeRole) {
+          card.classList.remove('dimmed', 'highlighted');
+        } else {
+          const roles = (card.dataset.roles || '').split(' ');
+          const match = roles.includes(activeRole);
+          card.classList.toggle('highlighted', match);
+          card.classList.toggle('dimmed', !match);
+        }
+      });
+    }
+
+    roleBtns.forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        setRoleFilter(btn.dataset.role);
+      });
+    });
+    btnResetRole.addEventListener('click', () => setRoleFilter(activeRole));
+
+    /* ==================== SVG FLOW CONNECTORS ==================== */
+    function getBox(id) {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const bRect = board.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      return {
+        x: (eRect.left - bRect.left) / currentZoom,
+        y: (eRect.top - bRect.top) / currentZoom,
+        w: eRect.width / currentZoom,
+        h: eRect.height / currentZoom,
+        cx: (eRect.left - bRect.left + eRect.width / 2) / currentZoom,
+        cy: (eRect.top - bRect.top + eRect.height / 2) / currentZoom,
+        r: (eRect.right - bRect.left) / currentZoom,
+        b: (eRect.bottom - bRect.top) / currentZoom
+      };
+    }
+
+    function createPath(d, opts = {}) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', opts.color || '#2e18cb');
+      p.setAttribute('stroke-width', opts.width || '2.2');
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('stroke-linejoin', 'round');
+      if (opts.dash) p.setAttribute('stroke-dasharray', opts.dash);
+      if (opts.marker) p.setAttribute('marker-end', `url(#${opts.marker})`);
+      return p;
+    }
+
+    function createPillLabel(x, y, text, bg = '#ffffff', color = '#2e18cb', bd = '#e3e0f5') {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      const w = Math.max(60, text.length * 6.0 + 20);
+      const h = 22;
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', x - w / 2);
+      rect.setAttribute('y', y - h / 2);
+      rect.setAttribute('width', w);
+      rect.setAttribute('height', h);
+      rect.setAttribute('rx', 11);
+      rect.setAttribute('fill', bg);
+      rect.setAttribute('stroke', bd);
+      rect.setAttribute('stroke-width', '1.4');
+
+      const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txt.setAttribute('x', x);
+      txt.setAttribute('y', y + 3.5);
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('font-size', '10');
+      txt.setAttribute('font-weight', '600');
+      txt.setAttribute('fill', color);
+      txt.setAttribute('font-family', 'Poppins, system-ui, sans-serif');
+      txt.textContent = text;
+
+      g.appendChild(rect);
+      g.appendChild(txt);
+      return g;
+    }
+
+    function drawConnectors() {
+      const g = document.getElementById('connector-paths');
+      if (!g) return;
+      g.innerHTML = '';
+
+      const start = getBox('node-start');
+      const p01 = getBox('node-p01');
+      const p02 = getBox('node-p02');
+      const p03 = getBox('node-p03');
+      const p04 = getBox('node-p04');
+      const p05 = getBox('node-p05');
+      const p06 = getBox('node-p06');
+      const p07a = getBox('node-p07a');
+      const p07b = getBox('node-p07b');
+      const p08 = getBox('node-p08');
+
+      if (!start || !p01 || !p04 || !p05 || !p06 || !p07a || !p07b || !p08) return;
+
+      // ROW 1 Horizontal
+      const y1 = p01.y + p01.h * 0.42;
+      g.appendChild(createPath(`M ${start.r + 2} ${start.cy} L ${p01.x - 4} ${start.cy}`, { marker: 'arr-main' }));
+      g.appendChild(createPath(`M ${p01.r + 2} ${y1} L ${p02.x - 4} ${y1}`, { marker: 'arr-main' }));
+      g.appendChild(createPath(`M ${p02.r + 2} ${y1} L ${p03.x - 4} ${y1}`, { marker: 'arr-main' }));
+      g.appendChild(createPath(`M ${p03.r + 2} ${y1} L ${p04.x - 4} ${y1}`, { marker: 'arr-main' }));
+
+      // P02 -> P01 Return Loop
+      const loop12Y = Math.max(p01.b, p02.b) + 18;
+      g.appendChild(createPath(
+        `M ${p02.cx - 25} ${p02.b + 2} L ${p02.cx - 25} ${loop12Y - 6} Q ${p02.cx - 25} ${loop12Y} ${p02.cx - 31} ${loop12Y} L ${p01.cx + 26} ${loop12Y} Q ${p01.cx + 20} ${loop12Y} ${p01.cx + 20} ${loop12Y - 6} L ${p01.cx + 20} ${p01.b + 5}`,
+        { color: '#9f1239', width: '1.8', dash: '5 4', marker: 'arr-loop' }
+      ));
+      g.appendChild(createPillLabel((p01.cx + p02.cx) / 2, loop12Y, 'If false: missing access', '#fff1f2', '#9f1239', '#fda4af'));
+
+      // ROW 1 -> ROW 2 Spine (P04 -> P05)
+      const r1Bottom = Math.max(p01.b, p02.b, p03.b, p04.b);
+      const spine12Y = r1Bottom + 44;
+      const p04ExitX = p04.cx + 40;
+      const p05EntryX = p05.cx;
+      const rad = 12;
+      g.appendChild(createPath([
+        `M ${p04ExitX} ${p04.b + 2}`,
+        `L ${p04ExitX} ${spine12Y - rad}`,
+        `Q ${p04ExitX} ${spine12Y} ${p04ExitX - rad} ${spine12Y}`,
+        `L ${p05EntryX + rad} ${spine12Y}`,
+        `Q ${p05EntryX} ${spine12Y} ${p05EntryX} ${spine12Y + rad}`,
+        `L ${p05EntryX} ${p05.y - 5}`
+      ].join(' '), { color: '#2e18cb', width: '2.4', marker: 'arr-main' }));
+      g.appendChild(createPillLabel((p04ExitX + p05EntryX) / 2 + 120, spine12Y, 'Plan & Brand guideline confirmed: start P05 Audit', '#f4f2fd', '#2e18cb', '#2e18cb'));
+
+      // ROW 2: P05 -> P06
+      const y2 = p05.y + p05.h * 0.45;
+      g.appendChild(createPath(`M ${p05.r + 2} ${y2} L ${p06.x - 4} ${y2}`, { marker: 'arr-main' }));
+
+      // ROW 2 <-> ROW 3 Non-crossing Closed Loop (P06 <-> P07a)
+      const r2Bottom = Math.max(p05.b, p06.b);
+      const midForwardY = r2Bottom + 23;
+      const midFeedbackY = r2Bottom + 50;
+
+      const p06OutX = p06.x + 190;
+      const p07aInX = p07a.x + 310;
+      g.appendChild(createPath([
+        `M ${p06OutX} ${p06.b + 2}`,
+        `L ${p06OutX} ${midForwardY - 8}`,
+        `Q ${p06OutX} ${midForwardY} ${p06OutX - 8} ${midForwardY}`,
+        `L ${p07aInX + 8} ${midForwardY}`,
+        `Q ${p07aInX} ${midForwardY} ${p07aInX} ${midForwardY + 8}`,
+        `L ${p07aInX} ${p07a.y - 5}`
+      ].join(' '), { color: '#2e18cb', width: '2.4', marker: 'arr-main' }));
+      g.appendChild(createPillLabel((p06OutX + p07aInX) / 2, midForwardY, 'Shipped work: monitor KPIs, Observe and tool alerts', '#ffffff', '#2e18cb', '#e3e0f5'));
+
+      const p07aBackX = p07a.r - 170;
+      const p06BackX = p06.cx + 60;
+      g.appendChild(createPath([
+        `M ${p07aBackX} ${p07a.y - 2}`,
+        `L ${p07aBackX} ${midFeedbackY + 8}`,
+        `Q ${p07aBackX} ${midFeedbackY} ${p07aBackX + 8} ${midFeedbackY}`,
+        `L ${p06BackX - 8} ${midFeedbackY}`,
+        `Q ${p06BackX} ${midFeedbackY} ${p06BackX} ${midFeedbackY - 8}`,
+        `L ${p06BackX} ${p06.b + 5}`
+      ].join(' '), { color: '#8411eb', width: '2.2', dash: '6 4', marker: 'arr-opt' }));
+      g.appendChild(createPillLabel((p07aBackX + p06BackX) / 2 + 20, midFeedbackY, 'KPIs drop or tool alert fires: loop back to P06 Execution', '#f4f2fd', '#8411eb', '#8411eb'));
+
+      // ROW 3 Horizontal: P07a -> P07b -> P08
+      const y3 = p07a.y + p07a.h * 0.46;
+      g.appendChild(createPath(`M ${p07a.r + 2} ${y3} L ${p07b.x - 4} ${y3}`, { marker: 'arr-main' }));
+      g.appendChild(createPath(`M ${p07b.r + 2} ${y3} L ${p08.x - 4} ${y3}`, { marker: 'arr-main' }));
+
+      // ROW 3 Bottom Direct Gate: P07a (KPIs on-track) -> P08 CRO (Goals)
+      const r3Bottom = Math.max(p07a.b, p07b.b, p08.b);
+      const croArcY = r3Bottom + 23;
+      const croStartX = p07a.r - 85;
+      const croEndX = p08.cx;
+      g.appendChild(createPath([
+        `M ${croStartX} ${p07a.b + 2}`,
+        `L ${croStartX} ${croArcY - 6}`,
+        `Q ${croStartX} ${croArcY} ${croStartX + 6} ${croArcY}`,
+        `L ${croEndX - 6} ${croArcY}`,
+        `Q ${croEndX} ${croArcY} ${croEndX} ${croArcY - 6}`,
+        `L ${croEndX} ${p08.b + 5}`
+      ].join(' '), { color: '#8411eb', width: '2.1', dash: '5 4', marker: 'arr-opt' }));
+      g.appendChild(createPillLabel((croStartX + croEndX) / 2, croArcY, 'KPIs stable and on-track: optimise conversion goals in P08 CRO', '#ffffff', '#8411eb', '#8411eb'));
+    }
+
+    /* ==================== TIMELINE AXIS ==================== */
+    const TIMELINE_LANES = [
+      {
+        title: "Onboarding and access", sub: "Week 1–2 foundation",
+        bars: [
+          { phase: "p01", start: 1, span: 1, title: "P01 · Onboarding", meta: "AM/PM -> PIC · Onboarding Form and access requests" },
+          { phase: "p02", start: 1, span: 2, row: 2, title: "P02 · Access & Tracking", meta: "GA4/GSC in W1 · GTM Key Events in W2" }
+        ]
+      },
+      {
+        title: "Research and plan", sub: "Week 2 to Week 3",
+        bars: [
+          { phase: "p03", start: 2, span: 1, title: "P03 · Research & Analysis", meta: "Brand guideline, Quick audit and Strategy (SEN approve)" },
+          { phase: "p04", start: 3, span: 1, title: "P04 · SEO/GEO Plan + Brand Guideline + P04' Setup", meta: "7-tab plan + Brand guideline -> Client confirmation -> 2h setup" }
+        ]
+      },
+      {
+        title: "Audit", sub: "Week 4–5 site audit",
+        bars: [
+          { phase: "p05", start: 4, span: 2, title: "P05 · Audit", meta: "Technical, Content, Brand/Local and Backlinks (PIC -> SEN review)" }
+        ]
+      },
+      {
+        title: "Execution", sub: "Quick-wins + 4 tracks",
+        bars: [
+          { phase: "p06", start: 4, span: 1, title: "Quick-win tactics", meta: "Priority fast-impact fixes from P03 Quick audit" },
+          { phase: "p06a", start: 5, span: 5, row: 2, cls: "bar-purple", title: "P06a · Content execution (Monthly · Client approve)", meta: "3–5 articles/month · Intent, Brand Guidelines, E-E-A-T & multilingual flow" },
+          { phase: "p06b", start: 4, span: 3, row: 3, cls: "bar-purple", title: "P06b · Technical execution (W4–W6 · 2w · Client approve)", meta: "Fix Technical Audit file & set up recurring daily/weekly tool audits" },
+          { phase: "p06c", start: 6, span: 3, row: 4, cls: "bar-purple", title: "P06c · Off-site execution (W6–W8 · 1m · SEO Leader/ Manager)", meta: "GBP, GBP Post Auto, GSC Disavow + optional Citations, Textlink, PR & Outreach" },
+          { phase: "p06d", start: 6, span: 3, row: 5, cls: "bar-purple", title: "P06d · GEO execution (W6–W8 · 1m · SEO Leader/ Manager)", meta: "Brand & GEO Attribute Thinking (Root / Rare / Unique) -> Prompts, Entity & Content" }
+        ]
+      },
+      {
+        title: "Monitor, report and CRO", sub: "Closed-loop growth",
+        bars: [
+          { phase: "p07a", start: 5, span: 5, title: "P07a · Monitor (KPIs, Observe and P04' tool alerts)", meta: "Follow automated alerts (Ahrefs, GSC, SE Ranking, Umbrella, elaphos) · Drop -> P06" },
+          { phase: "p07b", start: 5, span: 5, row: 2, title: "P07b · Report (Weekly Asana · Monthly Agency Analytics · 6/12m Canva)", meta: "PIC -> SEN review · Off-target KPIs loop back to P06" },
+          { phase: "p08", start: 9, span: 1, row: 3, cls: "bar-blue", title: "P08 · CRO", meta: "Goals: Direct booking leads and lead pipeline" }
+        ]
+      },
+      {
+        title: "Handover track", sub: "Existing projects",
+        bars: [
+          { phase: "handover", start: 4, span: 2, title: "Handover -> Enters directly at P05 Audit and P06 Execution", meta: "Review existing plan and onboarding form -> Catch-up with old PIC + AM/PM" }
+        ]
+      }
+    ];
+
+    const tlContainer = document.getElementById('tl-lanes-container');
+    TIMELINE_LANES.forEach(lane => {
+      const laneEl = document.createElement('div');
+      laneEl.className = 'tl-lane';
+      laneEl.innerHTML = `
+        <div class="tl-lane-label">
+          <strong>${lane.title}</strong>
+          <span>${lane.sub}</span>
         </div>
-      </div>
-    </div>
-    <div class="lane l-content">
-      <div class="lane-hd">Content Audit<span class="mut">audit + categorise + action</span><div class="own"><span class="chip c-pic">PIC</span><span class="chip c-sen">SEN</span></div></div>
-      <div class="lane-right">
-        <div class="lane-steps">
-          <span class="sstep"><i class="d need"></i>Categorise: High traffic · Underperformance · Low/No traffic <em>+crawl·GA4</em></span>
-          <span class="mini-arrow">→ action</span>
-          <span class="sstep"><i class="d ai"></i>Remove</span>
-          <span class="sstep"><i class="d ai"></i>NoIndex</span>
-          <span class="sstep"><i class="d ai"></i>Redirect</span>
-          <span class="sstep"><i class="d ai"></i>Revamp &amp; Update</span>
-          <span class="sstep"><i class="d ai"></i>Follow</span>
+        <div class="tl-track-area"></div>
+      `;
+      const area = laneEl.querySelector('.tl-track-area');
+      lane.bars.forEach(bar => {
+        const el = document.createElement('div');
+        el.className = `tl-bar ${bar.cls || ''}`;
+        el.style.gridColumn = `${bar.start} / span ${bar.span}`;
+        if (bar.row) el.style.gridRow = bar.row;
+        el.innerHTML = `
+          <div class="tl-bar-title">${bar.title}</div>
+          <div class="tl-bar-meta">${bar.meta}</div>
+        `;
+        el.addEventListener('click', () => openDrawer(bar.phase));
+        area.appendChild(el);
+      });
+      tlContainer.appendChild(laneEl);
+    });
+
+    /* ==================== DETAIL SLIDE-OVER PANEL ==================== */
+    const drawer = document.getElementById('detail-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const drawerTitle = document.getElementById('d-title');
+    const drawerTime = document.getElementById('d-time');
+    const drawerBody = document.getElementById('drawer-body');
+
+    function roleToPill(name) {
+      const l = name.toLowerCase();
+      if (l.includes('am/pm')) return `<span class="r-pill r-ampm">${name}</span>`;
+      if (l.includes('pic')) return `<span class="r-pill r-pic">${name}</span>`;
+      if (l.includes('senior')) return `<span class="r-pill r-sen">${name}</span>`;
+      if (l.includes('leader') || l.includes('manager')) return `<span class="r-pill r-lm">${name}</span>`;
+      if (l.includes('dev')) return `<span class="r-pill r-dev">${name}</span>`;
+      if (l.includes('client')) return `<span class="r-pill r-cli">${name}</span>`;
+      return `<span class="time-pill">${name}</span>`;
+    }
+
+    const ARROW_SVG = `<svg class="hop-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+
+    function openDrawer(phaseKey) {
+      const data = PHASE_DATA[phaseKey];
+      if (!data) return;
+
+      drawerTitle.textContent = data.title;
+      drawerTime.textContent = data.timeline;
+
+      drawerBody.innerHTML = `
+        <div class="drawer-section">
+          <h4>Roles</h4>
+          <div class="drawer-card" style="display:grid; gap:8px;">
+            <div><strong>Owner:</strong> ${data.roles.owner.map(roleToPill).join(' ')}</div>
+            <div><strong>Reviewer:</strong> ${data.roles.reviewer.map(roleToPill).join(' ')}</div>
+            <div><strong>Approver:</strong> ${data.roles.approver.map(roleToPill).join(' ')}</div>
+          </div>
         </div>
-      </div>
-    </div>
-    <div class="lane l-onpage">
-      <div class="lane-hd">Brand Audit / Local SEO<span class="mut">entity consistency &amp; brand intent</span><div class="own"><span class="chip c-pic">PIC</span></div></div>
-      <div class="lane-right">
-        <div class="lane-steps">
-          <span class="sstep"><i class="d ai"></i>Brand info consistent across Google / AI search &amp; key entity pages</span>
-          <span class="sstep"><i class="d ai"></i>Company details · T&amp;C · privacy · team pages</span>
-          <span class="sstep"><i class="d need"></i>Brand-keyword intent — brand + "menu / price / offer / deal / review"</span>
+        <div class="drawer-section">
+          <h4>Input (requirements to start)</h4>
+          <div class="drawer-card">${data.input}</div>
         </div>
-      </div>
-    </div>
-    <div class="lane l-off">
-      <div class="lane-hd">Backlinks Audit &amp; Plan<span class="mut">profile + disavow + plan</span><div class="own"><span class="chip c-pic">PIC</span><span class="chip c-l">L cost</span></div></div>
-      <div class="lane-right">
-        <div class="lane-steps">
-          <span class="sstep"><i class="d need"></i>Backlink profile audit <em>+Ahrefs</em></span>
-          <span class="sstep"><i class="d ai"></i>Backlink Plan</span>
-          <span class="sstep"><i class="d ai"></i>List of domains to disavow</span>
+        <div class="drawer-section">
+          <h4>Output (quality control deliverables)</h4>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${data.outputs.map(grp => `
+              <div class="drawer-card">
+                <div style="font-weight:600; color:var(--brand); margin-bottom:6px;">${grp.group}</div>
+                <ul class="item-list">
+                  ${grp.items.map(it => `<li>${it}</li>`).join('')}
+                </ul>
+                ${grp.link ? `<a class="drawer-link" href="${grp.link.url}" target="_blank" rel="noopener">${grp.link.label} ${ARROW_SVG}</a>` : ''}
+              </div>
+            `).join('')}
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-  <div class="lane-gate" style="margin-top:8px"><b>Gate:</b> proposed &amp; implemented solutions → AM/PM → <b>Client approve</b> → PIC · <span class="y" style="color:var(--green-ln);font-weight:700">Approved →</span> P06 Execution · <span class="n" style="color:var(--coral-ln);font-weight:700">Not →</span> other solutions → AM/PM → Client approve</div>
-
-  <!-- P06 Execution -->
-  <div class="seclabel" style="margin-top:22px">P06 · Execution — three streams <span>· determine priorities from the four P05 audit sheets · Week 4–8, content monthly</span></div>
-  <div class="lanes">
-    <div class="lane l-content">
-      <div class="lane-hd">P06′ · Content Execution<span class="mut">old + new · monthly</span><div class="own"><span class="chip c-pic">PIC</span><span class="chip c-sen">SEN</span><span class="chip c-client">Client</span></div></div>
-      <div class="lane-right">
-        <div class="lane-steps">
-          <span class="sstep"><i class="d ai"></i>Content Audit actions (revamp / remove / redirect)</span>
-          <span class="mini-arrow">then new →</span>
-          <span class="sstep"><i class="d ai"></i>Draft &amp; review</span><span class="mini-arrow">→</span>
-          <span class="sstep"><i class="d ai"></i>Publish &amp; log</span>
+        <div class="drawer-section">
+          <h4>Flow and gate logic</h4>
+          <div class="drawer-card">
+            <ul class="item-list">
+              ${data.flow.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+          </div>
         </div>
-        <div class="lane-note">In: Plan + P05 + Brand Guideline. Publish via HTML file or auto via WordPress API. Recurring every month.</div>
-      </div>
-    </div>
-    <div class="lane l-tech">
-      <div class="lane-hd">P06″ · Technical Execution<span class="mut">fix + recurring audit</span><div class="own"><span class="chip c-pic">PIC</span><span class="chip c-dev">Dev</span><span class="chip c-client">Client</span></div></div>
-      <div class="lane-right">
-        <div class="lane-steps">
-          <span class="sstep"><i class="d ai"></i>Fix &amp; resolve issues in the Technical Audit file</span>
-          <span class="sstep"><i class="d ai"></i>Set up recurring technical audits + daily/weekly status reports <em>Ahrefs · SE Ranking · elaphos · Umbrella</em></span>
-        </div>
-        <div class="lane-gate">Flow: Technical Audit → AM/PM → Client approve → PIC / Dev fix → Report</div>
-      </div>
-    </div>
-    <div class="lane l-off">
-      <div class="lane-hd">P06‴ · Off-site Execution<span class="mut">entity, GBP, authority</span><div class="own"><span class="chip c-pic">PIC</span><span class="chip c-l">L approves cost</span></div></div>
-      <div class="lane-right">
-        <div class="lane-steps">
-          <span class="sstep"><i class="d ai"></i>GBP — category · name · address · phone · contact · description · amenities · image <em>required</em></span>
-          <span class="sstep"><i class="d ai"></i>GBP Post — auto &amp; plan via Sheet</span>
-          <span class="sstep"><i class="d need"></i>Social / forum / citation 50–100 <em>opt</em></span>
-          <span class="sstep"><i class="d need"></i>Textlink 1000 for 3–6 mo <em>opt</em></span>
-          <span class="sstep"><i class="d need"></i>Digital PR 1–2 packages <em>opt</em></span>
-          <span class="sstep"><i class="d need"></i>Outreach 10–20 / month <em>opt</em></span>
-          <span class="sstep"><i class="d ai"></i>Submit disavow list in GSC <em>nice-to-have</em></span>
-        </div>
-        <div class="lane-gate">Flow: SEO Leader approves costs → works with backlink vendors → Reporting file · Week 6–8</div>
-      </div>
-    </div>
-  </div>
+      `;
 
-  <!-- P07 Monitor -->
-  <div class="seclabel" style="margin-top:22px">P07 · Monitor &amp; Report <span>· <span class="chip c-pic" style="padding:1px 7px">PIC</span> → review SEN → approve <span class="chip c-client" style="padding:1px 7px">Client</span> · daily &amp; weekly in SEO Console, against project KPI</span> <span class="wip">output still being finalised in the Doc</span></div>
-  <div class="mon">
-    <div class="mcard m1"><h4>Crawl · Index · Rank</h4><p class="mw">Crawl rate/frequency on money pages &amp; blog, index speed, GSC errors.</p>
-      <div class="branch">New site, low crawl <span class="ar">→</span> add social backlinks</div>
-      <div class="branch">Crawled, not indexed <span class="ar">→</span> check blog content quality</div>
-      <div class="branch">Not crawled/indexed <span class="ar">→</span> technical, sitemap, robots</div>
-      <div class="branch">Strong brand, easy kw not ranking <span class="ar">→</span> cannibalisation / duplicate</div>
-      <span class="mtag ai">Claude analyses</span>
-    </div>
-    <div class="mcard m2"><h4>Technical</h4><p class="mw">Watch &amp; alert on serious errors during operation.</p>
-      <div class="branch">Sources: <b>Ahrefs Audit</b> · <b>GSC</b> · <b>SEO Console</b> warnings</div>
-      <span class="mtag part">alerts + review</span>
-    </div>
-    <div class="mcard m3"><h4>Performance</h4><p class="mw">Traffic, ranking &amp; lead/booking vs KPI or month-on-month drop.</p>
-      <div class="branch">Traffic ineffective <span class="ar">→</span> revisit Content Plan</div>
-      <div class="branch">Money page not ranking <span class="ar">→</span> push more backlinks</div>
-      <span class="mtag ai">Claude pulls + reads</span>
-    </div>
-    <div class="mcard m4"><h4>UI-UX</h4><p class="mw">User behaviour &amp; conversion friction; reading experience on desktop &amp; mobile.</p>
-      <div class="branch">Real-user walk-through, or watch <b>Microsoft Clarity</b> records</div>
-      <span class="mtag part">part · Clarity</span>
-    </div>
-    <div class="mcard m5"><h4>CRO</h4><p class="mw">New quick wins to lift conversion.</p>
-      <div class="branch">Low-hanging-fruit keywords</div>
-      <div class="branch">Brand search GAP vs OTAs</div>
-      <div class="branch">New topics users ask AI</div>
-      <span class="mtag ai">SEO Console insight</span>
-    </div>
-  </div>
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
 
-  <!-- Reports -->
-  <div class="seclabel" style="margin-top:20px">P07 · Reporting — three reports</div>
-  <div class="reports">
-    <div class="rcard r-int">
-      <div class="rh">Weekly / Bi-weekly</div>
-      <div class="rc">Internal · team run-rate</div>
-      <ul><li><b>Run-rate</b> vs plan</li><li>Tasks done · undone</li><li>Blocker</li><li>Next steps</li></ul>
-      <div class="feed"><span class="f">Asana · HOP Portfolio</span><span class="f">Asana · AD Portfolio</span></div>
-      <div class="src"><svg class="ic"><use href="#i-plug"/></svg> Source: <b>Asana</b> portfolios</div>
-    </div>
-    <div class="rcard r-mon">
-      <div class="rh">Monthly report</div>
-      <div class="rc">For the client</div>
-      <ul><li>Traffic · ranking · AI sessions vs KPI</li><li>Delivered this month</li><li>Insight &amp; next-month plan</li></ul>
-      <div class="src"><svg class="ic"><use href="#i-plug"/></svg> Template &amp; data: <b>Agency Analytics</b></div>
-    </div>
-    <div class="rcard r-exe">
-      <div class="rh">Executive report</div>
-      <div class="rc">Every 6 / 12 months</div>
-      <ul><li>Business outcome: leads · booking · revenue</li><li>AI visibility &amp; citation</li><li>Strategy &amp; roadmap for leadership</li></ul>
-      <div class="src"><svg class="ic"><use href="#i-claude"/></svg> Template: <b>Canva</b></div>
-    </div>
-  </div>
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
 
-  <!-- recurring work -->
-  <div class="loop" aria-label="Weekly and monthly recurring work">
-    <div class="seclabel" style="margin:0 0 12px">Weekly &amp; monthly recurring work <span>· <code>/task-plan</code> proposes tasks → SEN approves before assigning</span></div>
-    <div class="loop-grid">
-      <div class="rcol">
-        <h5>Every week</h5>
-        <ul>
-          <li>Weekly report (run-rate)</li>
-          <li>Write &amp; ship content (P06′)</li>
-          <li>GBP posts (auto via Google Sheet)</li>
-          <li>Monitor the 5 areas above</li>
-        </ul>
-      </div>
-      <div class="rcol">
-        <h5>Every month</h5>
-        <ul>
-          <li>Monthly client report</li>
-          <li>Client meeting</li>
-          <li>Next-month plan &amp; KPI check</li>
-          <li>Quarterly: re-audit &amp; reset KPI</li>
-        </ul>
-      </div>
-    </div>
-    <div class="adhoc"><b>Client requests (ad-hoc):</b> add offers into blog posts · content-quality feedback · website UI edits (→ Dev / Client) · performance feedback &amp; questions.</div>
-  </div>
+    /* Clicking individual P06a–P06d sub-track opens its own focused drawer */
+    document.querySelectorAll('.track-card[data-subphase]').forEach(el => {
+      el.addEventListener('click', e => {
+        if (movedDist > 6) return;
+        e.stopPropagation();
+        openDrawer(el.dataset.subphase);
+      });
+    });
 
-  <!-- P08 Convert & Grow + support -->
-  <div class="two">
-    <div class="convert">
-      <div class="seclabel" style="margin:0">P08 · Convert &amp; Grow <span class="wip" style="margin-left:6px">being detailed in the Doc</span></div>
-      <div class="pcard"><div class="ph"><span class="code">CRO</span><span class="chip c-pic">PIC</span><span class="chip c-sen">SEN</span></div>
-        <p>Optimise booking / organic-leads conversion — interface, CTA, friction.</p>
-      </div>
-      <div class="pcard"><div class="ph"><span class="code">AI conversion</span><span class="chip c-pic">PIC</span></div>
-        <p>Expand prompts, optimise the pages AI search cites for the standout attribute.</p>
-      </div>
-      <div class="pcard" style="border-top:3px solid var(--ink-3)"><p style="margin:0"><b>If any step still isn't working</b>, loop back to the previous relevant step.</p></div>
-    </div>
-    <div class="support">
-      <div class="seclabel" style="margin:0">Cross-cutting support</div>
-      <aside class="onpurple">
-        <h4>Context Sync · always-on</h4>
-        <p>Reads Slack + Gmail + Calendar into the repo so handover and catch-ups keep full memory.</p>
-        <div class="caps"><span class="cap on"><svg class="ic"><use href="#i-claude"/></svg>Claude supports well</span></div>
-      </aside>
-      <aside class="oncoral">
-        <h4>UI/UX audit · on demand</h4>
-        <p>From diagnosis (Performance / UI-UX): annotated UX report, Clarity records, tied to the design file.</p>
-        <div class="caps"><span class="cap part"><svg class="ic"><use href="#i-claude"/></svg>partial</span><span class="cap"><span class="chip c-dev" style="padding:1px 7px">Dev / Client</span></span></div>
-      </aside>
-    </div>
-  </div>
+    document.querySelectorAll('.phase-card, .handover-band').forEach(el => {
+      el.addEventListener('click', () => {
+        if (movedDist > 6) return;
+        openDrawer(el.dataset.phase);
+      });
+    });
 
-  <!-- footer gate -->
-  <div class="foot">
-    <div class="flow-gate">
-      <span class="st">PIC runs</span><span class="ar">→</span>
-      <span class="st">SEN reviews</span><span class="ar">→</span>
-      <span class="st">AM/PM sends</span><span class="ar">→</span>
-      <span class="st">Client</span>
-    </div>
-    <span class="rule">Claude never sends anything directly to the client · L approves cost (backlinks) · heavy site changes go to Dev / Client</span>
-  </div>
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
-  <!-- HANDOVER -->
-  <div class="parthd" style="margin-top:34px"><h2>Handover</h2><span class="note">Taking over a project — feeds back into P01.</span></div>
-  <div class="handover">
-    <div class="ttl">Handover<span>taking over a project</span></div>
-    <div>
-      <div class="hsteps">
-        <span class="sstep"><b>Handover from previous owner</b></span><span class="mini-arrow">→</span>
-        <span class="sstep"><b>Review existing plan</b></span><span class="mini-arrow">→</span>
-        <span class="sstep"><b>Review onboarding form</b></span><span class="mini-arrow">→</span>
-        <span class="sstep"><b>Catch-up with old PIC + AM/PM</b></span><span class="mini-arrow">↦ P01</span>
-      </div>
-      <div class="caps" style="margin-top:9px">
-        <span class="cap on"><svg class="ic"><use href="#i-claude"/></svg>Context Sync — Claude builds the handover brief</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="repo-note">
-    <span><svg class="ic"><use href="#i-github"/></svg></span>
-    <span style="flex:1;min-width:0">This page is the <b style="color:var(--ink-2)">template</b>, drawn from the live <b style="color:var(--ink-2)">SEO/GEO Pipeline</b> Doc (P07 &amp; P08 are still being finalised there). Each project is a repo made from it. Which skill/connector sits behind each icon → <a href="./skill-map.html">Skill &amp; Connector map</a>. Inputs that scale effort &amp; KPI → <a href="./project-setup.html">Project setup</a>.</span>
-  </div>
-</div>
+    /* ==================== INIT ==================== */
+    window.addEventListener('resize', () => requestAnimationFrame(drawConnectors));
+    document.fonts?.ready?.then(() => { fitToViewport(); requestAnimationFrame(drawConnectors); });
+    window.addEventListener('load', () => { fitToViewport(); setTimeout(drawConnectors, 120); });
+  </script>
 </body>
 </html>
