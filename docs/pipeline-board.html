@@ -6,6 +6,8 @@
   <title>Heads on Pillows — SEO/GEO project pipeline</title>
   <meta name="description" content="Heads on Pillows SEO/GEO project pipeline — interactive flowchart and timeline. P01 Onboarding through P08, with owners, inputs/outputs, gates and the Claude AI-support tag." />
   <link rel="canonical" href="./pipeline-board.html" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -125,16 +127,137 @@
 
     .topbar-brand {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: var(--space-3);
     }
 
-    .wordmark {
-      font-size: 20px;
-      line-height: 28px;
+    .topbar-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .board-brand-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-2);
+    }
+
+    .board-logo {
+      height: 38px;
+      width: auto;
+      display: block;
+    }
+
+    .board-logo-sep {
+      width: 1.5px;
+      height: 24px;
+      background: var(--border);
+    }
+
+    /* Interactive Claude AI Filter Pill & Inline Card Tags */
+    .ai-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--surface-tint);
+      color: var(--gradient-end);
+      border: 2px solid var(--gradient-end);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .ai-top-pill:hover {
+      background: #ece7fc;
+    }
+
+    .ai-top-pill.active {
+      background: var(--gradient-end);
+      color: var(--white);
+    }
+
+    .ai-top-pill.active .ai-dot {
+      background: var(--white);
+    }
+
+    .ai-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-end);
+      flex-shrink: 0;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9.8px;
       font-weight: 700;
-      letter-spacing: -0.3px;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--white);
+      color: var(--gradient-end);
+      border: 1.5px solid var(--gradient-end);
+      white-space: nowrap;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .ai-badge .ai-dot {
+      width: 6px;
+      height: 6px;
+    }
+
+    /* Highlight Claude AI Mode */
+    body.ai-highlight-mode .phase-card:not([data-ai="true"]):not([data-ai-partial="true"]) {
+      opacity: 0.24;
+    }
+    body.ai-highlight-mode .phase-card[data-ai="true"] {
+      border: 2px solid var(--gradient-end);
+    }
+    body.ai-highlight-mode .phase-card[data-ai-partial="true"] .track-card:not([data-ai="true"]) {
+      opacity: 0.28;
+    }
+    body.ai-highlight-mode .track-card[data-ai="true"] {
+      border: 2px solid var(--gradient-end);
+    }
+    body.ai-highlight-mode .ai-badge {
+      background: var(--gradient-end);
+      color: var(--white);
+    }
+    body.ai-highlight-mode .ai-badge .ai-dot {
+      background: var(--white);
+    }
+    body.ai-highlight-mode .tl-bar:not([data-ai="true"]) {
+      opacity: 0.26;
+    }
+    body.ai-highlight-mode .tl-bar[data-ai="true"] {
+      border-color: var(--gradient-end);
+      border-width: 2px;
+    }
+
+    .drawer-ai-card {
+      background: var(--surface-tint);
+      border: 2px solid var(--gradient-end);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      font-size: 13px;
       color: var(--ink);
+    }
+
+    .drawer-ai-card strong {
+      color: var(--gradient-end);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
     }
 
     .brand-divider {
@@ -185,27 +308,6 @@
       align-items: center;
       gap: var(--space-2);
       flex-wrap: wrap;
-    }
-
-    .ai-top-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      background: var(--surface-tint);
-      color: var(--gradient-end);
-      border: 2px solid var(--gradient-end);
-      white-space: nowrap;
-    }
-
-    .ai-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: var(--radius-full);
-      background: var(--gradient-end);
     }
 
     .ctrl-group {
@@ -1306,7 +1408,7 @@
   <!-- ==================== TOP NAVIGATION ==================== -->
   <header class="topbar">
     <div class="topbar-brand">
-      <span class="wordmark">Heads on Pillows</span>
+      <img src="assets/logo-wordmark.png" alt="Heads on Pillows" class="topbar-logo" />
       <span class="brand-divider"></span>
       <span class="brand-sub">SEO/GEO project pipeline</span>
     </div>
@@ -1317,9 +1419,9 @@
     </nav>
 
     <div class="topbar-controls">
-      <span class="ai-top-pill" title="Reserved tag for Claude AI-assisted phases">
-        <span class="ai-dot"></span>Claude AI support tag
-      </span>
+      <button type="button" class="ai-top-pill" id="btn-ai-filter" title="Highlight flows supported by Claude AI">
+        <span class="ai-dot"></span>Claude AI (5 flows)
+      </button>
 
       <div id="canvas-controls" style="display:flex; align-items:center; gap:8px;">
         <div class="ctrl-group" aria-label="Zoom controls">
@@ -1358,7 +1460,11 @@
           <!-- BOARD HEADER -->
           <div class="board-header">
             <div class="board-title-block">
-              <div class="eyebrow">Heads on Pillows · Delivery architecture</div>
+              <div class="board-brand-row">
+                <img src="assets/logo-wordmark.png" alt="Heads on Pillows" class="board-logo" />
+                <span class="board-logo-sep"></span>
+                <div class="eyebrow" style="margin-bottom:0;">Delivery architecture</div>
+              </div>
               <h1><span class="hop-gradient-text">SEO/GEO project pipeline</span></h1>
               <p class="board-lead">Input defines what is required to start; Output defines the deliverable used for quality control. Select any phase or execution track to inspect full specifications.</p>
             </div>
@@ -1432,14 +1538,17 @@
               </div>
             </article>
 
-            <!-- P02 (STATIC CHECKBOXES) -->
-            <article class="phase-card w-p2" id="node-p02" data-phase="p02" data-roles="pic ampm">
+            <!-- P02 (STATIC CHECKBOXES + CLAUDE AI) -->
+            <article class="phase-card w-p2" id="node-p02" data-phase="p02" data-roles="pic ampm" data-ai="true">
               <div class="phase-header">
                 <div class="phase-title-group">
                   <span class="phase-code">P02</span>
                   <div class="phase-title">Access &amp; Tracking</div>
                 </div>
-                <span class="time-pill">W1–W2</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="ai-badge"><span class="ai-dot"></span>Claude AI</span>
+                  <span class="time-pill">W1–W2</span>
+                </div>
               </div>
 
               <div class="role-bar">
@@ -1506,14 +1615,17 @@
               </div>
             </article>
 
-            <!-- P04 + P04' (STATIC CHECKBOXES) -->
-            <article class="phase-card w-p4" id="node-p04" data-phase="p04" data-roles="pic sen ampm cli">
+            <!-- P04 + P04' (STATIC CHECKBOXES + CLAUDE AI) -->
+            <article class="phase-card w-p4" id="node-p04" data-phase="p04" data-roles="pic sen ampm cli" data-ai="true">
               <div class="phase-header">
                 <div class="phase-title-group">
                   <span class="phase-code">P04</span>
                   <div class="phase-title">SEO/GEO Plan &amp; P04' Report/Tracking Setup</div>
                 </div>
-                <span class="time-pill">W3 (+ 2h setup)</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="ai-badge"><span class="ai-dot"></span>Claude AI</span>
+                  <span class="time-pill">W3 (+ 2h setup)</span>
+                </div>
               </div>
 
               <div class="role-bar">
@@ -1610,7 +1722,7 @@
             </article>
 
             <!-- P06 EXECUTION (QUICK-WIN LAUNCH + 4 TRACKS: P06a, P06b, P06c, P06d) -->
-            <article class="phase-card w-p6" id="node-p06" data-phase="p06" data-roles="pic sen ampm cli dev lm">
+            <article class="phase-card w-p6" id="node-p06" data-phase="p06" data-roles="pic sen ampm cli dev lm" data-ai-partial="true">
               <div class="phase-header">
                 <div class="phase-title-group">
                   <span class="phase-code code-purple">P06</span>
@@ -1624,7 +1736,8 @@
                 <span class="role-kv"><span class="k">Review</span><span class="r-pill r-pic">PIC</span><span class="r-pill r-sen">SEN</span></span>
                 <span class="role-kv"><span class="k">Tech fix</span><span class="r-pill r-dev">Dev</span></span>
                 <span class="role-kv"><span class="k">Content / Tech</span><span class="r-pill r-cli">Client</span></span>
-                <span class="role-kv"><span class="k">Off-site / GEO</span><span class="r-pill r-lm">SEO Leader/ Manager</span></span>
+                <span class="role-kv"><span class="k">Off-site</span><span class="r-pill r-lm">SEO Leader/ Manager</span></span>
+                <span class="role-kv"><span class="k">GEO</span><span class="r-pill r-sen">SEN</span></span>
               </div>
 
               <div class="quickwin-strip">
@@ -1633,14 +1746,15 @@
               </div>
 
               <div class="p6-grid-4">
-                <!-- P06a: Content Execution -->
-                <div class="track-card" data-subphase="p06a">
+                <!-- P06a: Content Execution (CLAUDE AI) -->
+                <div class="track-card" data-subphase="p06a" data-ai="true">
                   <div class="track-head">
                     <h4>P06a · Content execution</h4>
                     <span class="time-pill">Monthly</span>
                   </div>
                   <div class="track-meta-roles">
                     <span class="k">Approve:</span><span class="r-pill r-cli">Client</span>
+                    <span class="ai-badge" style="margin-left:auto;"><span class="ai-dot"></span>Claude AI</span>
                   </div>
                   <div class="mini-io">
                     <strong class="lbl">Input</strong>
@@ -1660,8 +1774,8 @@
                   </div>
                 </div>
 
-                <!-- P06b: Technical Execution -->
-                <div class="track-card" data-subphase="p06b">
+                <!-- P06b: Technical Execution (CLAUDE AI) -->
+                <div class="track-card" data-subphase="p06b" data-ai="true">
                   <div class="track-head">
                     <h4>P06b · Technical execution</h4>
                     <span class="time-pill">W4–W6 · 2w</span>
@@ -1669,6 +1783,7 @@
                   <div class="track-meta-roles">
                     <span class="k">Approve:</span><span class="r-pill r-cli">Client</span>
                     <span class="r-pill r-dev">Dev</span>
+                    <span class="ai-badge" style="margin-left:auto;"><span class="ai-dot"></span>Claude AI</span>
                   </div>
                   <div class="mini-io">
                     <strong class="lbl">Input</strong>
@@ -1712,14 +1827,14 @@
                   </div>
                 </div>
 
-                <!-- P06d: GEO Execution -->
+                <!-- P06d: GEO Execution (APPROVED BY SEO SENIOR) -->
                 <div class="track-card" data-subphase="p06d">
                   <div class="track-head">
                     <h4>P06d · GEO execution</h4>
                     <span class="time-pill">W6–W8 · 1m</span>
                   </div>
                   <div class="track-meta-roles">
-                    <span class="k">Approve:</span><span class="r-pill r-lm">SEO Leader/ Manager</span>
+                    <span class="k">Approve:</span><span class="r-pill r-sen">SEO Senior</span>
                   </div>
                   <div class="mini-io">
                     <strong class="lbl">Input</strong>
@@ -1735,7 +1850,7 @@
                     <p style="font-size:10.2px; color:var(--ink-muted); margin-top:5px; line-height:1.32;">Standout attribute drives Tracking prompts, Entity consistency &amp; Content angle.</p>
                   </div>
                   <div class="flow-chain">
-                    <span>Attribute</span><span>&rarr;</span><span>SEN / Leader</span><span>&rarr;</span><span>Sync Entity, Prompts &amp; Content</span>
+                    <span>Attribute</span><span>&rarr;</span><span>SEO Senior approve</span><span>&rarr;</span><span>Sync Entity, Prompts &amp; Content</span>
                   </div>
                 </div>
               </div>
@@ -1809,14 +1924,17 @@
               </div>
             </article>
 
-            <!-- P07b REPORT (EXECUTIVE REPORT -> CANVA) -->
-            <article class="phase-card w-p7b" id="node-p07b" data-phase="p07b" data-roles="pic sen ampm">
+            <!-- P07b REPORT (EXECUTIVE REPORT -> CANVA + CLAUDE AI) -->
+            <article class="phase-card w-p7b" id="node-p07b" data-phase="p07b" data-roles="pic sen ampm" data-ai="true">
               <div class="phase-header">
                 <div class="phase-title-group">
                   <span class="phase-code code-outline">P07b</span>
                   <div class="phase-title">Report</div>
                 </div>
-                <span class="time-pill">Weekly · Monthly · 6/12m</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="ai-badge"><span class="ai-dot"></span>Claude AI</span>
+                  <span class="time-pill">Weekly · Monthly · 6/12m</span>
+                </div>
               </div>
 
               <div class="role-bar">
@@ -1940,10 +2058,15 @@
     <div class="timeline-wrap">
       <div class="tl-hero">
         <div>
+          <div class="board-brand-row" style="margin-bottom:6px;">
+            <img src="assets/logo-wordmark.png" alt="Heads on Pillows" class="board-logo" style="height:28px;" />
+            <span class="board-logo-sep" style="height:18px;"></span>
+            <div class="eyebrow" style="margin-bottom:0;">Schedule overview</div>
+          </div>
           <h2><span class="hop-gradient-text">Delivery timeline axis</span></h2>
           <p>Each phase aligns directly to the Week 1 to Month 3+ delivery schedule so parallel workstreams, handoffs and ongoing loops are clear at a glance. Select any phase bar to open full Input, Output and Gate details.</p>
         </div>
-        <span class="ai-top-pill"><span class="ai-dot"></span>Claude AI support tag</span>
+        <button type="button" class="ai-top-pill" id="btn-ai-filter-tl"><span class="ai-dot"></span>Claude AI (5 flows)</button>
       </div>
 
       <div class="timeline-board">
@@ -2000,6 +2123,7 @@
       p02: {
         title: "P02 — Access & Tracking",
         timeline: "Week 1–2 (GA4 and GSC in W1; GTM by W2)",
+        aiNote: "Claude AI (Claude Code) assists with GTM G-Tag verification, Key Event trigger setup and documenting Tag, Trigger and Event Name specs.",
         roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC"], approver: ["None"] },
         input: "Access credentials and asset links collected in P01",
         outputs: [
@@ -2038,6 +2162,7 @@
       p04: {
         title: "P04 — SEO/GEO Plan & P04' Report/Tracking Setup",
         timeline: "Week 3 (Plan) + 2 hours post-approval (P04' setup)",
+        aiNote: "Claude AI assists in drafting the 7-tab SEO/GEO Plan (Problem Patterns, Technical Baseline, AI Prompt lists and Content Plan structure).",
         roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["Client"] },
         input: "Approved P03 Research & Analysis (Branding guideline, Quick audit and Winning strategy)",
         outputs: [
@@ -2098,11 +2223,11 @@
       p06: {
         title: "P06 — Execution (Overview)",
         timeline: "Quick-wins first · P06a Monthly · P06b W4–W6 · P06c & P06d W6–W8",
-        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["Client (P06a, P06b)", "SEO Leader/ Manager (P06c, P06d)"] },
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["Client (P06a, P06b)", "SEO Leader/ Manager (P06c)", "SEO Senior (P06d)"] },
         input: "Approved P04 SEO/GEO Plan, confirmed Branding Guideline, P03 Quick-win tactics, P05 Audit sheets and corrective loops from P07a / P07b",
         outputs: [
           { group: "Step 1 — Quick-win tactics", items: ["Deploy immediate fast-impact fixes identified in P03 Quick audit before scaling the four execution tracks."] },
-          { group: "Four main execution tracks (select any track card for full details)", items: ["P06a · Content execution (Monthly · Client approve): 3–5 intent-matched, Brand-compliant E-E-A-T articles/month + multilingual proofreading loop.", "P06b · Technical execution (W4–W6 · Client approve): Fix Technical Audit issues + enable recurring automated daily/weekly status audits.", "P06c · Off-site execution (W6–W8 · SEO Leader/ Manager approve): GBP, GBP Post Auto, Disavow in GSC + optional Citations, Textlink, Digital PR & Outreach.", "P06d · GEO execution (W6–W8 · SEO Leader/ Manager approve): Brand & GEO Attribute Thinking (Root / Rare / Unique) driving Tracking prompts, Entity Audit & Content angle."] }
+          { group: "Four main execution tracks (select any track card for full details)", items: ["P06a · Content execution (Monthly · Client approve · Claude AI): 3–5 intent-matched, Brand-compliant E-E-A-T articles/month + multilingual proofreading loop.", "P06b · Technical execution (W4–W6 · Client approve · Claude AI): Fix Technical Audit issues + enable recurring automated daily/weekly status audits.", "P06c · Off-site execution (W6–W8 · SEO Leader/ Manager approve): GBP, GBP Post Auto, Disavow in GSC + optional Citations, Textlink, Digital PR & Outreach.", "P06d · GEO execution (W6–W8 · SEO Senior approve): Brand & GEO Attribute Thinking (Root / Rare / Unique) driving Tracking prompts, Entity Audit & Content angle."] }
         ],
         flow: [
           "All shipped work across P06a–P06d enters P07a Monitor for KPI, Observe and automated alert tracking."
@@ -2111,6 +2236,7 @@
       p06a: {
         title: "P06a — Content execution",
         timeline: "Monthly (recurring)",
+        aiNote: "Claude AI assists with intent-aligned content outlines, drafting articles against confirmed Branding Guidelines, and incorporating Client feedback.",
         roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["Client"] },
         input: "Content Audit & Content Plan (P05: Audit) / Strategy (P04: SEO/GEO Plan)",
         outputs: [
@@ -2132,6 +2258,7 @@
       p06b: {
         title: "P06b — Technical execution",
         timeline: "Week 4–6 (2 weeks)",
+        aiNote: "Claude AI assists with diagnosing Technical Audit issues, drafting Schema JSON-LD / semantic HTML / llms.txt fixes and preparing developer implementation specs.",
         roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["Client"] },
         input: "P04: SEO/GEO Plan & Technical Audit file (from P05)",
         outputs: [
@@ -2174,7 +2301,7 @@
       p06d: {
         title: "P06d — GEO execution",
         timeline: "Week 6–8 (1 month)",
-        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["SEO Leader/ Manager"] },
+        roles: { owner: ["SEO PIC"], reviewer: ["SEO PIC", "SEO Senior"], approver: ["SEO Senior"] },
         input: "P04: SEO/GEO Plan & P05: Brand & Local Audit",
         outputs: [
           {
@@ -2197,7 +2324,7 @@
           }
         ],
         flow: [
-          "Proposed flow (confirm): Define standout attribute -> SEN review -> SEO Leader/ Manager approve -> Sync across Entity, Tracking prompts and Content angle"
+          "Proposed flow: Define standout attribute -> SEO Senior approve -> Sync across Entity, Tracking prompts and Content angle"
         ]
       },
       p07a: {
@@ -2238,6 +2365,7 @@
       p07b: {
         title: "P07b — Report",
         timeline: "Weekly / Bi-weekly · Monthly · Every 6 / 12 months",
+        aiNote: "Claude AI assists with synthesising weekly run-rate summaries, monthly KPI commentary and executive narrative insights.",
         roles: { owner: ["SEO PIC"], reviewer: ["SEO Senior"], approver: ["None"] },
         input: "Verified KPIs, Observe and alert logs from P07a, Goals from P08 CRO, plus Asana and Agency Analytics",
         outputs: [
@@ -2565,14 +2693,14 @@
         title: "Onboarding and access", sub: "Week 1–2 foundation",
         bars: [
           { phase: "p01", start: 1, span: 1, title: "P01 · Onboarding", meta: "AM/PM -> PIC · Onboarding Form and access requests" },
-          { phase: "p02", start: 1, span: 2, row: 2, title: "P02 · Access & Tracking", meta: "GA4/GSC in W1 · GTM Key Events in W2" }
+          { phase: "p02", start: 1, span: 2, row: 2, ai: true, title: "P02 · Access & Tracking", meta: "GA4/GSC in W1 · GTM Key Events in W2" }
         ]
       },
       {
         title: "Research and plan", sub: "Week 2 to Week 3",
         bars: [
           { phase: "p03", start: 2, span: 1, title: "P03 · Research & Analysis", meta: "Brand guideline, Quick audit and Strategy (SEN approve)" },
-          { phase: "p04", start: 3, span: 1, title: "P04 · SEO/GEO Plan + Brand Guideline + P04' Setup", meta: "7-tab plan + Brand guideline -> Client confirmation -> 2h setup" }
+          { phase: "p04", start: 3, span: 1, ai: true, title: "P04 · SEO/GEO Plan + Brand Guideline + P04' Setup", meta: "7-tab plan + Brand guideline -> Client confirmation -> 2h setup" }
         ]
       },
       {
@@ -2585,17 +2713,17 @@
         title: "Execution", sub: "Quick-wins + 4 tracks",
         bars: [
           { phase: "p06", start: 4, span: 1, title: "Quick-win tactics", meta: "Priority fast-impact fixes from P03 Quick audit" },
-          { phase: "p06a", start: 5, span: 5, row: 2, cls: "bar-purple", title: "P06a · Content execution (Monthly · Client approve)", meta: "3–5 articles/month · Intent, Brand Guidelines, E-E-A-T & multilingual flow" },
-          { phase: "p06b", start: 4, span: 3, row: 3, cls: "bar-purple", title: "P06b · Technical execution (W4–W6 · 2w · Client approve)", meta: "Fix Technical Audit file & set up recurring daily/weekly tool audits" },
+          { phase: "p06a", start: 5, span: 5, row: 2, ai: true, cls: "bar-purple", title: "P06a · Content execution (Monthly · Client approve)", meta: "3–5 articles/month · Intent, Brand Guidelines, E-E-A-T & multilingual flow" },
+          { phase: "p06b", start: 4, span: 3, row: 3, ai: true, cls: "bar-purple", title: "P06b · Technical execution (W4–W6 · 2w · Client approve)", meta: "Fix Technical Audit file & set up recurring daily/weekly tool audits" },
           { phase: "p06c", start: 6, span: 3, row: 4, cls: "bar-purple", title: "P06c · Off-site execution (W6–W8 · 1m · SEO Leader/ Manager)", meta: "GBP, GBP Post Auto, GSC Disavow + optional Citations, Textlink, PR & Outreach" },
-          { phase: "p06d", start: 6, span: 3, row: 5, cls: "bar-purple", title: "P06d · GEO execution (W6–W8 · 1m · SEO Leader/ Manager)", meta: "Brand & GEO Attribute Thinking (Root / Rare / Unique) -> Prompts, Entity & Content" }
+          { phase: "p06d", start: 6, span: 3, row: 5, cls: "bar-purple", title: "P06d · GEO execution (W6–W8 · 1m · SEO Senior)", meta: "Brand & GEO Attribute Thinking (Root / Rare / Unique) -> Prompts, Entity & Content" }
         ]
       },
       {
         title: "Monitor, report and CRO", sub: "Closed-loop growth",
         bars: [
           { phase: "p07a", start: 5, span: 5, title: "P07a · Monitor (KPIs, Observe and P04' tool alerts)", meta: "Follow automated alerts (Ahrefs, GSC, SE Ranking, Umbrella, elaphos) · Drop -> P06" },
-          { phase: "p07b", start: 5, span: 5, row: 2, title: "P07b · Report (Weekly Asana · Monthly Agency Analytics · 6/12m Canva)", meta: "PIC -> SEN review · Off-target KPIs loop back to P06" },
+          { phase: "p07b", start: 5, span: 5, row: 2, ai: true, title: "P07b · Report (Weekly Asana · Monthly Agency Analytics · 6/12m Canva)", meta: "PIC -> SEN review · Off-target KPIs loop back to P06" },
           { phase: "p08", start: 9, span: 1, row: 3, cls: "bar-blue", title: "P08 · CRO", meta: "Goals: Direct booking leads and lead pipeline" }
         ]
       },
@@ -2622,16 +2750,30 @@
       lane.bars.forEach(bar => {
         const el = document.createElement('div');
         el.className = `tl-bar ${bar.cls || ''}`;
+        if (bar.ai) el.dataset.ai = 'true';
         el.style.gridColumn = `${bar.start} / span ${bar.span}`;
         if (bar.row) el.style.gridRow = bar.row;
         el.innerHTML = `
-          <div class="tl-bar-title">${bar.title}</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div class="tl-bar-title">${bar.title}</div>
+            ${bar.ai ? `<span class="ai-badge"><span class="ai-dot"></span>Claude AI</span>` : ''}
+          </div>
           <div class="tl-bar-meta">${bar.meta}</div>
         `;
         el.addEventListener('click', () => openDrawer(bar.phase));
         area.appendChild(el);
       });
       tlContainer.appendChild(laneEl);
+    });
+
+    /* ==================== CLAUDE AI HIGHLIGHT FILTER ==================== */
+    const aiFilterBtns = [document.getElementById('btn-ai-filter'), document.getElementById('btn-ai-filter-tl')];
+    aiFilterBtns.forEach(btn => {
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isActive = document.body.classList.toggle('ai-highlight-mode');
+        aiFilterBtns.forEach(b => b && b.classList.toggle('active', isActive));
+      });
     });
 
     /* ==================== DETAIL SLIDE-OVER PANEL ==================== */
@@ -2662,6 +2804,12 @@
       drawerTime.textContent = data.timeline;
 
       drawerBody.innerHTML = `
+        ${data.aiNote ? `
+          <div class="drawer-ai-card">
+            <strong><span class="ai-dot"></span>Claude AI supported flow</strong>
+            <div>${data.aiNote}</div>
+          </div>
+        ` : ''}
         <div class="drawer-section">
           <h4>Roles</h4>
           <div class="drawer-card" style="display:grid; gap:8px;">
