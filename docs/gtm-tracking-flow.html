@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heads on Pillows — GTM tracking flow</title>
+  <meta name="description" content="How tracking is set up on a hotel website and booking engine: the prerequisite gate, the documented vs undocumented booking-engine branch, and an animated user → dataLayer → GTM → GA4 sequence with the standard key-event table." />
+  <link rel="canonical" href="./gtm-tracking-flow.html" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== HEADS ON PILLOWS DESIGN TOKENS ==================== */
+    :root, [data-theme="light"] {
+      --brand: #2e18cb;
+      --white: #ffffff;
+      --gradient-start: #2e17ca;
+      --gradient-end: #8411eb;
+      --surface: var(--white);
+      --surface-tint: #f4f2fd;
+      --ink: #111111;
+      --ink-muted: #5a5870;
+      --emphasis: var(--brand);
+      --on-emphasis: var(--white);
+      --on-brand: var(--white);
+      --border: #e3e0f5;
+      --focus-ring: var(--emphasis);
+
+      --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+      --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 24px; --radius-full: 9999px;
+
+      --brand-gradient: linear-gradient(135deg, #2e17ca 0%, #8411eb 100%);
+      --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      --alert-ink: #9f1239; --alert-bg: #fff1f2; --alert-bd: #fda4af;
+      --ok-ink: #065f46;    --ok-bg: #ecfdf5;    --ok-bd: #a7f3d0;
+
+      /* Tool-recognition accents (kept small, HoP stays primary) */
+      --gtm-ink:#1558b0; --gtm-bg:#e8f0fe; --gtm-bd:#aecbfa;
+      --ga4-ink:#b35c00; --ga4-bg:#fdefe0; --ga4-bd:#f6c89a;
+    }
+
+    @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+      --brand:#9d8bff; --gradient-start:#8c7bff; --gradient-end:#c79bff;
+      --surface:#121018; --surface-tint:#1b1830; --ink:#f3f1fb; --ink-muted:#b7b2d6;
+      --emphasis:#b7a9ff; --on-emphasis:#1b1830; --on-brand:#1b1830; --border:#2e2a4a;
+      --brand-gradient:linear-gradient(135deg,#8c7bff 0%,#c79bff 100%);
+      --alert-ink:#fda4af; --alert-bg:#3a1622; --alert-bd:#7c2740;
+      --ok-ink:#8ee7c4; --ok-bg:#0f2f24; --ok-bd:#1f6b50;
+      --gtm-ink:#aecbfa; --gtm-bg:#16233f; --gtm-bd:#2f4f86;
+      --ga4-ink:#f6c89a; --ga4-bg:#38240f; --ga4-bd:#7a5321;
+      color-scheme:dark;
+    }}
+    :root[data-theme="dark"]{
+      --brand:#9d8bff; --gradient-start:#8c7bff; --gradient-end:#c79bff;
+      --surface:#121018; --surface-tint:#1b1830; --ink:#f3f1fb; --ink-muted:#b7b2d6;
+      --emphasis:#b7a9ff; --on-emphasis:#1b1830; --on-brand:#1b1830; --border:#2e2a4a;
+      --brand-gradient:linear-gradient(135deg,#8c7bff 0%,#c79bff 100%);
+      --alert-ink:#fda4af; --alert-bg:#3a1622; --alert-bd:#7c2740;
+      --ok-ink:#8ee7c4; --ok-bg:#0f2f24; --ok-bd:#1f6b50;
+      --gtm-ink:#aecbfa; --gtm-bg:#16233f; --gtm-bd:#2f4f86;
+      --ga4-ink:#f6c89a; --ga4-bg:#38240f; --ga4-bd:#7a5321;
+      color-scheme:dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: var(--font-sans); cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; background: var(--surface-tint); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border); }
+
+    .hop-gradient-text {
+      background-image: var(--brand-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+    }
+
+    /* ==================== TOPBAR ==================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: var(--space-3) var(--space-6);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-4); flex-wrap: wrap;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: var(--space-3); }
+    .topbar-logo { height: 30px; width: auto; display: block; }
+    .brand-divider { width: 1.5px; height: 22px; background: var(--border); }
+    .brand-sub { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+    .topbar-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .topbar-nav a {
+      font-size: 12.5px; font-weight: 500; text-decoration: none; color: var(--ink-muted);
+      border: 1px solid var(--border); border-radius: var(--radius-full); padding: 5px 13px;
+      background: var(--surface); transition: border-color .15s, color .15s;
+    }
+    .topbar-nav a:hover { border-color: var(--brand); color: var(--brand); }
+    .topbar-nav a.here { background: var(--surface-tint); border-color: var(--brand); color: var(--brand); }
+
+    /* ==================== LAYOUT ==================== */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: var(--space-8) max(16px, env(safe-area-inset-left,0px)) var(--space-16); }
+    .hero h1 { font-weight: 700; font-size: clamp(26px, 4.4vw, 40px); letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; }
+    .hero p { color: var(--ink-muted); margin-top: var(--space-3); max-width: 76ch; font-size: 15px; }
+
+    .sechd { margin: var(--space-12) 0 var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+    .sechd .step { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--on-brand); background: var(--brand); padding: 3px 9px; border-radius: var(--radius-full); }
+    .sechd h2 { font-weight: 700; font-size: clamp(18px, 2.6vw, 23px); letter-spacing: -.01em; }
+    .sechd .note { font-size: 12.5px; color: var(--ink-muted); margin-left: auto; }
+
+    /* generic flow node */
+    .node {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-4); position: relative;
+    }
+    .node .nt { font-weight: 700; font-size: 14.5px; display:flex; align-items:center; gap:8px; }
+    .node .nd { font-size: 12.5px; color: var(--ink-muted); margin-top: 5px; }
+    .node .nd b { color: var(--ink); font-weight: 600; }
+    .tagrow { display:flex; flex-wrap:wrap; gap:6px; margin-top: var(--space-3); }
+    .chip { font-size: 11px; font-weight:600; padding: 3px 9px; border-radius: var(--radius-full); border:1px solid var(--border); background: var(--surface-tint); color: var(--ink-muted); }
+    .chip.gtm { background: var(--gtm-bg); border-color: var(--gtm-bd); color: var(--gtm-ink); }
+    .chip.ga4 { background: var(--ga4-bg); border-color: var(--ga4-bd); color: var(--ga4-ink); }
+    .chip.ok  { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); }
+    .chip.warn{ background: var(--alert-bg); border-color: var(--alert-bd); color: var(--alert-ink); }
+
+    .arrow-down { display:flex; justify-content:center; align-items:center; color: var(--brand); font-size: 22px; line-height: 1; padding: 6px 0; }
+    .arrow-down span { font-size: 11px; color: var(--ink-muted); margin-left: 8px; font-weight:600; }
+
+    /* GATE */
+    .gate {
+      background: var(--brand-gradient); color: var(--on-brand); border: none; border-radius: var(--radius-lg);
+      padding: var(--space-6); text-align: center;
+    }
+    .gate .gt { font-size: 11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; opacity:.85; }
+    .gate .gq { font-weight: 700; font-size: clamp(16px, 2.4vw, 20px); margin-top: 6px; }
+    .gate .gh { font-size: 12.5px; opacity:.92; margin-top: 8px; max-width: 70ch; margin-inline:auto; }
+    .gate code { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.42); color: var(--on-brand); }
+
+    .lane-split { display:flex; justify-content:center; gap:14px; margin-top: var(--space-4); flex-wrap:wrap; }
+    .lane-label { font-weight:700; font-size: 13px; padding: 6px 16px; border-radius: var(--radius-full); }
+    .lane-no  { background: var(--alert-bg); color: var(--alert-ink); border:1.5px solid var(--alert-bd); }
+    .lane-yes { background: var(--ok-bg); color: var(--ok-ink); border:1.5px solid var(--ok-bd); }
+
+    .precond { display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-3); }
+    .precond .node { border-top: 4px solid var(--brand); }
+
+    /* BRANCH */
+    .branch { display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .branch .node { border-top: 4px solid var(--bc, var(--brand)); }
+    .branch .b-doc { --bc: var(--gtm-ink); }
+    .branch .b-new { --bc: var(--ga4-ink); }
+    .branch ol { margin: var(--space-2) 0 0 18px; padding:0; }
+    .branch li { font-size: 12.5px; color: var(--ink-muted); margin-bottom: 5px; }
+    .branch li b { color: var(--ink); font-weight:600; }
+    .merge-arrows { display:grid; grid-template-columns:1fr 1fr; color: var(--brand); font-size: 20px; text-align:center; padding: 4px 0; }
+
+    .converge { background: var(--surface-tint); border:1.5px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); text-align:center; }
+    .converge .ct { font-weight:700; font-size: 15px; }
+    .converge .cd { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; }
+
+    /* ==================== ANIMATION ==================== */
+    .anim-shell { background: var(--surface-tint); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); }
+    .anim-controls { display:flex; align-items:center; gap: 10px; flex-wrap:wrap; margin-bottom: var(--space-6); }
+    .btn {
+      display:inline-flex; align-items:center; gap:7px; font-size: 13px; font-weight:600;
+      padding: 8px 16px; border-radius: var(--radius-full); border: 1.5px solid var(--brand);
+      background: var(--brand); color: var(--on-brand);
+    }
+    .btn.ghost { background: var(--surface); color: var(--brand); }
+    .btn:disabled { opacity:.45; cursor: default; }
+    .anim-status { font-size: 12.5px; color: var(--ink-muted); margin-left: auto; }
+    .anim-status b { color: var(--ink); }
+
+    .stage-track { display:grid; grid-template-columns: repeat(5, 1fr); gap: 0; align-items: stretch; position: relative; }
+    .stage {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-3); margin: 0 7px; text-align:center;
+      display:flex; flex-direction:column; gap:7px; align-items:center;
+      transition: border-color .3s, box-shadow .3s, transform .3s, background-color .3s;
+    }
+    .stage .s-ico { width: 40px; height:40px; border-radius: var(--radius-md); display:flex; align-items:center; justify-content:center; background: var(--surface-tint); border:1px solid var(--border); }
+    .stage .s-ico svg { width: 22px; height:22px; }
+    .stage .s-name { font-weight:700; font-size: 13px; }
+    .stage .s-sub { font-size: 11.5px; color: var(--ink-muted); line-height:1.35; }
+    .stage .s-badge { font-size: 10px; font-weight:700; padding: 2px 8px; border-radius: var(--radius-full); letter-spacing:.03em; }
+    .stage.tool-gtm .s-badge { background: var(--gtm-bg); color: var(--gtm-ink); border:1px solid var(--gtm-bd); }
+    .stage.tool-ga4 .s-badge { background: var(--ga4-bg); color: var(--ga4-ink); border:1px solid var(--ga4-bd); }
+    .stage.tool-user .s-badge, .stage.tool-dl .s-badge { background: var(--surface-tint); color: var(--ink-muted); border:1px solid var(--border); }
+
+    .stage.active { border-color: var(--brand); box-shadow: 0 8px 24px rgba(46,24,203,.16); transform: translateY(-4px); background: var(--surface); }
+    .stage.done { border-color: var(--ok-bd); }
+    .stage.active .s-ico { background: var(--brand); border-color: var(--brand); }
+    .stage.active .s-ico svg { color: var(--on-brand); }
+
+    .connectors { position:relative; height: 0; }
+    /* the moving packet */
+    .packet {
+      position:absolute; top: 50%; left: 0; width: 16px; height:16px; border-radius:50%;
+      background: var(--brand); box-shadow: 0 0 0 5px rgba(46,24,203,.18);
+      transform: translate(-50%,-50%) scale(0); opacity:0; z-index: 5;
+      transition: left .7s cubic-bezier(.5,0,.3,1), opacity .3s, transform .3s;
+    }
+    .rail { position:absolute; top:50%; left: 6%; right: 6%; height: 3px; background: var(--border); border-radius:3px; transform: translateY(-50%); z-index:0; }
+    .rail .fill { position:absolute; inset:0 100% 0 0; background: var(--brand-gradient); border-radius:3px; transition: right .7s cubic-bezier(.5,0,.3,1); }
+
+    .payload {
+      margin-top: var(--space-6); background: var(--ink); color: #e8f0ff; border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-4); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px;
+      min-height: 112px; position:relative; overflow:hidden;
+    }
+    :root[data-theme="dark"] .payload, :root:not([data-theme="light"]) .payload { background:#05030f; }
+    .payload .pl-label { position:absolute; top:10px; right:14px; font-family: var(--font-sans); font-size: 10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#8ea6d8; }
+    .payload pre { white-space: pre-wrap; margin:0; transition: opacity .3s; }
+    .payload .k { color:#9db4ff; } .payload .s { color:#8ee7c4; } .payload .n { color:#ffcf8e; } .payload .c { color:#6b7fa8; }
+
+    .legend { display:flex; gap:16px; flex-wrap:wrap; margin-top: var(--space-4); font-size:12px; color: var(--ink-muted); }
+    .legend span { display:inline-flex; align-items:center; gap:6px; }
+    .dot { width:10px; height:10px; border-radius:50%; }
+
+    /* ==================== EVENT TABLE ==================== */
+    .table-scroll { overflow-x:auto; border:1.5px solid var(--border); border-radius: var(--radius-md); }
+    table { border-collapse: collapse; width:100%; min-width: 720px; font-size: 12.5px; }
+    thead th { background: var(--brand); color: var(--on-brand); text-align:left; padding: 11px 13px; font-size: 11.5px; font-weight:700; letter-spacing:.03em; }
+    tbody td { padding: 11px 13px; border-top: 1px solid var(--border); vertical-align: top; color: var(--ink-muted); }
+    tbody td b { color: var(--ink); font-weight:600; }
+    tbody tr:nth-child(even) td { background: var(--surface-tint); }
+    td code { white-space:nowrap; }
+
+    .callout { display:flex; gap: var(--space-3); background: var(--surface-tint); border:1px solid var(--border); border-left: 4px solid var(--brand); border-radius: var(--radius-sm); padding: var(--space-4); margin-top: var(--space-4); font-size: 13px; color: var(--ink-muted); }
+    .callout b { color: var(--ink); }
+    .callout .cx { color: var(--brand); font-weight:700; flex:none; }
+
+    .foot { margin-top: var(--space-12); font-size: 12px; color: var(--ink-muted); border-top: 1px solid var(--border); padding-top: var(--space-4); }
+
+    @media (max-width: 820px){
+      .precond, .branch, .merge-arrows { grid-template-columns: 1fr; }
+      .stage-track { grid-template-columns: 1fr; gap: 10px; }
+      .stage { margin: 0; flex-direction: row; text-align:left; justify-content:flex-start; }
+      .stage .s-ico{ flex:none; }
+      .rail, .packet { display:none; }
+      .anim-status { margin-left: 0; width:100%; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .packet, .rail .fill, .stage { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOPBAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="assets/logo-wordmark.png" alt="Heads on Pillows" class="topbar-logo" />
+      <span class="brand-divider"></span>
+      <span class="brand-sub">GTM tracking flow</span>
+    </div>
+    <nav class="topbar-nav" aria-label="Pages">
+      <a href="./index.html">Overview</a>
+      <a href="./pipeline-board.html">SEO/GEO Pipeline</a>
+      <a href="./pipeline-artemis.html">Artemis Digital</a>
+      <a class="here" href="./gtm-tracking-flow.html">GTM tracking</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Tagging a hotel site &amp; booking engine, then <span class="hop-gradient-text">binding key events in GTM</span></h1>
+      <p>Before any event can be measured, the measurement foundation has to exist on <b>both</b> the website and the booking engine. Only then do we bind key events in GTM and map them to GA4. This board shows the prerequisite gate, how documented and undocumented booking engines differ, and an animated trace of a single booking from click to conversion.</p>
+    </section>
+
+    <!-- STEP 1 — PREREQUISITE GATE -->
+    <div class="sechd">
+      <span class="step">Step 1</span>
+      <h2>The prerequisite gate</h2>
+      <span class="note">No gate, no tracking. Return to setup if either side is missing.</span>
+    </div>
+
+    <div class="precond">
+      <div class="node">
+        <div class="nt">🌐 Main website</div>
+        <div class="nd">The <b>GTM container is installed</b> on every template (home, rooms, offers, contact). GTM loads GA4 through a configuration tag.</div>
+        <div class="tagrow"><span class="chip gtm">GTM container</span><span class="chip ga4">GA4 config tag</span></div>
+      </div>
+      <div class="node">
+        <div class="nt">🛎️ Booking engine (BE)</div>
+        <div class="nd">The BE is usually third-party SaaS, so you often <b>cannot install GTM directly</b>. Instead enable the BE's native GA4/GTM integration, or rely on the dataLayer it pushes.</div>
+        <div class="tagrow"><span class="chip">Native GA4/GTM setting</span><span class="chip">or dataLayer push</span><span class="chip warn">Cross-domain if separate domain</span></div>
+      </div>
+    </div>
+
+    <div class="arrow-down">↓</div>
+
+    <div class="gate">
+      <div class="gt">Gate · must pass</div>
+      <div class="gq">Is measurement live on the website <u>and</u> the booking engine?</div>
+      <div class="gh">Confirm the GTM container loads site-wide, GA4 receives pageviews from both, and sessions carry across the site → BE boundary (cross-domain). If the BE lives on a different domain or subdomain, the Google Ads / referral-exclusion and <code>linker</code> settings must be in place first.</div>
+    </div>
+
+    <div class="lane-split">
+      <span class="lane-label lane-no">✕ No → fix foundation, then re-check</span>
+      <span class="lane-label lane-yes">✓ Yes → bind the events</span>
+    </div>
+
+    <!-- STEP 2 — BRANCH -->
+    <div class="sechd">
+      <span class="step">Step 2</span>
+      <h2>Documented vs undocumented booking engine</h2>
+      <span class="note">The decision that changes the whole event-binding approach.</span>
+    </div>
+
+    <div class="branch">
+      <div class="node b-doc">
+        <div class="nt">📘 BE has tracking docs</div>
+        <div class="nd">Example: <b>Cloudbeds</b> publishes the GA4 events its booking engine fires. The event names and the dataLayer it returns are defined in advance.</div>
+        <ol>
+          <li><b>Read the BE's documentation</b> for the exact event names and dataLayer keys.</li>
+          <li><b>Match GTM triggers</b> to those predefined events (no guesswork).</li>
+          <li><b>Map the returned dataLayer</b> into the GA4 event parameters (value, currency, transaction_id, items).</li>
+        </ol>
+        <div class="tagrow"><span class="chip gtm">Predefined events</span><span class="chip ga4">Documented dataLayer</span></div>
+      </div>
+      <div class="node b-new">
+        <div class="nt">🧪 BE is new / undocumented</div>
+        <div class="nd">No published spec, so you cannot trust assumed event names. You <b>verify behaviour live and reconcile it against real bookings</b>.</div>
+        <ol>
+          <li><b>Inspect live</b> with GTM Preview + GA4 DebugView on a real test booking.</li>
+          <li><b>Record what actually fires</b> — which page, which dataLayer (if any), how many times.</li>
+          <li><b>Reconcile against real booking data</b> (count + revenue for the period) so events fire once, no duplicates, value matches.</li>
+        </ol>
+        <div class="tagrow"><span class="chip">Preview / DebugView</span><span class="chip warn">Reconcile vs real bookings</span></div>
+      </div>
+    </div>
+
+    <div class="merge-arrows"><div>↘</div><div>↙</div></div>
+
+    <div class="converge">
+      <div class="ct">Configure GTM triggers + GA4 event tags → validate → GA4 Key Event</div>
+      <div class="cd">Both branches converge here. Build the GTM trigger &amp; GA4 event tag, validate it fires <b>exactly once</b> with the right value, then mark it as a <b>Key Event / Conversion</b> in GA4.</div>
+    </div>
+
+    <!-- STEP 3 — ANIMATION -->
+    <div class="sechd">
+      <span class="step">Step 3</span>
+      <h2>One booking, end to end</h2>
+      <span class="note">Watch a single "Booking Success" travel from the guest's click to a GA4 conversion.</span>
+    </div>
+
+    <div class="anim-shell">
+      <div class="anim-controls">
+        <button class="btn" id="btn-play">▶ Play</button>
+        <button class="btn ghost" id="btn-step">Step ›</button>
+        <button class="btn ghost" id="btn-reset">↺ Reset</button>
+        <span class="anim-status" id="anim-status">Ready — press <b>Play</b> to trace the booking.</span>
+      </div>
+
+      <div class="connectors">
+        <div class="rail"><div class="fill" id="rail-fill"></div></div>
+        <div class="packet" id="packet"></div>
+      </div>
+
+      <div class="stage-track" id="stage-track">
+        <div class="stage tool-user" data-i="0">
+          <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/></svg></div>
+          <div class="s-name">Guest</div>
+          <div class="s-sub">Completes a booking and clicks <b>Confirm</b> on the booking engine.</div>
+          <span class="s-badge">User action</span>
+        </div>
+        <div class="stage tool-dl" data-i="1">
+          <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+          <div class="s-name">dataLayer</div>
+          <div class="s-sub">Confirmation page pushes a <b>purchase</b> event onto the dataLayer.</div>
+          <span class="s-badge">Website / BE</span>
+        </div>
+        <div class="stage tool-gtm" data-i="2">
+          <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg></div>
+          <div class="s-name">GTM</div>
+          <div class="s-sub">Trigger matches the event and fires the <b>GA4 event tag</b>.</div>
+          <span class="s-badge">Tag Manager</span>
+        </div>
+        <div class="stage tool-ga4" data-i="3">
+          <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></div>
+          <div class="s-name">GA4</div>
+          <div class="s-sub">Receives the event with <b>value, currency &amp; transaction_id</b>.</div>
+          <span class="s-badge">Analytics</span>
+        </div>
+        <div class="stage tool-ga4" data-i="4">
+          <div class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="s-name">Key Event</div>
+          <div class="s-sub">Marked as a <b>conversion</b> — counted once, revenue attributed.</div>
+          <span class="s-badge">Conversion</span>
+        </div>
+      </div>
+
+      <div class="payload" aria-live="polite">
+        <span class="pl-label" id="pl-label">Idle</span>
+        <pre id="payload-body"><span class="c">// Press Play to trace the data as it moves through each stage.</span></pre>
+      </div>
+
+      <div class="legend">
+        <span><span class="dot" style="background:var(--gtm-ink)"></span> Google Tag Manager</span>
+        <span><span class="dot" style="background:var(--ga4-ink)"></span> Google Analytics 4</span>
+        <span><span class="dot" style="background:var(--brand)"></span> Event payload in transit</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="cx">!</span>
+      <span>The <b>transaction_id</b> is what stops double-counting. If a guest refreshes the confirmation page, GA4 de-duplicates on the same <code>transaction_id</code> so one booking stays one conversion with one revenue value. This is the single most common source of inflated booking numbers.</span>
+    </div>
+
+    <!-- STEP 4 — EVENT TABLE -->
+    <div class="sechd">
+      <span class="step">Step 4</span>
+      <h2>Standard key events for a hotel site</h2>
+      <span class="note">The events we bind by default — adjust per the BE's documentation.</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%">Key event</th>
+            <th style="width:24%">Fires when</th>
+            <th style="width:30%">GA4 event &amp; parameters</th>
+            <th style="width:26%">Mark as</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Booking Success</b></td>
+            <td>Booking confirmation page / BE success state.</td>
+            <td><code>purchase</code> — <code>transaction_id</code>, <code>value</code>, <code>currency</code>, <code>items</code>, nights.</td>
+            <td><b>Conversion</b> · primary revenue KPI.</td>
+          </tr>
+          <tr>
+            <td><b>Begin Checkout</b></td>
+            <td>Guest opens the booking engine / starts a reservation.</td>
+            <td><code>begin_checkout</code> — <code>value</code>, <code>currency</code>, dates.</td>
+            <td>Funnel step (not a conversion).</td>
+          </tr>
+          <tr>
+            <td><b>Form Submit Success</b></td>
+            <td>Contact / enquiry / event-request form returns a success state.</td>
+            <td><code>generate_lead</code> — <code>form_id</code>, <code>form_name</code>.</td>
+            <td><b>Conversion</b> · lead KPI.</td>
+          </tr>
+          <tr>
+            <td><b>Click-to-call</b></td>
+            <td>Tap on a <code>tel:</code> link (mobile).</td>
+            <td><code>click_to_call</code> — <code>phone_number</code>, page.</td>
+            <td><b>Conversion</b> (secondary).</td>
+          </tr>
+          <tr>
+            <td><b>Email / WhatsApp click</b></td>
+            <td>Tap on a <code>mailto:</code> or WhatsApp link.</td>
+            <td><code>contact_click</code> — <code>method</code>, page.</td>
+            <td>Micro-conversion.</td>
+          </tr>
+          <tr>
+            <td><b>Directions / Map click</b></td>
+            <td>Click on the map / "Get directions".</td>
+            <td><code>view_directions</code> — location.</td>
+            <td>Micro-conversion (local intent).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <span class="cx">i</span>
+      <span>GTM does not publish itself. Per the pipeline, Claude generates the container JSON for a person to import (<b>Admin › Import Container › Merge</b>) and the <code>/gtm-verify</code> checklist confirms each event fires once and maps to a GA4 conversion. Claude never publishes a container or touches production.</span>
+    </div>
+
+    <footer class="foot">
+      Heads on Pillows · SEO/GEO pipeline. Related: <a href="./pipeline-board.html">P05 Analytics on the pipeline board</a>. Tracking standard: <code>core/checklists/gtm-tracking.md</code>.
+    </footer>
+
+  </main>
+
+  <script>
+  (function(){
+    "use strict";
+    var stages = Array.prototype.slice.call(document.querySelectorAll('.stage'));
+    var packet = document.getElementById('packet');
+    var railFill = document.getElementById('rail-fill');
+    var statusEl = document.getElementById('anim-status');
+    var plLabel = document.getElementById('pl-label');
+    var plBody = document.getElementById('payload-body');
+    var btnPlay = document.getElementById('btn-play');
+    var btnStep = document.getElementById('btn-step');
+    var btnReset = document.getElementById('btn-reset');
+    var track = document.getElementById('stage-track');
+
+    var STEPS = [
+      {
+        label: 'User action',
+        status: '<b>Guest</b> clicks Confirm on the booking engine.',
+        code: '<span class="c">// Guest completes the reservation</span>\n<span class="k">action</span>: <span class="s">"Confirm booking"</span>\n<span class="k">room</span>: <span class="s">"Deluxe King, 2 nights"</span>\n<span class="k">total</span>: <span class="n">3200000</span> <span class="c">// VND</span>'
+      },
+      {
+        label: 'dataLayer push',
+        status: 'Confirmation page pushes <b>purchase</b> to the dataLayer.',
+        code: '<span class="k">dataLayer</span>.<span class="k">push</span>({\n  <span class="k">event</span>: <span class="s">"purchase"</span>,\n  <span class="k">transaction_id</span>: <span class="s">"HOP-48217"</span>,\n  <span class="k">value</span>: <span class="n">3200000</span>,\n  <span class="k">currency</span>: <span class="s">"VND"</span>,\n  <span class="k">items</span>: [{ <span class="k">item_name</span>: <span class="s">"Deluxe King"</span>, <span class="k">quantity</span>: <span class="n">2</span> }]\n});'
+      },
+      {
+        label: 'GTM · trigger + tag',
+        status: '<b>GTM</b> trigger matches <code>purchase</code> and fires the GA4 event tag.',
+        code: '<span class="c">// GTM Trigger: Custom Event = "purchase"</span>\n<span class="k">Tag</span>: <span class="s">"GA4 - Booking Success"</span>\n<span class="k">Type</span>: <span class="s">"GA4 Event"</span>\n<span class="k">event_name</span>: <span class="s">"purchase"</span>\n<span class="k">params</span>: { value, currency, transaction_id, items } <span class="c">// from dataLayer</span>'
+      },
+      {
+        label: 'GA4 · event received',
+        status: '<b>GA4</b> receives the event with value, currency &amp; transaction_id.',
+        code: '<span class="c">// GA4 DebugView</span>\n<span class="k">event</span>: <span class="s">"purchase"</span>  <span class="c">✓ received</span>\n<span class="k">value</span>: <span class="n">3200000</span>  <span class="k">currency</span>: <span class="s">"VND"</span>\n<span class="k">transaction_id</span>: <span class="s">"HOP-48217"</span>  <span class="c">// de-dupe key</span>'
+      },
+      {
+        label: 'Key Event / Conversion',
+        status: 'Marked as a <b>Key Event</b> — counted once, revenue attributed. ✓',
+        code: '<span class="c">// GA4 › Admin › Key events</span>\n<span class="k">purchase</span> → <span class="s">Key event (conversion)</span>\n<span class="k">count</span>: <span class="n">1</span>  <span class="c">// de-duplicated on transaction_id</span>\n<span class="k">revenue</span>: <span class="n">3200000</span> <span class="k">VND</span>  <span class="c">✓ attributed</span>'
+      }
+    ];
+
+    var cur = -1;        // last completed index
+    var playing = false;
+    var timer = null;
+
+    function positionPacket(i){
+      // place packet over stage i center, relative to connectors container width
+      var trackRect = track.getBoundingClientRect();
+      var st = stages[i].getBoundingClientRect();
+      var centre = (st.left + st.width/2) - trackRect.left;
+      var pct = (centre / trackRect.width) * 100;
+      packet.style.left = pct + '%';
+      railFill.style.right = (100 - pct) + '%';
+    }
+
+    function renderStep(i){
+      stages.forEach(function(s, idx){
+        s.classList.toggle('active', idx === i);
+        s.classList.toggle('done', idx < i);
+      });
+      var step = STEPS[i];
+      plLabel.textContent = step.label;
+      statusEl.innerHTML = step.status;
+      plBody.style.opacity = 0;
+      window.setTimeout(function(){
+        plBody.innerHTML = step.code;
+        plBody.style.opacity = 1;
+      }, 180);
+      packet.style.opacity = 1;
+      packet.style.transform = 'translate(-50%,-50%) scale(1)';
+      positionPacket(i);
+    }
+
+    function goTo(i){
+      cur = i;
+      renderStep(i);
+      btnStep.textContent = (i >= STEPS.length - 1) ? 'Done' : 'Step ›';
+      btnStep.disabled = (i >= STEPS.length - 1) && !playing;
+    }
+
+    function step(){
+      if (cur < STEPS.length - 1){ goTo(cur + 1); return true; }
+      return false;
+    }
+
+    function play(){
+      if (playing) return;
+      if (cur >= STEPS.length - 1) reset(true);
+      playing = true;
+      btnPlay.textContent = '⏸ Pause';
+      var advance = function(){
+        if (!playing) return;
+        if (!step()){ stop(); return; }
+        timer = window.setTimeout(advance, 1700);
+      };
+      if (cur < 0){ goTo(0); timer = window.setTimeout(advance, 1700); }
+      else advance();
+    }
+
+    function stop(){
+      playing = false;
+      btnPlay.textContent = (cur >= STEPS.length - 1) ? '▶ Replay' : '▶ Play';
+      if (timer){ window.clearTimeout(timer); timer = null; }
+    }
+
+    function reset(silent){
+      stop();
+      cur = -1;
+      stages.forEach(function(s){ s.classList.remove('active','done'); });
+      packet.style.opacity = 0;
+      packet.style.transform = 'translate(-50%,-50%) scale(0)';
+      railFill.style.right = '100%';
+      btnStep.textContent = 'Step ›';
+      btnStep.disabled = false;
+      btnPlay.textContent = '▶ Play';
+      if (!silent){
+        plLabel.textContent = 'Idle';
+        plBody.innerHTML = '<span class="c">// Press Play to trace the data as it moves through each stage.</span>';
+        statusEl.innerHTML = 'Ready — press <b>Play</b> to trace the booking.';
+      }
+    }
+
+    btnPlay.addEventListener('click', function(){ playing ? stop() : play(); });
+    btnStep.addEventListener('click', function(){ if (playing) stop(); if (!step()) { /* at end */ } });
+    btnReset.addEventListener('click', function(){ reset(false); });
+    window.addEventListener('resize', function(){ if (cur >= 0) positionPacket(cur); });
+  })();
+  </script>
+</body>
+</html>
