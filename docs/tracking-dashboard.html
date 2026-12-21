@@ -20,6 +20,11 @@
       --success:#4ade80; --warning:#fbbf24; --error:#f87171; --chart-1:#38bdf8; --link:#60a5fa;
       color-scheme:dark;
     }}
+    @font-face{font-family:"Euclid Circular A";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/euclid-circular-a-400.woff2") format("woff2");}
+    @font-face{font-family:"Euclid Circular A";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/euclid-circular-a-500.woff2") format("woff2");}
+    @font-face{font-family:"Euclid Circular A";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/euclid-circular-a-600.woff2") format("woff2");}
+    @font-face{font-family:"Euclid Circular A";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/euclid-circular-a-700.woff2") format("woff2");}
+    html,body,button,input,select,textarea{font-family:"Euclid Circular A",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;}
     html,body{background:var(--background);}
     .brand-hop{color:#2e18cb;background:color-mix(in srgb,#2e18cb 12%,transparent);border-color:color-mix(in srgb,#2e18cb 34%,transparent);}
     .brand-ad{color:#c63c18;background:color-mix(in srgb,#e1451d 12%,transparent);border-color:color-mix(in srgb,#e1451d 36%,transparent);}
@@ -48,7 +53,7 @@
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
           <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">Tổng quan Tracking, Booking &amp; Revenue</h1>
-          <span class="text-xs font-medium px-2 py-0.5 rounded-full border tint-primary tabular-nums">97 dự án</span>
+          <span id="brandCountPill" class="text-xs font-medium px-2 py-0.5 rounded-full border tint-primary tabular-nums">97 dự án</span>
         </div>
         <p class="text-xs text-[var(--muted-foreground)] mt-1">Nguồn dữ liệu: Google Sheet <a href="https://docs.google.com/spreadsheets/d/1NdbgOIDjZo00ymweH1LyGcRqExEQt2qOg5DLXaHD2V8/edit?gid=1032367991" target="_blank" rel="noopener" class="font-medium text-[var(--link)] hover:underline">GTM Tracking ↗</a> • Cập nhật 21/12/2026</p>
       </div>
@@ -71,7 +76,7 @@
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-semibold text-[var(--foreground)]">Phân bổ tình trạng đo lường (97 dự án)</h2>
+          <h2 id="stackedTitle" class="text-sm font-semibold text-[var(--foreground)]">Phân bổ tình trạng đo lường (97 dự án)</h2>
           <p class="text-xs text-[var(--muted-foreground)]">Bấm vào từng phân khúc màu hoặc nhãn bên dưới để lọc nhanh danh sách</p>
         </div>
         <span id="activeFilterHint" class="text-xs text-[var(--muted-foreground)]"></span>
@@ -185,6 +190,7 @@
     const CAT_MAP = Object.fromEntries(CAT_META.map(m => [m.key, m]));
 
     const brandOf = (c) => /^AD/i.test(String(c || "")) ? "AD" : "HOP";
+    const brandBase = () => state.brand === "ALL" ? DATA : DATA.filter(d => brandOf(d.c) === state.brand);
     const BRAND_META = {
       HOP: { label: "HOP", full: "Heads on Pillows", cls: "brand-hop" },
       AD:  { label: "AD",  full: "Artemis Digital",  cls: "brand-ad" }
@@ -274,16 +280,17 @@
     }
 
     function renderKpis() {
-      const total = DATA.length;
-      const revAll = DATA.filter(d => d.hr).length;
-      const revOk = DATA.filter(d => d.cat === "REV_OK").length;
-      const revVer = DATA.filter(d => d.cat === "REV_VERIFY").length;
-      const bookingAll = DATA.filter(d => d.hb).length;
-      const bookingOnly = DATA.filter(d => d.cat === "BOOKING_ONLY").length;
-      const keyEvents = DATA.filter(d => d.cat === "KEY_EVENTS").length;
-      const notSet = DATA.filter(d => d.cat === "NOT_SET").length;
-      const p1 = DATA.filter(d => d.pr === "P1").length;
-      const p2 = DATA.filter(d => d.pr === "P2").length;
+      const base = brandBase();
+      const total = base.length;
+      const revAll = base.filter(d => d.hr).length;
+      const revOk = base.filter(d => d.cat === "REV_OK").length;
+      const revVer = base.filter(d => d.cat === "REV_VERIFY").length;
+      const bookingAll = base.filter(d => d.hb).length;
+      const bookingOnly = base.filter(d => d.cat === "BOOKING_ONLY").length;
+      const keyEvents = base.filter(d => d.cat === "KEY_EVENTS").length;
+      const notSet = base.filter(d => d.cat === "NOT_SET").length;
+      const p1 = base.filter(d => d.pr === "P1").length;
+      const p2 = base.filter(d => d.pr === "P2").length;
       const urgent = p1 + p2;
 
       const cards = [
@@ -351,15 +358,50 @@
       });
     }
 
+    const CAT_OPT_LABELS = {
+      ALL: "Trạng thái: Tất cả",
+      HAS_REV: "Đã đo Revenue",
+      REV_OK: "• Revenue chính xác",
+      REV_VERIFY: "• Revenue cần đối chiếu",
+      HAS_BOOKING: "Có Booking Success",
+      BOOKING_ONLY: "• Chỉ Booking, chưa Revenue",
+      KEY_EVENTS: "Tracking cơ bản / Key Events",
+      NOT_SET: "Chưa gắn trên Sheet gốc",
+      INCOMING_SKIP: "Incoming / Hold / Offboard / Skip"
+    };
+    const catCount = (base, v) => {
+      if (v === "ALL") return base.length;
+      if (v === "HAS_REV") return base.filter(d => d.hr).length;
+      if (v === "HAS_BOOKING") return base.filter(d => d.hb).length;
+      return base.filter(d => d.cat === v).length;
+    };
+    function renderFilterCounts() {
+      const base = brandBase();
+      document.querySelectorAll("#selCat option").forEach(opt => {
+        const lbl = CAT_OPT_LABELS[opt.value];
+        if (lbl !== undefined) opt.textContent = `${lbl} (${catCount(base, opt.value)})`;
+      });
+      if (state.pic !== "ALL" && !base.some(d => d.p === state.pic)) state.pic = "ALL";
+      const sel = document.getElementById("selPic");
+      const counts = {};
+      base.forEach(d => { counts[d.p] = (counts[d.p] || 0) + 1; });
+      const pics = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      sel.innerHTML = `<option value="ALL">PIC: Tất cả</option>` +
+        pics.map(([p, c]) => `<option value="${esc(p)}">${esc(p)} (${c})</option>`).join("");
+    }
+
     function renderStacked() {
-      const total = DATA.length;
+      const base = brandBase();
+      const total = base.length;
+      const stEl = document.getElementById("stackedTitle"); if (stEl) stEl.textContent = `Phân bổ tình trạng đo lường (${total} dự án)`;
+      const bcEl = document.getElementById("brandCountPill"); if (bcEl) bcEl.textContent = `${total} dự án`;
       const bar = document.getElementById("stackedBar");
       const legend = document.getElementById("stackedLegend");
       bar.innerHTML = "";
       legend.innerHTML = "";
 
       CAT_META.forEach(m => {
-        const count = DATA.filter(d => d.cat === m.key).length;
+        const count = base.filter(d => d.cat === m.key).length;
         const w = (count / total) * 100;
         const isSelected = state.cat === m.key;
         const dimmed = state.cat !== "ALL" && state.cat !== "HAS_REV" && state.cat !== "HAS_BOOKING" && !isSelected;
@@ -401,12 +443,12 @@
       if (state.pr !== "ALL") activeParts.push(`Ưu tiên: ${state.pr}`);
       if (state.pic !== "ALL") activeParts.push(`PIC: ${state.pic}`);
       if (state.json !== "ALL") activeParts.push(`JSON: ${state.json}`);
-      hint.textContent = activeParts.length ? `Đang lọc: ${activeParts.join(" • ")}` : "Hiển thị toàn bộ 97 dự án";
+      hint.textContent = activeParts.length ? `Đang lọc: ${activeParts.join(" • ")}` : `Hiển thị toàn bộ ${total} dự án`;
     }
 
     function renderPicBreakdown() {
       const byPic = {};
-      DATA.forEach(d => {
+      brandBase().forEach(d => {
         if (!byPic[d.p]) byPic[d.p] = { pic: d.p, total: 0, rev: 0, bkg: 0, counts: {} };
         const g = byPic[d.p];
         g.total++;
@@ -446,7 +488,7 @@
     function renderTable(list) {
       const tbody = document.getElementById("tableBody");
       const empty = document.getElementById("emptyState");
-      document.getElementById("resultCount").textContent = `Hiển thị ${list.length} / ${DATA.length} dự án`;
+      document.getElementById("resultCount").textContent = `Hiển thị ${list.length} / ${brandBase().length} dự án`;
 
       if (!list.length) {
         tbody.innerHTML = "";
@@ -622,6 +664,7 @@
     }
 
     function syncAndRender() {
+      renderFilterCounts();
       syncInputs();
       renderBrandToggle();
       renderKpis();
