@@ -117,6 +117,9 @@
           <option value="NOT_SET">Chưa gắn trên Sheet gốc (10)</option>
           <option value="INCOMING_SKIP">Incoming / Hold / Offboard / Skip (9)</option>
         </select>
+        <select id="selShared" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+          <option value="ALL">Nền tảng / Tập đoàn: Tất cả</option>
+        </select>
         <select id="selPr" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
           <option value="ALL">Ưu tiên GTM: Tất cả</option>
           <option value="URGENT">Cần xử lý gấp (P1 + P2)</option>
@@ -191,6 +194,42 @@
 
     const brandOf = (c) => /^AD/i.test(String(c || "")) ? "AD" : "HOP";
     const brandBase = () => state.brand === "ALL" ? DATA : DATA.filter(d => brandOf(d.c) === state.brand);
+
+    /* ===== Shared Booking Engine / corporate-group classification ===== */
+    const PLATFORMS = [
+      ["Cloudbeds",["cloudbeds"]], ["D-EDGE",["d-edge"]],
+      ["SiteMinder",["siteminder","thebookingbutton","the booking button","book-directonline"]],
+      ["Little Hotelier",["little hotelier"]], ["Home Hero",["home hero","homhero"]],
+      ["eZee",["ezee"]], ["RMS",["rms"]], ["TravelClick/iHotelier",["ihotelier","travelclick"]],
+      ["Mews",["mews"]], ["OpenTable",["opentable"]], ["TableCheck",["tablecheck"]],
+      ["SevenRooms",["sevenrooms"]], ["Lodgify",["lodgify"]], ["SwiftBook",["swiftbook"]],
+      ["Rezdy",["rezdy"]], ["Simple Booking",["simple booking"]], ["WooCommerce",["woocommerce"]],
+      ["TravelLine/Exely",["travelline","exely"]], ["Maveriks",["maveriks"]], ["Nakula",["nakula"]],
+      ["Nexudus",["nexudus"]], ["GolfGenius",["golfgenius"]], ["AgentCars",["agentcars"]],
+      ["Pabau/Zanda",["pabau","zanda"]], ["HubSpot",["hubspot"]], ["Stripe",["stripe"]]
+    ];
+    const platformOf = (d) => {
+      const b = String(d.be || "").toLowerCase();
+      for (const [name, kws] of PLATFORMS) if (kws.some(k => b.includes(k))) return name;
+      if (/tự build|tu build|tự phát triển|custom|form|enquiry|contact|leasing|make-request|book a|referral|đặt qua line|đặt lịch/.test(b)) return "Tự build / Custom";
+      return "Khác";
+    };
+    const groupOf = (d) => {
+      const blob = [d.be, d.gl, d.mp, d.js].join(" ").toLowerCase();
+      if (/accor|mgallery|tribe/.test(blob)) return "Accor";
+      if (/\bihg\b/.test(blob)) return "IHG";
+      return null;
+    };
+    const PLAT_COUNTS = (() => { const c = {}; DATA.forEach(d => { const p = platformOf(d); c[p] = (c[p]||0)+1; }); return c; })();
+    const isSharedPlat = (p) => p && p !== "Tự build / Custom" && p !== "Khác" && (PLAT_COUNTS[p]||0) >= 2;
+    const sharedTags = (d) => {
+      let h = "";
+      const g = groupOf(d);
+      if (g) h += `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full border text-[10px] font-semibold tint-warning" title="Tập đoàn dùng web/booking chung">⛓ ${g}</span>`;
+      const p = platformOf(d);
+      if (isSharedPlat(p)) h += `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full border text-[10px] font-medium tint-primary" title="Booking Engine dùng chung (${PLAT_COUNTS[p]} dự án)">${p}</span>`;
+      return h;
+    };
     const BRAND_META = {
       HOP: { label: "HOP", full: "Heads on Pillows", cls: "brand-hop" },
       AD:  { label: "AD",  full: "Artemis Digital",  cls: "brand-ad" }
@@ -232,6 +271,7 @@
     const state = {
       search: "",
       brand: "ALL",
+      shared: "ALL",
       cat: "ALL",
       pr: "ALL",
       pic: "ALL",
@@ -248,6 +288,11 @@
       const q = state.search.trim().toLowerCase();
       return DATA.filter(d => {
         if (state.brand !== "ALL" && brandOf(d.c) !== state.brand) return false;
+        if (state.shared !== "ALL") {
+          const ix = state.shared.indexOf(":"), kind = state.shared.slice(0, ix), val = state.shared.slice(ix + 1);
+          if (kind === "group" && groupOf(d) !== val) return false;
+          if (kind === "plat" && platformOf(d) !== val) return false;
+        }
         if (state.cat === "HAS_REV" && !d.hr) return false;
         else if (state.cat === "HAS_BOOKING" && !d.hb) return false;
         else if (state.cat !== "ALL" && state.cat !== "HAS_REV" && state.cat !== "HAS_BOOKING" && d.cat !== state.cat) return false;
@@ -388,6 +433,17 @@
       const pics = Object.entries(counts).sort((a, b) => b[1] - a[1]);
       sel.innerHTML = `<option value="ALL">PIC: Tất cả</option>` +
         pics.map(([p, c]) => `<option value="${esc(p)}">${esc(p)} (${c})</option>`).join("");
+      // Shared BE / group filter options (brand-scoped)
+      const gC = {}, pC = {};
+      base.forEach(d => { const g = groupOf(d); if (g) gC[g] = (gC[g]||0)+1; const p = platformOf(d); if (isSharedPlat(p)) pC[p] = (pC[p]||0)+1; });
+      const gSort = Object.entries(gC).sort((a, b) => b[1]-a[1]);
+      const pSort = Object.entries(pC).sort((a, b) => b[1]-a[1]);
+      const selS = document.getElementById("selShared");
+      let sh = `<option value="ALL">Nền tảng / Tập đoàn: Tất cả</option>`;
+      if (gSort.length) sh += `<optgroup label="Tập đoàn (web chung)">` + gSort.map(([g, c]) => `<option value="group:${esc(g)}">⛓ ${esc(g)} (${c})</option>`).join("") + `</optgroup>`;
+      if (pSort.length) sh += `<optgroup label="Booking Engine dùng chung">` + pSort.map(([p, c]) => `<option value="plat:${esc(p)}">${esc(p)} (${c})</option>`).join("") + `</optgroup>`;
+      selS.innerHTML = sh;
+      if (state.shared !== "ALL" && !Array.from(selS.options).some(o => o.value === state.shared)) state.shared = "ALL";
     }
 
     function renderStacked() {
@@ -527,7 +583,7 @@
                 <span>${esc(d.p)}</span>
                 <span>•</span>
                 <span class="truncate max-w-[180px]">${esc(hostOf(d.u))}</span>
-                <span class="inline-flex items-center gap-1 px-1.5 py-0 rounded-full border ${cat.tint}">${esc(cat.short)}</span>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0 rounded-full border ${cat.tint}">${esc(cat.short)}</span>${sharedTags(d)}
               </div>
             </td>
             <td class="py-2.5 px-2 text-center whitespace-nowrap">${bkgBadge}</td>
@@ -576,7 +632,7 @@
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] font-semibold">${esc(d.c)}</span>${brandChip(d.c)}
               <span class="text-xs px-2 py-0.5 rounded-full border ${cat.tint} font-medium">${esc(cat.label)}</span>
-              <span class="text-xs px-2 py-0.5 rounded-full border ${pr.tint} font-medium">${esc(pr.label)}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border ${pr.tint} font-medium">${esc(pr.label)}</span>${sharedTags(d)}
             </div>
             <h3 class="text-base font-semibold text-[var(--foreground)]">${esc(d.n)}</h3>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
@@ -662,6 +718,7 @@
       document.getElementById("selPr").value = state.pr;
       document.getElementById("selPic").value = state.pic;
       document.getElementById("selJson").value = state.json;
+      document.getElementById("selShared").value = state.shared;
     }
 
     function syncAndRender() {
@@ -676,12 +733,12 @@
 
     function exportCsv() {
       const rows = getFiltered();
-      const headers = ["Ma","Ten","Website","PIC","Thuong hieu","Phan loai","Booking Success","Revenue","Revenue chuan","Uu tien GTM","GTM Live","File JSON","GA4 / Ads","Booking Engine","Checklist"];
+      const headers = ["Ma","Ten","Website","PIC","Thuong hieu","Nen tang BE","Tap doan","Phan loai","Booking Success","Revenue","Revenue chuan","Uu tien GTM","GTM Live","File JSON","GA4 / Ads","Booking Engine","Checklist"];
       const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const lines = [headers.map(csvCell).join(",")];
       rows.forEach(d => {
         lines.push([
-          d.c, d.n, d.u, d.p, brandOf(d.c),
+          d.c, d.n, d.u, d.p, brandOf(d.c), platformOf(d), groupOf(d) || "",
           CAT_MAP[d.cat]?.label || d.cat,
           d.hb ? "Co" : "Chua",
           d.hr ? "Co" : "Chua",
@@ -703,9 +760,10 @@
     document.getElementById("selPr").addEventListener("change", e => { state.pr = e.target.value; syncAndRender(); });
     document.getElementById("selPic").addEventListener("change", e => { state.pic = e.target.value; syncAndRender(); });
     document.getElementById("selJson").addEventListener("change", e => { state.json = e.target.value; syncAndRender(); });
+    document.getElementById("selShared").addEventListener("change", e => { state.shared = e.target.value; syncAndRender(); });
 
     document.getElementById("btnReset").addEventListener("click", () => {
-      state.search = ""; state.cat = "ALL"; state.pr = "ALL"; state.pic = "ALL"; state.json = "ALL"; state.brand = "ALL";
+      state.search = ""; state.cat = "ALL"; state.pr = "ALL"; state.pic = "ALL"; state.json = "ALL"; state.brand = "ALL"; state.shared = "ALL";
       state.mobileDetailOpen = false;
       updateMobilePaneVisibility();
       syncAndRender();
