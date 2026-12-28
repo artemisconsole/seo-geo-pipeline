@@ -25,6 +25,7 @@ Mỗi thư mục là một skill (SKILL.md). Phase 1 đã dựng các skill cont
 | --- | --- |
 | `/quick-win` | Sau Plan (P04f): tìm Quick Win (ăn thịt từ khoá, striking distance, on-page money-page) + Winning Strategy (phủ nội dung, content template, local, backlink, GEO, CRO) → xếp ưu tiên ICE, sắp lại Content Plan |
 | `/contribute-learning` | Đẩy bài học CHUNG (skill, core/*) từ dự án ngược về repo tổng bằng PR (vd cải thiện skill dịch 1 ngôn ngữ) |
+| `/tech-audit` | Audit kỹ thuật 328 lỗi (đủ bộ Screaming Frog + AI Search): crawl, mở trình duyệt, chấm điểm → bằng chứng, fix list, dòng Technical Baseline |
 | `/gtm-plan` | Phân tích site + container JSON → tìm tracking thiếu (Booking/Form Submit...) |
 | `/gtm-build` | Dựng container JSON merge thêm tag thiếu (để người import, không tự publish) |
 | `/gtm-verify` | Checklist Preview/DebugView xác minh event bắn đúng |
@@ -36,10 +37,10 @@ Mỗi thư mục là một skill (SKILL.md). Phase 1 đã dựng các skill cont
 
 ## Sẽ bổ sung
 - P02: `/p02-access` — P03: `/p03-foundation`, `/p03-market` — P04: `/p04a-patterns`,
-  `/p04b-tracking`, `/p04c-content-plan`, `/p04d-tech-baseline`, `/p04e-offsite`, `/forecast`,
+  `/p04b-tracking`, `/p04c-content-plan`, `/p04e-offsite`, `/forecast`,
   `/p04e-review`, `/p04-to-masterfile`
-- P05: `/onpage`, `/tech-audit`, `/tech-fix`, `/html`, `/gbp-posts`, `/offpage-plan`, `/llms-txt`,
-  `/site-inventory`, `/uiux-audit`  (gtm-plan/build/verify đã có ở mục trên)
+- P05: `/onpage`, `/tech-fix`, `/html`, `/gbp-posts`, `/offpage-plan`, `/llms-txt`,
+  `/site-inventory`, `/uiux-audit`  (tech-audit và gtm-plan/build/verify đã có ở mục trên)
 - P06–P07: `/analytics`, `/health-check`, `/report`, `/diagnose`, `/geo-visibility`, `/geo-gap`,
   `/geo-fix-mentions`, `/cro-audit`, `/geo-expand`, `/meeting-prep`, `/handover`
 

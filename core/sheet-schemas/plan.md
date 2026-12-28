@@ -27,7 +27,7 @@ Mỗi **Category Leader** là một khối, mở đầu bằng dòng tiêu đề
 - Content Type ∈ {Infrastructure, Velocity, Authority}; Action ∈ {Optimize, New, Revamp}.
 - Doc = link Google Doc; Status điều khiển vòng đời (CLAUDE.md §5); Publish URL điền khi đăng.
 
-## Tab 5 — Technical Baseline  (P04d, skill /p04d-tech-baseline)
+## Tab 5 — Technical Baseline  (P04d, skill /tech-audit)
 `Layer | Item | Status | Finding (evidence) | Action | Priority`
 - Layer ∈ {ACCESS, LEGIBILITY, ENTITY, ARCHITECTURE, TAG TRACKING} (dòng nhãn layer in hoa).
 - Status ∈ {Pass, Partial, Audit needed}. Finding phải có bằng chứng định lượng.

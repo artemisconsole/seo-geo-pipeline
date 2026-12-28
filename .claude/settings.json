@@ -30,7 +30,7 @@
       "Read", "Edit", "Write", "Glob", "Grep",
       "Bash(git status:*)", "Bash(git add:*)", "Bash(git commit:*)",
       "Bash(git push:*)", "Bash(git log:*)", "Bash(git diff:*)",
-      "Bash(python3 scripts/*)"
+      "Bash(python3 scripts/*)", "Bash(node scripts/site_audit.mjs:*)"
     ],
     "deny": [
       "Read(./.credentials/credentials.yaml)",

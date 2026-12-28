@@ -80,7 +80,7 @@ Tên file và folder hiện chưa thống nhất: có nơi ghi `SEO//GEO Plan`, 
 | **Problem Pattern** | P04a | Mỗi khối là một *Category Leader*, gồm các cột Pattern · Trigger · Need · Constraints · Buying criteria · Objections · Proof · Prompts (track) · Keywords (track) · Content | `/p04a-patterns` (dùng lại `problem-pattern-identifier`) |
 | **Tracking** | P04b | Category · Keyword (EN) · Keyword (ngôn ngữ 2) · Search volume · Type (Page/Blog) · Matched URL · Prompts Tracking | `/p04b-tracking` |
 | **Content Plan** | P04c | Month · Keywords//Pages · Volume · Topic//Note · Content Type · Action · Doc · Status · Publish URL (EN) · Publish URL (ngôn ngữ 2) | `/p04c-content-plan` |
-| **Technical Baseline** | P04d | Layer (Access / Legibility / Entity / Architecture / Tag tracking) · Item · Status (Pass / Partial / Audit needed) · Finding (evidence) · Action · Priority | `/p04d-tech-baseline` |
+| **Technical Baseline** | P04d | Layer (Access / Legibility / Entity / Architecture / Tag tracking) · Item · Status (Pass / Partial / Audit needed) · Finding (evidence) · Action · Priority | `/tech-audit` |
 | **Offsite** | P04e | Area · Details · Timeline | `/p04e-offsite` |
 | **Measurement** | P04e | 3 khối forecast: Organic Traffic, AI Traffic, Booking | `/forecast` |
 | **GBP Posts** (Masterfile) | P05 | Month · Page/Blog · Doc · Status | `/gbp-posts` |
@@ -329,7 +329,7 @@ Quy ước đặt tên: folder tháng dùng `YYYY-MM`, file dùng tiền tố `[
 | **P04a** Problem Patterns | `/p04a-patterns` | PIC | Foundation + GSC queries | Tab **Problem Pattern** theo từng Category Leader | |
 | **P04b** Keywords & Prompts | `/p04b-tracking` | PIC | Problem Pattern | Tab **Tracking**: keyword (2 ngôn ngữ), volume, Type, Matched URL, bộ prompt | |
 | **P04c** Content Plan | `/p04c-content-plan` | PIC | P04a–b + Technical Baseline | Tab **Content Plan** ≥ 6 tháng: Infrastructure (optimize) + Velocity/Authority (new/revamp) | |
-| **P04d** Technical | `/p04d-tech-baseline` | PIC | Crawl + source + PSI | Tab **Technical Baseline** (5 layer) + Sheet Website Audit | |
+| **P04d** Technical | `/tech-audit` | PIC | Crawl + source + PSI | Tab **Technical Baseline** (5 layer) + Sheet Website Audit | |
 | **P04e** Complete Plan | `/p04e-offsite`, `/forecast`, `/p04e-review` | PIC → **SEN** | P04a–d + Agency Analytics | Tab **Offsite**, tab **Measurement**, checklist tự kiểm toàn bộ Plan | **SEN duyệt** → AM/PM gửi khách |
 | P04 vòng sửa | `/p04-revise` | PIC | Comment của khách trên Sheet | Bản sửa + ghi `decisions.md` | Lặp đến khi khách duyệt |
 | P04 → P05 | `/p04-to-masterfile` | PIC | Plan đã duyệt | Đồng bộ Plan sang Masterfile | |

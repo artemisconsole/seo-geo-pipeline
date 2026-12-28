@@ -80,7 +80,7 @@ flowchart TD
 | P04a | Problem Patterns | `/p04a-patterns` | PIC | Tab Problem Pattern (theo Category Leader) |
 | P04b | Keywords & Prompts | `/p04b-tracking` | PIC | Tab Tracking (keyword 2 ngôn ngữ + prompt) |
 | P04c | Content Plan | `/p04c-content-plan` | PIC | Tab Content Plan ≥ 6 tháng |
-| P04d | Technical Checklist | `/p04d-tech-baseline` | PIC | Tab Technical Baseline (5 layer) + Sheet Website Audit |
+| P04d | Technical Checklist | `/tech-audit` | PIC | Tab Technical Baseline (5 layer) + Sheet Website Audit |
 | P04e | Complete Plan | `/p04e-offsite`, `/forecast`, `/p04e-review` | PIC → **SEN** | Tab Offsite + Measurement; Plan hoàn chỉnh |
 | **P04f** | **Quick Win & Win Strategy** | `/quick-win` | PIC → **SEN** | Quick Win đã xếp hạng (ICE) + trụ chiến lược + experiments; sắp lại Content Plan + lịch 30/60/90 |
 | P04→P05 | To Masterfile | `/p04-to-masterfile` | PIC | Đồng bộ Plan → Masterfile |

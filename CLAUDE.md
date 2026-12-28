@@ -164,6 +164,7 @@ Cấu hình ở `.claude/settings.json`.
 | Đọc tin nhắn nhóm dự án (`/context-sync`) | Slack (connector) |
 | Đọc email trao đổi khách (`/context-sync`) | Gmail (connector) |
 | Lịch content/deadline/event | Google Calendar (connector) |
+| Audit kỹ thuật cả site (328 lỗi, khớp tên Screaming Frog) | `/tech-audit` → `scripts/site_audit.mjs` |
 | Crawl JS-render, chụp preview, PageSpeed/Lighthouse | Chromium + Playwright có sẵn |
 
 Không có connector cho **Google Tag Manager**: Claude sinh file container JSON để người import
