@@ -10,8 +10,9 @@ Script tìm lỗi và đếm; Claude đọc bằng chứng, loại báo nhầm, 
 
 ## Input
 `/tech-audit [domain] [--max N]`. Không có domain thì lấy `project.domain` trong `project/config.yaml`.
-- Khách là **một khách sạn trong site của chuỗi** → đưa URL trang riêng (`chain.com/en/hotel-x`), script chỉ
-  đọc phần đó. Đưa domain gốc thì số liệu là của cả chuỗi.
+- Khách là **một khách sạn trong site của chuỗi** → đưa URL trang riêng (`chain.com/hotels/hotel-x`), script
+  đọc mọi trang của khách sạn đó dù nằm ở mục nào (`/rooms/hotel-x`, `/vi/hotels/hotel-x`…). Đưa domain gốc
+  thì số liệu là của cả chuỗi.
 - Có export Screaming Frog (*Bulk Export › Issues › Issues Overview*) thì xin luôn: bản đó đọc đủ site hơn.
 
 ## Bước 1 — Chạy audit
@@ -19,7 +20,8 @@ Script tìm lỗi và đếm; Claude đọc bằng chứng, loại báo nhầm, 
 npm i --no-save axe-core          # một lần mỗi phiên; để soát đủ accessibility
 node scripts/site_audit.mjs https://<domain> --max 300 --browser 12 --out audits/technical/<YYYY-MM-DD>
 ```
-- Kết quả: `audit.json` (đủ bằng chứng), `issues.csv` (cột giống Screaming Frog), `report.md` (để đọc).
+- Kết quả: `audit.json` (đủ bằng chứng), `issues.csv` (cột giống Screaming Frog), `report.md` (để đọc; lỗi P1, P2
+  có sẵn lý do, các bước sửa và từng ảnh/link bị lỗi).
 - Có `PAGESPEED_API_KEY` (key Google miễn phí) trong môi trường thì đo thêm tốc độ. Không có thì bỏ qua,
   **không** điền số tốc độ.
 - Script tôn trọng `robots.txt` và tự chậm lại khi site quá tải. **Site chặn bot thì dừng**, không tìm cách
@@ -45,7 +47,9 @@ danh sách đã phân layer.
 
 ## Bước 4 — Biến lỗi thành việc
 Khách không đọc 100 dòng lỗi. Gộp lỗi cùng nguyên nhân thành **một việc** (ví dụ title trùng + title thiếu +
-title quá dài = "Viết lại title cho 24 trang"). Mỗi việc: bằng chứng có số + URL mẫu, cách sửa, ưu tiên.
+title quá dài = "Viết lại title cho 24 trang"). Mỗi việc: bằng chứng có số + URL mẫu, vì sao quan trọng, các bước sửa, ưu tiên. Nội dung đầy đủ của từng lỗi
+(vì sao, khi nào tính là lỗi, ví dụ, các bước, tài liệu) ở `core/checklists/technical-issues.md`: tìm theo id,
+ví dụ `### canonicals/canonicalised`, đừng đọc cả file.
 
 | Script | Technical Baseline | Khi nào làm |
 | --- | --- | --- |
