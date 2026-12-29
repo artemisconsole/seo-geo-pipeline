@@ -127,6 +127,29 @@
     .tg-note{margin:0;color:var(--foreground);overflow-wrap:anywhere}
     .tg :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
     @media (min-width:1024px){ #detailPane{max-height:calc(100vh - 2rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin} }
+    .ihg-hero{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+    .ihg-nav{display:flex;flex-wrap:wrap;gap:6px}
+    .ihg-nav a{font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--content);color:var(--foreground);text-decoration:none}
+    .ihg-nav a:hover{border-color:var(--primary);color:var(--primary)}
+    .ihg-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+    .ihg-callout{border-radius:12px;padding:14px 16px;border:1px solid}
+    .ihg-step-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    @media (max-width:960px){.ihg-step-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:600px){.ihg-step-grid{grid-template-columns:1fr}}
+    .ihg-step{background:var(--content);border:1px solid var(--card-border);border-radius:11px;padding:13px;position:relative}
+    .ihg-step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--primary);color:var(--primary-foreground);margin-right:6px}
+    .ihg-code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;background:var(--content);border:1px solid var(--card-border);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.55;color:var(--foreground)}
+    .ihg-tbl{width:100%;border-collapse:collapse;font-size:12px}
+    .ihg-tbl th{text-align:left;padding:8px 10px;background:var(--content);color:var(--muted-foreground);font-weight:600;border-bottom:1px solid var(--card-border);white-space:nowrap}
+    .ihg-tbl td{padding:8px 10px;border-bottom:1px solid var(--card-border);vertical-align:top;line-height:1.45}
+    .ihg-tbl tbody tr:hover{background:var(--content)}
+    .ihg-bar-track{height:8px;border-radius:999px;background:var(--content);overflow:hidden;border:1px solid var(--card-border)}
+    .ihg-bar-fill{height:100%;border-radius:999px}
+    .ihg-btn-copy{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer}
+    .ihg-btn-copy:hover{border-color:var(--primary);color:var(--primary)}
+    .ihg-btn-copy.copied{border-color:var(--success);color:var(--success)}
+    #viewIhg code{overflow-wrap:anywhere}
+
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -161,6 +184,7 @@
     <div class="tabs" role="tablist" aria-label="Chế độ xem">
       <button type="button" role="tab" id="tabMain" aria-controls="viewMain" aria-selected="true">Tổng quan</button>
       <button type="button" role="tab" id="tabPlan" aria-controls="viewPlan" aria-selected="false">Ưu tiên xử lý</button>
+      <button type="button" role="tab" id="tabIhg" aria-controls="viewIhg" aria-selected="false">Khảo sát &amp; Giải pháp IHG</button>
     </div>
     <div id="viewPlan" role="tabpanel" aria-labelledby="tabPlan" class="space-y-4" hidden>
       <div class="ml-top"><label for="planPic">Xem việc của</label><select id="planPic"></select></div>
@@ -169,6 +193,421 @@
       <ol class="pl-w" id="planWave" aria-label="Thứ tự làm"></ol>
       <div class="pl-chips" id="planFilter"></div>
       <div id="planBody" class="space-y-4"></div>
+    </div>
+    <div id="viewIhg" role="tabpanel" aria-labelledby="tabIhg" class="space-y-5" hidden>
+      <!-- Hero & Scope -->
+      <section class="ihg-hero space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base sm:text-lg font-semibold text-[var(--foreground)] m-0">Khảo sát 152 Website Tập đoàn IHG &amp; Tính khả thi Tracking Booking / Revenue</h2>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full border tint-primary">13 thương hiệu · 6 khu vực</span>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full border tint-success">Đã chốt Hướng A</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0" style="max-width:96ch">Tổng hợp từ khảo sát thực địa <b>152 website IHG hoạt động xác thực</b> (lọc sạch từ 249 URL toàn cầu), kiểm toán <b>21 file JSON GTM</b> của 15 dự án IHG trong workspace, giải phẫu trực tiếp <b>2 thư viện Adobe Launch production của IHG</b> (<code>ihg.com</code> &amp; hệ thống vanity site), và nghiên cứu các nguồn hospitality quốc tế (29/12/2026).</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btnIhgCsv" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Xuất CSV 152 site IHG</button>
+          </div>
+        </div>
+        <nav class="ihg-nav" aria-label="Điều hướng nhanh mục IHG">
+          <a href="#ihg-verdict" data-ihg-jump="ihg-verdict">1. Kết luận Q1 &amp; Q2</a>
+          <a href="#ihg-plan-a" data-ihg-jump="ihg-plan-a">2. Giải pháp Hướng A (Chốt)</a>
+          <a href="#ihg-matrix" data-ihg-jump="ihg-matrix">3. Ma trận 7 kịch bản &amp; So sánh Accor</a>
+          <a href="#ihg-adobe" data-ihg-jump="ihg-adobe">4. Bằng chứng Adobe Launch</a>
+          <a href="#ihg-local" data-ihg-jump="ihg-local">5. Kiểm toán 15 dự án IHG (21 JSON)</a>
+          <a href="#ihg-survey" data-ihg-jump="ihg-survey">6. Tra cứu 152 Website IHG</a>
+        </nav>
+      </section>
+
+      <!-- 6 Key Metrics -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-[var(--muted-foreground)]">Website IHG xác thực</span><span class="w-2 h-2 rounded-full" style="background:var(--primary)"></span></div>
+          <div class="mt-1.5 flex items-baseline gap-1.5"><span class="text-2xl font-bold tabular-nums">152</span><span class="text-xs text-[var(--muted-foreground)]">/ 249 URL</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">147 vanity live • 5 redirect</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-[var(--muted-foreground)]">Dùng BE ihg.com</span><span class="w-2 h-2 rounded-full" style="background:var(--warning)"></span></div>
+          <div class="mt-1.5 flex items-baseline gap-1.5"><span class="text-2xl font-bold tabular-nums">96,1%</span><span class="text-xs text-[var(--muted-foreground)]">146 / 152</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">100% dự án IHG của HOP</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-[var(--muted-foreground)]">GA4 / GTM trên ihg.com</span><span class="w-2 h-2 rounded-full" style="background:var(--error)"></span></div>
+          <div class="mt-1.5 flex items-baseline gap-1.5"><span class="text-2xl font-bold tabular-nums">0</span><span class="text-xs text-[var(--muted-foreground)]">/ 69 rules</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">100% chạy Adobe Launch</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-[var(--muted-foreground)]">IHG Vanity Adobe Launch</span><span class="w-2 h-2 rounded-full" style="background:var(--chart-1)"></span></div>
+          <div class="mt-1.5 flex items-baseline gap-1.5"><span class="text-2xl font-bold tabular-nums">25,9%</span><span class="text-xs text-[var(--muted-foreground)]">38 / 147</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Gắn adobe_mc (Kimpton/Regent)</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-[var(--muted-foreground)]">Có gắn PMID 99502222</span><span class="w-2 h-2 rounded-full" style="background:var(--success)"></span></div>
+          <div class="mt-1.5 flex items-baseline gap-1.5"><span class="text-2xl font-bold tabular-nums">49,7%</span><span class="text-xs text-[var(--muted-foreground)]">73 / 147</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Hơn 50% site đang bị thiếu</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-[var(--muted-foreground)]">Link qua /redirect?</span><span class="w-2 h-2 rounded-full" style="background:var(--error)"></span></div>
+          <div class="mt-1.5 flex items-baseline gap-1.5"><span class="text-2xl font-bold tabular-nums">51,0%</span><span class="text-xs text-[var(--muted-foreground)]">75 / 147</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Xóa mất _gl khi chuyển hướng</div>
+        </div>
+      </section>
+
+      <!-- Section 1: Q1 & Q2 Direct Answers -->
+      <section id="ihg-verdict" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <article class="ihg-card space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)] m-0">Câu 1: Có gắn được mã GTM hoặc GA4 trên trang Booking của IHG không?</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border tint-error">KHÔNG (96,1% / 100% dự án HOP)</span>
+          </div>
+          <ul class="text-xs text-[var(--foreground)] space-y-1.5 pl-4 m-0 list-disc leading-relaxed">
+            <li><b>Kiến trúc đóng trên Adobe Launch:</b> Trang đặt phòng <code>ihg.com</code> dùng hoàn toàn <b>Adobe Experience Platform Tags</b> (<code>launch-dccf471f969b.min.js</code>) và <b>Adobe Analytics</b> (<code>secure.analytics.ihg.com/b/ss/ihgusglobal</code>), không có GTM, không có extension GA4.</li>
+            <li><b>0 tiền lệ toàn cầu:</b> Quét toàn bộ <b>69 rules &amp; 29 external scripts</b> trên <code>ihg.com</code> ghi nhận <b>0 mã GA4 (<code>G-</code>)</b> và <b>0 container GTM (<code>GTM-</code>)</b> của bất kỳ khách sạn đơn lẻ nào trong hơn 6.500 khách sạn IHG.</li>
+            <li><b>Không thể nhúng iframe:</b> Header HTTP thực tế từ <code>www.ihg.com</code> khóa <code>Content-Security-Policy: frame-ancestors 'self' https://*.kayak.com ... https://builder.io</code>, chặn tuyệt đối việc nhúng trang đặt phòng lên vanity website.</li>
+            <li><b>Ngoại lệ duy nhất (2,6% — 4/152 site):</b> Thương hiệu mua lại/liên minh vẫn còn booking engine riêng cấp brand gồm <b>Six Senses</b> (<code>sixsenses.com</code> — <code>GTM-TKQK5W6</code> / <code>G-C8TKDE2SV9</code>), <b>Iberostar</b> (<code>iberostar.com</code> — Tealium + GA4), <b>Holiday Inn Club Vacations</b> (<code>holidayinnclub.com</code> — sGTM + GA4) và một phần <b>Ruby Hotels</b> (đang migrate dần sang <code>ihg.com</code>).</li>
+          </ul>
+        </article>
+
+        <article class="ihg-card space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)] m-0">Câu 2: Có cách nào gửi dữ liệu từ Booking Engine IHG sang GA4 của website không?</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border tint-warning">GIÁN TIẾP QUA BÁO CÁO IHG/PMS</span>
+          </div>
+          <ul class="text-xs text-[var(--foreground)] space-y-1.5 pl-4 m-0 list-disc leading-relaxed">
+            <li><b>Client-side real-time từ <code>ihg.com</code> → GA4 khách sạn:</b> <b>Bất khả thi trên thực tế (&lt;2%)</b>. Khác với Accor có file config động theo mã khách sạn, IHG không có cơ chế phân luồng GA4 theo từng property. Cơ chế cross-domain chính thức của IHG cho vanity site là <code>adobe_mc</code> → đổ về <b>Adobe Analytics tập đoàn</b>, không đổ sang GA4.</li>
+            <li><b>Cách chuẩn ngành &amp; đã chốt cho HOP (Hướng A — Khả thi 100%):</b> Chuẩn hóa <code>click_book_now</code> trên GA4 + gắn bắt buộc <b><code>PMID = 99502222</code></b> (thay link <code>/redirect?</code> sang link thẳng <code>select-roomrate</code>) → Hàng tháng xin khách báo cáo IHG Concerto/PMS lọc theo <code>Hotel Code + PMID 99502222</code> → <b>Ghép với <code>click_book_now</code> trên Looker Studio</b> để tính Net Bookings, Net Revenue (đã trừ hủy) và Blended ROAS.</li>
+            <li><b>Đẩy vào GA4 qua Measurement Protocol (chỉ dùng khi khách ép phải hiện số trên UI GA4):</b> Bắn <code>purchase</code> server-side từ báo cáo IHG/PMS. <i>Nhược điểm:</i> Vì <code>ihg.com</code> không lưu <code>client_id</code> của GA4 nên đơn sẽ rơi vào <code>Direct / (not set)</code>, mất phân bổ nguồn/chiến dịch.</li>
+            <li><b>Tối ưu Paid Ads:</b> Dùng <b>Offline Conversion Import (OCI / Enhanced Conversions)</b> bằng email hash từ PMS (nếu được duyệt pháp lý) hoặc chạy đồng bộ qua <b>IHG Boost! (Koddi)</b> vốn đã có sẵn pixel doanh thu trên <code>ihg.com</code>.</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Section 2: CHOSEN SOLUTION — HƯỚNG A -->
+      <section id="ihg-plan-a" class="ihg-card space-y-4" style="border-color:color-mix(in srgb, var(--success) 42%, var(--border))">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border tint-success">KHUYẾN NGHỊ &amp; ĐÃ CHỐT CHO HOP</span>
+              <h3 class="text-base font-semibold text-[var(--foreground)] m-0">Hướng A: Chuẩn hóa PMID = 99502222 + Ghép báo cáo IHG/PMS hằng tháng × GA4 <code>click_book_now</code></h3>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 m-0">Quy trình khép kín giúp đo chuẩn <b>Net Revenue thực tế (đã trừ đơn hủy)</b> cho cả 14 dự án IHG mà không phụ thuộc việc IHG mở GA4 và không làm lệch attribution trong GA4.</p>
+          </div>
+        </div>
+
+        <!-- 4-Step Pipeline -->
+        <div class="ihg-step-grid">
+          <div class="ihg-step space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--foreground)]"><span class="ihg-step-num">1</span>Chuẩn hóa Vanity Site</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">Import 13 file JSON <code>click_book_now</code> (bộ <code>chuan-hoa/</code>) kèm <code>booking_domain</code>, <code>hotel_code</code>, <code>button_text</code>. Kiểm tra 100% nút Book Now / widget / trang Offers đều gắn đủ <b><code>qIta=99502222&amp;icdv=99502222&amp;_PMID=99502222</code></b> và bỏ link <code>/redirect?</code>.</p>
+          </div>
+          <div class="ihg-step space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--foreground)]"><span class="ihg-step-num">2</span>IHG ghi nhận nguồn 99502222</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">Khi khách sang <code>ihg.com</code>, rule <code>[#50][PFM] Global - PFM Iata Cookie Global Broadcast</code> (2.677 mã duyệt) đọc <code>99502222</code> và lưu cookie nguồn đặt phòng, ghi toàn bộ đơn &amp; doanh thu về báo cáo <b>IHG Concerto / PMS</b> của khách sạn.</p>
+          </div>
+          <div class="ihg-step space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--foreground)]"><span class="ihg-step-num">3</span>Xin số liệu hằng tháng (Ngày 1–5)</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">Đầu mỗi tháng, AM/PIC gửi yêu cầu khách sạn xuất báo cáo tháng trước từ IHG Concerto / PMS lọc theo <b>Hotel Code + IATA/PMID <code>99502222</code></b> (và <code>99585603</code> với Bali Nusa Dua &amp; Indigo Adelaide), gồm đơn xác nhận, đơn hủy, đêm phòng và doanh thu ròng.</p>
+          </div>
+          <div class="ihg-step space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--foreground)]"><span class="ihg-step-num">4</span>Match trên Looker Studio</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">Nạp số liệu IHG vào Google Sheet chuẩn hóa, ghép (Blend) với <b>GA4 <code>click_book_now</code></b> &amp; <b>Ad Spend</b> theo khóa <code>Month + Hotel_Code</code> → tự động ra <b>Effective Booking CVR</b>, <b>Revenue / Click-to-IHG</b> và <b>True Blended ROAS</b>.</p>
+          </div>
+        </div>
+
+        <!-- Standard URL + Looker Studio Schema -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-semibold text-[var(--foreground)]">Cấu trúc Link Đặt Phòng Chuẩn IHG (thay thế <code>/redirect?</code>)</div>
+              <button type="button" class="ihg-btn-copy" data-copy-text="https://www.ihg.com/{brand}/hotels/us/en/find-hotels/select-roomrate?qSlH={HOTEL_CODE}&qIta=99502222&icdv=99502222&_PMID=99502222&setPMCookies=true&srb_u=1">Sao chép mẫu URL</button>
+            </div>
+            <div class="ihg-code">https://www.ihg.com/{brand}/hotels/us/en/find-hotels/select-roomrate?qSlH={HOTEL_CODE}&amp;qIta=99502222&amp;icdv=99502222&amp;_PMID=99502222&amp;setPMCookies=true&amp;srb_u=1</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed"><b>Mẹo tách kênh sâu hơn (tùy chọn):</b> Hỏi IHG có thể cấp mã <code>cm_mmc</code> hoặc mã <code>PMID</code> riêng cho từng kênh (VD: 1 mã cho SEO Vanity Site, 1 mã cho Paid Search) để tách luôn doanh thu SEO vs Ads ngay trong báo cáo IHG.</p>
+
+            <div class="pt-2 space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--foreground)]">Cấu trúc Google Sheet ghép Looker Studio (Match hằng tháng)</div>
+              <div class="overflow-x-auto border border-[var(--card-border)] rounded-lg">
+                <table class="ihg-tbl">
+                  <thead><tr><th>Cột dữ liệu</th><th>Nguồn</th><th>Công thức / Vai trò</th></tr></thead>
+                  <tbody>
+                    <tr><td class="font-mono">Month / Hotel_Code</td><td>Khóa ghép</td><td>VD: <code>2026-12</code> + <code>OSAHA</code> (Join Key trên Looker Studio)</td></tr>
+                    <tr><td class="font-mono">GA4_Sessions / click_book_now</td><td>GA4 (tự động)</td><td>Đo traffic &amp; lượt chuyển sang IHG thật (đã lọc link rác)</td></tr>
+                    <tr><td class="font-mono">IHG_Net_Bookings / Room_Nights</td><td>IHG PMS (PMID 99502222)</td><td>Đơn xác nhận trừ đơn hủy của tháng báo cáo</td></tr>
+                    <tr><td class="font-mono">IHG_Net_Revenue / Currency</td><td>IHG PMS (PMID 99502222)</td><td>Doanh thu phòng thực tế (khớp sổ sách khách sạn)</td></tr>
+                    <tr><td class="font-mono">Effective_CVR</td><td>Looker Calculated</td><td><code>IHG_Net_Bookings / GA4_click_book_now</code></td></tr>
+                    <tr><td class="font-mono">Rev_per_Book_Click / ROAS</td><td>Looker Calculated</td><td><code>IHG_Net_Revenue / click_book_now</code> &amp; <code>Net_Rev / Ad_Spend</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Email Generator for 14 HOP IHG Projects -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-semibold text-[var(--foreground)]">Mẫu email xin báo cáo hằng tháng (tự động theo từng dự án IHG)</div>
+              <button id="btnCopyIhgEmail" type="button" class="ihg-btn-copy">Sao chép email</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="selIhgEmailHotel" class="text-xs text-[var(--muted-foreground)]">Chọn khách sạn:</label>
+              <select id="selIhgEmailHotel" class="flex-1 min-w-[200px] text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]"></select>
+            </div>
+            <div id="ihgEmailPreview" class="ihg-code" style="max-height:330px;overflow-y:auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Feasibility Matrix (7 Scenarios) & Accor vs IHG Comparison -->
+      <section id="ihg-matrix" class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        <div class="xl:col-span-7 ihg-card space-y-3">
+          <h3 class="text-sm font-semibold text-[var(--foreground)] m-0">Ma trận tính khả thi 7 kịch bản tracking Booking &amp; Revenue cho IHG</h3>
+          <div class="overflow-x-auto border border-[var(--card-border)] rounded-lg">
+            <table class="ihg-tbl">
+              <thead>
+                <tr>
+                  <th>Phương án</th>
+                  <th class="text-center">Booking</th>
+                  <th class="text-center">Revenue</th>
+                  <th class="text-center">Nguồn/Kênh</th>
+                  <th class="text-center">Khả thi</th>
+                  <th>Nhận định kỹ thuật</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-medium">1. Tự gắn GTM/GA4 lên <code>ihg.com</code></td>
+                  <td class="text-center">—</td><td class="text-center">—</td><td class="text-center">—</td>
+                  <td class="text-center"><span class="px-2 py-0.5 rounded-full border tint-error font-semibold">0%</span></td>
+                  <td>Không có quyền code <code>ihg.com</code>; CSP <code>frame-ancestors</code> chặn iframe.</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">2. Xin IHG thêm <code>G-XXX</code> vào Adobe Launch</td>
+                  <td class="text-center">Lý thuyết</td><td class="text-center">Lý thuyết</td><td class="text-center">Phức tạp</td>
+                  <td class="text-center"><span class="px-2 py-0.5 rounded-full border tint-error font-semibold">&lt;2%</span></td>
+                  <td>0/6.500+ KS được duyệt GA4; không có cơ chế dynamic config theo mã KS.</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">3. IHG Vanity Adobe Launch (<code>adobe_mc</code>)</td>
+                  <td class="text-center">Adobe</td><td class="text-center">Adobe</td><td class="text-center">Adobe</td>
+                  <td class="text-center"><span class="px-2 py-0.5 rounded-full border tint-muted font-semibold">Nội bộ IHG</span></td>
+                  <td>Đang chạy trên 38/147 site (Kimpton/Regent), chỉ về Adobe Analytics tập đoàn.</td>
+                </tr>
+                <tr style="background:color-mix(in srgb, var(--success) 7%, transparent)">
+                  <td class="font-semibold">4. Hướng A: <code>click_book_now</code> + <code>PMID 99502222</code> + Looker Studio</td>
+                  <td class="text-center"><span class="font-semibold text-[var(--success)]">✓</span></td>
+                  <td class="text-center"><span class="font-semibold text-[var(--success)]">✓ Net</span></td>
+                  <td class="text-center">Theo PMID / cm_mmc</td>
+                  <td class="text-center"><span class="px-2 py-0.5 rounded-full border tint-success font-semibold">100%</span></td>
+                  <td><b>ĐÃ CHỐT.</b> Đúng chuẩn IHG, có Net Revenue sau hủy, khớp sổ sách PMS.</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">5. Đẩy báo cáo IHG vào GA4 (Measurement Protocol)</td>
+                  <td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center"><span class="text-[var(--error)]">Mất nguồn</span></td>
+                  <td class="text-center"><span class="px-2 py-0.5 rounded-full border tint-warning font-semibold">70%</span></td>
+                  <td>Không có <code>client_id</code> gốc → đơn rơi vào Direct/(not set); chỉ dùng nếu khách ép hiện UI GA4.</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">6. Google Ads OCI / Meta CAPI / IHG Boost!</td>
+                  <td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓ Ads</td>
+                  <td class="text-center"><span class="px-2 py-0.5 rounded-full border tint-chart1 font-semibold">60%</span></td>
+                  <td>Tốt cho tối ưu thuật toán Ads (email hash từ PMS hoặc chạy qua Koddi IHG Boost!).</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">7. Ngoại lệ BE riêng (Six Senses, Iberostar, HICV)</td>
+                  <td class="text-center">✓</td><td class="text-center">✓</td><td class="text-center">✓</td>
+                  <td class="text-center"><span class="px-2 py-0.5 rounded-full border tint-success font-semibold">100%</span></td>
+                  <td>Checkout nằm trên domain thương hiệu; quản trị ở cấp Brand Corporate.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="xl:col-span-5 ihg-card space-y-3">
+          <h3 class="text-sm font-semibold text-[var(--foreground)] m-0">Vì sao Accor đo được Revenue về GA4 còn IHG thì không?</h3>
+          <div class="overflow-x-auto border border-[var(--card-border)] rounded-lg">
+            <table class="ihg-tbl">
+              <thead>
+                <tr><th>Tiêu chí</th><th>Accor (<code>all.accor.com</code>)</th><th>IHG (<code>ihg.com</code>)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="font-medium">TMS trang Booking</td><td>GTM tập đoàn (<code>GTM-TKQN7D</code>)</td><td><b>Adobe Launch</b> (<code>launch-dccf471f969b</code>)</td></tr>
+                <tr><td class="font-medium">Web Analytics</td><td>GA4 (qua D-EDGE)</td><td><b>Adobe Analytics</b> (<code>ihgusglobal</code>)</td></tr>
+                <tr><td class="font-medium">Chia mã theo KS</td><td><span class="font-semibold text-[var(--success)]">CÓ:</span> File động <code>dataLayers/&lt;mã&gt;.js</code> (2 ô <code>hotelGA4</code> &amp; <code>hotelierGA4</code>)</td><td><span class="font-semibold text-[var(--error)]">KHÔNG:</span> Hardcode tĩnh cấp tập đoàn / vùng / liên minh</td></tr>
+                <tr><td class="font-medium">Cross-domain</td><td><code>merchantid=MS-xxxx</code> + <code>_gl</code></td><td><code>adobe_mc</code> (Adobe ECID) + <code>PMID 99502222</code></td></tr>
+                <tr><td class="font-medium">Revenue về GA4 KS</td><td><span class="px-2 py-0.5 rounded-full border tint-success font-medium">Có</span></td><td><span class="px-2 py-0.5 rounded-full border tint-error font-medium">Không (về Adobe &amp; PMS)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ihg-callout tint-warning text-xs leading-relaxed">
+            <b>Đính chính quan trọng về <code>AMSNL</code>, <code>LASPL</code>, <code>LASVN</code>:</b> Soi trực tiếp production code Adobe Launch của <code>ihg.com</code> xác nhận <code>AMSNL</code> (Kimpton De Witt) chỉ là nhánh bắn pixel corporate <b>Merkle/RKDMS</b> (<code>rkdms.com</code>), còn <code>LASPL</code>/<code>LASVN</code> (Venetian &amp; Palazzo Las Vegas) là pixel legacy <b>DoubleClick/TripAdvisor từ 08/2017</b>. Không có bất kỳ khách sạn nào được gắn GA4/GTM riêng — vì vậy không nên chờ IHG gắn <code>G-</code> trực tiếp mà chuyển thẳng sang <b>Hướng A</b>.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Adobe Launch Production Forensics + Industry Research -->
+      <section id="ihg-adobe" class="ihg-card space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold text-[var(--foreground)] m-0">Bằng chứng từ Production Code của IHG &amp; Tổng hợp Nghiên cứu Quốc tế</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">Kiểm chứng trực tiếp qua Browser + Adobe CDN <code>assets.adobedtm.com</code></span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs leading-relaxed">
+          <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--content)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">1. Thư viện Booking Engine <code>www.ihg.com</code></div>
+            <div class="font-mono text-[11px] text-[var(--muted-foreground)] break-all">assets.adobedtm.com/da3424fdbc19/cba4236ebe4a/launch-dccf471f969b.min.js</div>
+            <ul class="pl-4 m-0 list-disc space-y-1">
+              <li>Build <code>2026-12-15</code> (1,04 MB) · <b>69 rules</b> + <b>29 external RC scripts</b>.</li>
+              <li>Extensions: chỉ có Adobe Analytics, Adobe MCID, Adobe Target v2, Adobe Client Data Layer (<b>không có extension GA4</b>).</li>
+              <li>Trang xác nhận bắn <code>purchase</code> (USD) về Google Ads tập đoàn <code>AW-1042577807</code>, <code>HA-20</code>, Floodlight <code>DC-2463678</code>, Koddi (<code>beam.koddi.com</code>), Sojern (<code>108</code>), Meta, CJ Affiliate, Bing.</li>
+              <li>Rule <code>PFM Iata Cookie Global Broadcast</code> duyệt <b>2.677 mã PMID/IATA</b>, trong đó có <b><code>99502222</code></b>.</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--content)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">2. Thư viện Vanity Site chính thức của IHG</div>
+            <div class="font-mono text-[11px] text-[var(--muted-foreground)] break-all">assets.adobedtm.com/da3424fdbc19/e3a9e67abde1/launch-e6847c7ffd34.min.js</div>
+            <ul class="pl-4 m-0 list-disc space-y-1">
+              <li>Tên property: <i>"IHG Kimpton &amp; Other - Independent Hotel Websites"</i> (build <code>2025-06-04</code>, 7 rules).</li>
+              <li>Đang chạy trên <b>38/147 (25,9%)</b> vanity site khảo sát (37 Kimpton + Regent Santa Monica).</li>
+              <li>Tự động gắn <b><code>adobe_mc</code></b> (Org <code>8EAD67C25245B1870A490D4C@AdobeOrg</code>) vào mọi link sang <code>ihg.com</code> để nối phiên về Adobe Analytics.</li>
+              <li><b>0 mã GA4, 0 container GTM, 0 tham số <code>_gl</code></b> — khẳng định IHG chuẩn hóa cross-domain trên Adobe, không phải GA4.</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--content)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">3. Nguồn Research Quốc tế &amp; Thực tiễn ngành</div>
+            <ul class="pl-4 m-0 list-disc space-y-1">
+              <li><b>IHG URL Redirect Assistant (ihg.com):</b> Chỉ định <code>PMID = 99502222</code> là mã chuẩn bắt buộc cho independent/vanity website để tính công trạng doanh thu.</li>
+              <li><b>Cogwheel Marketing / Brand Standards:</b> IHG siết chặt chính sách vanity website (5 domain trong khảo sát đã redirect thẳng về <code>ihg.com</code>) và không cho chèn pixel/GA4 tùy chỉnh lên <code>brand.com</code> vì PCI-DSS &amp; IHG One Rewards.</li>
+              <li><b>Hospitality Agencies (Cogwheel Analytics, Milestone, Cendyn, TravelBoom, Tambourine):</b> Chuẩn chung cho chuỗi lớn (IHG, Marriott, Hilton) là đo booking intent trên GA4 + ghép báo cáo PMS/Brand vào BI Dashboard (đúng <b>Hướng A</b>).</li>
+              <li><b>Chuyển đổi TMS (Sentinel Insights / BuiltWith):</b> IHG đã migrate từ Ensighten sang Adobe Launch + Adobe Analytics.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Local Audit of 15 IHG Projects (21 GTM JSON Files) -->
+      <section id="ihg-local" class="ihg-card space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold text-[var(--foreground)] m-0">Kiểm toán 15 dự án IHG cục bộ (21 file JSON GTM trong folder workspace)</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 m-0">0/21 file JSON chạy được trên <code>ihg.com</code>. Bốn dự án (HOP139, HOP149, HOP148, HOP81) có thẻ Floodlight <code>DC-5805906</code> của chính IHG APAC — ngay cả thẻ của IHG trên vanity site cũng chỉ đo Click Book Now. Bấm mã dự án HOP để mở chi tiết ở tab Tổng quan.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto border border-[var(--card-border)] rounded-lg">
+          <table class="ihg-tbl">
+            <thead>
+              <tr>
+                <th>Dự án</th>
+                <th>Hotel Code</th>
+                <th>PMID cần lọc</th>
+                <th>GA4 chính</th>
+                <th>GTM / Thẻ nổi bật</th>
+                <th>Phát hiện từ file JSON &amp; việc cần lưu ý</th>
+              </tr>
+            </thead>
+            <tbody id="ihgLocalBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 6: 152 Global IHG Website Survey Explorer -->
+      <section id="ihg-survey" class="space-y-4">
+        <!-- Distribution + Brand Summary + 4 Exception Brands -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 ihg-card space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[var(--foreground)] m-0">Phân bổ 152 Website IHG theo 13 Thương hiệu</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">147 live vanity/brand + 5 redirect thẳng <code>ihg.com</code></span>
+            </div>
+            <div class="overflow-x-auto border border-[var(--card-border)] rounded-lg">
+              <table class="ihg-tbl">
+                <thead>
+                  <tr>
+                    <th>Thương hiệu IHG</th>
+                    <th class="text-right">Số site</th>
+                    <th class="text-right">Về ihg.com</th>
+                    <th class="text-right">BE riêng</th>
+                    <th class="text-right">Có GTM</th>
+                    <th class="text-right">Adobe Launch</th>
+                    <th class="text-right">PMID 99502222</th>
+                  </tr>
+                </thead>
+                <tbody id="ihgBrandBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 ihg-card space-y-3">
+            <h3 class="text-sm font-semibold text-[var(--foreground)] m-0">4 Thương hiệu Ngoại lệ (Không đẩy sang <code>ihg.com</code>)</h3>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">Đã kiểm chứng trực tiếp trên trình duyệt (chỉ chiếm 2,6% mẫu khảo sát):</p>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--content)]">
+                <div class="flex items-center justify-between gap-2"><span class="font-semibold">Six Senses</span><span class="px-2 py-0.5 rounded-full border tint-success">GTM + GA4</span></div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Checkout ngay trên <code>sixsenses.com/en/booking/extra/</code> → <code>GTM-TKQK5W6</code>, GA4 <code>G-C8TKDE2SV9</code>, Ads <code>AW-428766820</code>.</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--content)]">
+                <div class="flex items-center justify-between gap-2"><span class="font-semibold">Iberostar Beachfront Resorts</span><span class="px-2 py-0.5 rounded-full border tint-success">Tealium + GA4</span></div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Checkout ngay trên <code>iberostar.com</code> (<code>#floating-fastbooking</code>) → Tealium iQ + GA4 <code>G-7ZWP66B0D0</code> / <code>G-NQ0KVFP29T</code>.</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--content)]">
+                <div class="flex items-center justify-between gap-2"><span class="font-semibold">Holiday Inn Club Vacations</span><span class="px-2 py-0.5 rounded-full border tint-success">sGTM + GA4</span></div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Checkout riêng trên <code>holidayinnclub.com/rental-checkout</code> → <code>GTM-K749MLL</code> + sGTM <code>/gtm/g/collect</code> + GA4 <code>G-1ZZBYEDPKK</code>.</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--content)]">
+                <div class="flex items-center justify-between gap-2"><span class="font-semibold">Ruby Hotels (IHG mua 2025)</span><span class="px-2 py-0.5 rounded-full border tint-warning">Đang chuyển dần</span></div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Trang chủ còn trỏ <code>systems.ruby-hotels.com/en/booking</code> (<code>GTM-PM92DCW</code>), nhưng <code>Ruby Stella London</code> đã redirect thẳng sang <code>ihg.com</code>.</div>
+              </div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] pt-1"><b>Container dùng chung nổi bật:</b> <code>launch-e6847c7ffd34</code> (IHG Vanity Adobe Launch, 38 site) · <code>GTM-TJPQL2</code> (IHG APAC agency, 8 site) · <code>GTM-K3MPX9B4</code> (3 site) · <code>GTM-5BVKVT</code> (3 site Kimpton EU).</div>
+          </div>
+        </div>
+
+        <!-- Filterable 152-Site Explorer Table -->
+        <div class="ihg-card space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-[var(--foreground)] m-0">Danh sách chi tiết 152 Website IHG đã khảo sát</h3>
+              <p id="ihgSurveyCount" class="text-xs text-[var(--muted-foreground)] mt-0.5 m-0">Hiển thị 152 / 152 website</p>
+            </div>
+            <button id="btnIhgReset" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer hover:opacity-85">Đặt lại lọc IHG</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+            <input id="ihgSearch" type="search" placeholder="Tìm tên KS, domain, GTM-, G-, hotel code..." class="lg:col-span-2 text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            <select id="ihgSelBrand" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]"><option value="ALL">Thương hiệu: Tất cả (13)</option></select>
+            <select id="ihgSelRegion" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]"><option value="ALL">Khu vực: Tất cả</option></select>
+            <select id="ihgSelFeat" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+              <option value="ALL">Đặc điểm kỹ thuật: Tất cả</option>
+              <option value="HOP">14 dự án IHG của HOP</option>
+              <option value="BE_IHG">Booking Engine ihg.com (141)</option>
+              <option value="BE_REDIR">Redirect thẳng ihg.com (5)</option>
+              <option value="BE_OWN">BE riêng / Hybrid (5)</option>
+              <option value="HAS_99502222">Có gắn PMID 99502222 (73)</option>
+              <option value="NO_99502222">Chưa thấy PMID 99502222</option>
+              <option value="HAS_REDIR">Dùng link /redirect? (75)</option>
+              <option value="HAS_ADOBE">Chạy IHG Adobe Launch (38)</option>
+              <option value="HAS_TJPQL2">Chạy GTM-TJPQL2 (8)</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto border border-[var(--card-border)] rounded-lg" style="max-height:560px;overflow-y:auto">
+            <table class="ihg-tbl">
+              <thead style="position:sticky;top:0;z-index:2">
+                <tr>
+                  <th>#</th>
+                  <th>Khách sạn &amp; Domain</th>
+                  <th>Thương hiệu · Khu vực</th>
+                  <th>Booking Engine</th>
+                  <th>TMS / Tag trên Website</th>
+                  <th class="text-center">PMID 99502222</th>
+                  <th class="text-center">Dạng link</th>
+                </tr>
+              </thead>
+              <tbody id="ihgSurveyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
     <div id="viewMain" role="tabpanel" aria-labelledby="tabMain" class="space-y-4">
     <!-- Brand classification / filter (HOP vs AD) -->
@@ -858,11 +1297,16 @@
     const plan = { set: "ALL", pic: "ALL", wave: -1 };
     const planHash = () => "#uu-tien" + (plan.pic === "ALL" ? "" : "/" + encodeURIComponent(plan.pic));
     const setView = (v, push) => {
-      const isPlan = v === "plan";
-      document.getElementById("viewPlan").hidden = !isPlan; document.getElementById("viewMain").hidden = isPlan;
-      document.getElementById("tabPlan").setAttribute("aria-selected", String(isPlan)); document.getElementById("tabMain").setAttribute("aria-selected", String(!isPlan));
-      if (push) history.replaceState(null, "", isPlan ? planHash() : location.pathname + location.search);
+      const isPlan = v === "plan", isIhg = v === "ihg", isMain = !isPlan && !isIhg;
+      document.getElementById("viewPlan").hidden = !isPlan;
+      document.getElementById("viewIhg").hidden = !isIhg;
+      document.getElementById("viewMain").hidden = !isMain;
+      document.getElementById("tabPlan").setAttribute("aria-selected", String(isPlan));
+      document.getElementById("tabIhg").setAttribute("aria-selected", String(isIhg));
+      document.getElementById("tabMain").setAttribute("aria-selected", String(isMain));
+      if (push) history.replaceState(null, "", isPlan ? planHash() : isIhg ? "#ihg" : location.pathname + location.search);
       if (isPlan) renderPlan();
+      if (isIhg) initIhgTab();
     };
     function renderPlan() {
       const all = DATA.filter(d => d.z), inPic = all.filter(d => plan.pic === "ALL" || d.p === plan.pic);
@@ -888,6 +1332,7 @@
     }
     document.getElementById("tabMain").addEventListener("click", () => setView("main", true));
     document.getElementById("tabPlan").addEventListener("click", () => setView("plan", true));
+    document.getElementById("tabIhg").addEventListener("click", () => setView("ihg", true));
     document.getElementById("viewPlan").addEventListener("click", (e) => {
       const s = e.target.closest("[data-set]"), w = e.target.closest("[data-wave]"), o = e.target.closest("[data-open]");
       if (s) { plan.set = s.dataset.set; plan.wave = -1; renderPlan(); }
@@ -1077,9 +1522,256 @@
     initPicDropdown();
     updateMobilePaneVisibility();
     syncAndRender();
-    const fromHash = () => { const h = location.hash; if (!h.startsWith("#uu-tien")) return false; let p = ""; try { p = decodeURIComponent(h.slice(9)); } catch (e) { p = ""; } plan.pic = DATA.some(d => d.z && d.p === p) ? p : "ALL"; return true; };
-    if (fromHash()) setView("plan");
-    addEventListener("hashchange", () => setView(fromHash() ? "plan" : "main"));
+    /* ===== Tab "Khảo sát & Giải pháp IHG" ===== */
+    const IHG_LOCAL = [{"c":"HOP139","n":"InterContinental Osaka","d":"icosaka.com","hc":"OSAHA","pmid":"99502222","ga4":"G-HTMD8GFEH5","gtm":"GTM-WXTMQ9N6, GTM-TH76SNW","fl":"DC-5805906 (IHG APAC), Ads, Meta CAPI","st":"Không có purchase phòng từ ihg.com","note":"Có tag purchase trên icosaka.com (không phải từ ihg.com). Cả thẻ Floodlight DC-5805906 của IHG cũng chỉ đo Click Book Now & Email Submit."},{"c":"HOP146","n":"Regent Bali Canggu","d":"balicanggu.regenthotels.com","hc":"DPSCR","pmid":"99502222","ga4":"G-TJJ6LK28QK","gtm":"GTM-TK8GFKB2 (+5R82WTTX)","fl":"—","st":"Không có purchase phòng từ ihg.com","note":"Container gốc chỉ có 2 tag, check_availability bỏ sót trang chủ. Cần bỏ sao Key Event session_start và click đang đếm sai trong GA4."},{"c":"HOP142","n":"Hotel Indigo Bali Seminyak","d":"seminyak.hotelindigo.com","hc":"DPSIN","pmid":"99502222","ga4":"G-G24KMQRCRZ (+4 GA4 khác)","gtm":"GTM-PL34QQBG (+2 container phụ)","fl":"AW-17793096093","st":"Không có purchase phòng từ ihg.com","note":"Website gửi dữ liệu rải rác về 5 mã GA4 khác nhau; cần chốt GA4 báo cáo chính trước khi gom số liệu hàng tháng."},{"c":"HOP177","n":"Dinso Resort & Villas Phuket & Ko Chang","d":"dinsoresort.com","hc":"HKTVT, BKKDR","pmid":"99502222","ga4":"G-369RH2Z5X5 (+G-0Q6E59J8J2)","gtm":"GTM-P7VLQ5JC (+KNH4FDVN)","fl":"DC-14585673 (EME), THN, Ads","st":"Không có purchase phòng từ ihg.com","note":"Gồm 2 mã khách sạn (Phuket: HKTVT, Koh Chang: BKKDR). THN và Floodlight EME đều chỉ đo Entries to Booking Engine & Book Now Click."},{"c":"HOP124","n":"Holiday Inn Resort Bali Canggu","d":"canggu.holidayinnresorts.com","hc":"DPSCB","pmid":"99502222","ga4":"G-H3PE8BBHEH (chưa share)","gtm":"GTM-NZXRS8FN (+5SCWZ853)","fl":"AW-17045615139, Meta, Yandex","st":"Không có purchase phòng từ ihg.com","note":"Chỉ đo click_button_book_now và mục tiêu Yandex Metrica. Chờ khách cấp quyền GA4 để chuẩn hóa click_book_now."},{"c":"HOP119","n":"Vignette Sindhorn Bangkok","d":"sindhornmidtown.com","hc":"BKKSN","pmid":"99502222","ga4":"G-0PQJKBGHNP","gtm":"GTM-MFCJW3P (+2 container phụ)","fl":"32 tag Google Ads, Meta, TikTok","st":"Không có purchase phòng từ ihg.com","note":"Có sẵn tag tc - ga4 tag - purchase kế thừa từ Amadeus/TravelClick nhưng 0 đơn phòng vì checkout nằm trên ihg.com. File chuẩn hóa đã tạm dừng tag click_book_now cũ để tránh đếm đôi."},{"c":"HOP99","n":"InterContinental Nha Trang","d":"nhatrang.intercontinental.com","hc":"NHACH","pmid":"99502222","ga4":"G-ZTFRFVPL58","gtm":"GTM-KNP6F6S (+GTM-TJPQL2, K3MPX9B4)","fl":"AW-16693617182, Meta, Yandex","st":"Không có purchase phòng từ ihg.com","note":"Chạy thêm container chung khu vực GTM-TJPQL2 (IHG APAC) và GTM-K3MPX9B4 — cả hai đều không chạy trên ihg.com. Cần sửa lỗi chính tả Key Event form (..._sucess)."},{"c":"HOP149","n":"Holiday Inn Resort Bali Nusa Dua","d":"balinusadua.holidayinnresorts.com","hc":"DPSBB","pmid":"99502222, 99585603","ga4":"G-20YJ654YLT","gtm":"GTM-KNJR9BV4 (+MW6CX2F3)","fl":"DC-5805906 (IHG APAC), Ads","st":"Không có purchase phòng từ ihg.com","note":"Cả GA4, Google Ads và Floodlight IHG DC-5805906 đều dừng ở Check Availability. Cần lọc báo cáo PMS cho cả 2 mã PMID: 99502222 và 99585603."},{"c":"HOP137","n":"InterContinental Jakarta Pondok Indah","d":"jakartapondokindah.intercontinental.com","hc":"JKTPI","pmid":"99502222","ga4":"G-HRXZZK9PTK","gtm":"GTM-5GPM4ZT (+WWPPMW52)","fl":"Meta, Bing, Clarity","st":"Không có purchase phòng từ ihg.com","note":"Đã có tham số _PMID=99502222 trong cấu hình link đặt phòng; chỉ đo click_book_room / new_click_book_now."},{"c":"HOP148","n":"Holiday Inn Singapore Atrium","d":"singaporeatrium.holidayinn.com","hc":"SINHI","pmid":"99502222","ga4":"G-VX3PPKD4W6 (Chỉ xem)","gtm":"GTM-PH2HG2L","fl":"DC-5805906 (IHG APAC), Meta, Yahoo JP","st":"Không có purchase phòng từ ihg.com","note":"GA4 có giao dịch purchase nhưng 100% đến từ e-store Shopify (F&B/voucher), 0 đơn phòng từ ihg.com. Cần quyền Editor GA4 để bật Key Event click_book_now."},{"c":"HOP154","n":"InterContinental Sorrento","d":"sorrento.intercontinental.com","hc":"MELST","pmid":"99502222","ga4":"G-11R6N6DXE7","gtm":"GTM-P4JWGCR","fl":"AW-316729064","st":"Không có purchase phòng từ ihg.com","note":"Event outbound_booking_click cũ đếm gộp cả link thành viên/review/Ambassador (thổi số). Form đã có sẵn input _PMID=99502222."},{"c":"HOP157","n":"Hotel Indigo Adelaide Markets","d":"adelaide.hotelindigo.com","hc":"ADLMK","pmid":"99502222, 99585603","ga4":"G-X7HX9772JS (Chỉ xem)","gtm":"GTM-NNJ3JP4","fl":"AW-418085917, Meta CAPI","st":"Không có purchase phòng từ ihg.com","note":"Tag FB CAPI chuyển tiếp rác gtm.dom sang GA4; có tag lỗi để ID = {{Page Path}}. Cần lọc báo cáo PMS cho cả 99502222 và 99585603."},{"c":"HOP81","n":"Crowne Plaza Bangkok Lumpini Park","d":"bangkoklumpinipark.crowneplaza.com","hc":"BKKCP","pmid":"99502222","ga4":"G-F10P2237EB","gtm":"GTM-KQX66JL","fl":"DC-5805906 (IHG APAC), 15 tag Ads","st":"Không có purchase phòng từ ihg.com","note":"Trigger click-check-availability cũ bị lỗi phân biệt hoa/thường nên không bắn. Thẻ Floodlight DC-5805906 của IHG cũng chỉ dừng ở Click Book Now."},{"c":"HOP112","n":"Holiday Inn Resort Phuket","d":"phuketholidayinnresorts.com","hc":"PHUTH","pmid":"99502222","ga4":"G-7MG3RF1DJF","gtm":"GTM-5F4SCNZF (+MNTF99B, T6BQ3RTV)","fl":"Clarity","st":"Không có purchase phòng từ ihg.com","note":"Có 3 container GTM (1 container rỗng). Chỉ đo lượt bấm Book Now / Package / Offer; trigger form_contact_submit cần kiểm lại."},{"c":"Ngoài HOP","n":"Crowne Plaza Geelong (Container mẫu trong folder)","d":"ihg.com/crowneplaza/.../gexcr/hoteldetail","hc":"GEXCR","pmid":"—","ga4":"—","gtm":"GTM-5M6M9MTC (0 tag, 0 trigger)","fl":"—","st":"Container rỗng — không gắn lên ihg.com được","note":"Minh chứng thực tế: container đặt tên đúng URL ihg.com/.../gexcr/hoteldetail nhưng hoàn toàn trống vì không thể triển khai GTM lên miền ihg.com."}];
+    const IHG_SITES = [{"i":1,"g":1,"b":"InterContinental","r":"East Asia","n":"InterContinental Osaka (HOP139)","u":"https://icosaka.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-WXTMQ9N6","GTM-TH76SNW"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":2,"g":1,"b":"Regent","r":"SEA","n":"Regent Bali Canggu (HOP146)","u":"https://balicanggu.regenthotels.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-TK8GFKB2","GTM-5R82WTTX"],"ga4":["G-TJJ6LK28QK"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":1,"hc":"DPSCR","v":[]},{"i":3,"g":1,"b":"Hotel Indigo","r":"SEA","n":"Hotel Indigo Bali Seminyak (HOP142)","u":"https://seminyak.hotelindigo.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-PL34QQBG","GTM-N2KW2VZC","GTM-MZLGL9R6"],"ga4":["G-2945BQ8MFK"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":4,"g":1,"b":"Vignette Collection","r":"SEA","n":"Dinso Resort & Villas Phuket & Ko Chang (HOP177)","u":"https://www.dinsoresort.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-P7VLQ5JC","GTM-KNH4FDVN"],"ga4":["G-369RH2Z5X5"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":["THN"]},{"i":5,"g":1,"b":"Holiday Inn Resort","r":"SEA","n":"Holiday Inn Resort Bali Canggu (HOP124)","u":"https://canggu.holidayinnresorts.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5SCWZ853","GTM-NZXRS8FN"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":1,"hc":"DPSBA","v":[]},{"i":6,"g":1,"b":"Vignette Collection","r":"SEA","n":"Sindhorn Midtown Hotel Bangkok (HOP119)","u":"https://www.sindhornmidtown.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-TL2MM4B","GTM-MFCJW3P","GTM-5X6MQCK"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":1,"hc":"BKKSN","v":["Meta"]},{"i":7,"g":1,"b":"InterContinental","r":"SEA","n":"InterContinental Nha Trang (HOP99)","u":"https://nhatrang.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-P4DLNHDH","GTM-KNP6F6S","GTM-K3MPX9B4","GTM-TJPQL2"],"ga4":["G-CMJG3ZE5EE","G-ZTFRFVPL58"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":8,"g":1,"b":"Holiday Inn Resort","r":"SEA","n":"Holiday Inn Resort Bali Nusa Dua (HOP149)","u":"https://balinusadua.holidayinnresorts.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MW6CX2F3","GTM-KNJR9BV4"],"ga4":["G-FDC3NQ1S9N"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":1,"hc":"DPSBB","v":[]},{"i":9,"g":1,"b":"InterContinental","r":"SEA","n":"InterContinental Jakarta Pondok Indah (HOP137)","u":"https://www.jakartapondokindah.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5GPM4ZT","GTM-WWPPMW52"],"ga4":["G-P31VSJC6R3","G-GE3M2EFN51","G-HRXZZK9PTK"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":1,"hc":"JKTPI","v":[]},{"i":10,"g":1,"b":"Holiday Inn","r":"SEA","n":"Holiday Inn Singapore Atrium (HOP148)","u":"https://singaporeatrium.holidayinn.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-PH2HG2L"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":11,"g":1,"b":"InterContinental","r":"ANZ","n":"InterContinental Sorrento (HOP154)","u":"https://sorrento.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-P4JWGCR"],"ga4":["G-11R6N6DXE7"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":0,"hc":"MELST","v":[]},{"i":12,"g":1,"b":"Hotel Indigo","r":"ANZ","n":"Hotel Indigo Adelaide Markets (HOP157)","u":"https://adelaide.hotelindigo.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-NNJ3JP4"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":1,"hc":"ADLMK","v":["Meta"]},{"i":13,"g":1,"b":"Crowne Plaza","r":"SEA","n":"Crowne Plaza Bangkok Lumpini Park (HOP81)","u":"https://bangkoklumpinipark.crowneplaza.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-KQX66JL"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Meta"]},{"i":14,"g":1,"b":"Holiday Inn Resort","r":"SEA","n":"Holiday Inn Resort Phuket (HOP112)","u":"https://phuketholidayinnresorts.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5F4SCNZF"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":0,"hc":"PHUTH","v":["Meta"]},{"i":15,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Danang Sun Peninsula","u":"https://www.danang.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-KG7JXM4"],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":16,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Phu Quoc Long Beach","u":"https://phuquoc.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5LL292Q"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":17,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Hanoi Landmark72","u":"https://landmark72.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-PXBVSQL5"],"ga4":["G-PY4HCZPPCC"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":18,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Phuket Resort","u":"https://phuket.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-TKC44D8"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Clarity"]},{"i":19,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Hua Hin Resort","u":"https://huahin.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-56CB37XQ","GTM-TJPQL2"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":1,"hc":"HHQHA","v":["Meta","Clarity"]},{"i":20,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Pattaya Resort","u":"https://pattaya.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-P96GMZS","GTM-TJPQL2","GTM-TDG8N2B"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":0,"sr":0,"hc":"","v":[]},{"i":21,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Koh Samui Resort","u":"https://samui.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-N3FSZ65"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":22,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Khao Yai Resort","u":"https://khaoyai.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-N4B7TD2","GTM-TBQP6XN"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":23,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Bali Resort","u":"https://bali.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":24,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Kuala Lumpur","u":"https://kualalumpur.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-PCQ7GVX","GTM-TTDZM7J9","GTM-NX695P"],"ga4":["G-5L0C15ZKB0"],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":25,"g":0,"b":"InterContinental","r":"ANZ","n":"InterContinental Melbourne The Rialto","u":"https://www.melbourne.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":["G-WDK6QD9L27"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":0,"hc":"MELHA","v":["Meta"]},{"i":26,"g":0,"b":"InterContinental","r":"ANZ","n":"InterContinental Hayman Island","u":"https://haymanisland.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-KQVG9WK","GTM-53663WZ5"],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":27,"g":0,"b":"InterContinental","r":"ANZ","n":"InterContinental Auckland","u":"https://auckland.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-TPMDH2B7"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":1,"hc":"AKLHA","v":[]},{"i":28,"g":0,"b":"InterContinental","r":"East Asia","n":"ANA InterContinental Tokyo","u":"https://anaintercontinental-tokyo.jp/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MNTHPK8"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":29,"g":0,"b":"InterContinental","r":"East Asia","n":"InterContinental Yokohama Grand","u":"https://www.icyokohama-grand.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-KQ573XK","GTM-P7G58N33"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":1,"hc":"YOKHA","v":[]},{"i":30,"g":0,"b":"InterContinental","r":"East Asia","n":"ANA InterContinental Beppu Resort","u":"https://anaicbeppu.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-P63XRV4"],"ga4":["G-NE092GWNGX"],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":31,"g":0,"b":"InterContinental","r":"East Asia","n":"InterContinental Tokyo Bay","u":"https://www.interconti-tokyo.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-PMB9SRX","GTM-NF53TZL","GTM-MHXSJ499"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":32,"g":0,"b":"InterContinental","r":"East Asia","n":"ANA InterContinental Manza Beach Resort","u":"https://www.anaintercontinental-manza.jp/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-N9RSWNB"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":33,"g":0,"b":"InterContinental","r":"East Asia","n":"ANA InterContinental Ishigaki Resort","u":"https://www.anaintercontinental-ishigaki.jp/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5K78CTM"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":34,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Paris Le Grand","u":"https://parislegrand.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MP6L836"],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":35,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental London Park Lane","u":"https://parklane.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-K4SS4GC"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"LONHB","v":[]},{"i":36,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental London The O2","u":"https://iclondon-theo2.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-W6H2LQZ"],"ga4":["G-X4RWLL9PPT"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":1,"hc":"LONIC","v":["Meta"]},{"i":37,"g":0,"b":"InterContinental","r":"Americas","n":"Willard InterContinental Washington DC","u":"https://washington.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":38,"g":0,"b":"InterContinental","r":"Americas","n":"InterContinental Chicago Magnificent Mile","u":"https://www.icchicagohotel.com/","be":"Redirects directly to ihg.com","bc":"redir","gtm":[],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":39,"g":0,"b":"InterContinental","r":"Middle East","n":"InterContinental Maldives Maamunagau","u":"https://maldives.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-NHJGD93","GTM-MDWVNK3","GTM-K3MPX9B4"],"ga4":["G-CMJG3ZE5EE","G-PKBT15GDZE"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":1,"hc":"MLEMM","v":[]},{"i":40,"g":0,"b":"Regent","r":"SEA","n":"Regent Phu Quoc","u":"https://phuquoc.regenthotels.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MGX3VCM"],"ga4":["G-J72LFDSE51"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":0,"hc":"PQCRR","v":["Meta"]},{"i":41,"g":0,"b":"Regent","r":"East Asia","n":"Regent Hong Kong","u":"https://hongkong.regenthotels.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-NHJGD93","GTM-5WZH4V6","GTM-K3MPX9B4"],"ga4":["G-3Y9T275P9K","G-CMJG3ZE5EE","G-ZNPR0QEKBE"],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":42,"g":0,"b":"Regent","r":"East Asia","n":"Regent Taipei","u":"https://www.regenttaiwan.com/","be":"Hybrid (ihg.com + Own/SynXis domestic)","bc":"hybrid","gtm":[],"ga4":["G-GMWMK69XP5"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Sojern","THN"]},{"i":43,"g":0,"b":"Regent","r":"Europe","n":"Carlton Cannes, a Regent Hotel","u":"https://carltoncannes.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-W5T9R35"],"ga4":["G-LY7ECTBT42"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":44,"g":0,"b":"Regent","r":"Americas","n":"Regent Santa Monica Beach","u":"https://santamonica.regenthotels.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-TN8KXP3"],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":1,"sr":1,"hc":"SMOOA","v":[]},{"i":45,"g":0,"b":"Kimpton","r":"SEA","n":"Kimpton Kitalay Samui","u":"https://www.kimptonkitalaysamui.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-TBJPHTV"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":1,"hc":"","v":["Meta"]},{"i":46,"g":0,"b":"Kimpton","r":"East Asia","n":"Kimpton Shinjuku Tokyo","u":"https://www.kimptonshinjuku.com/","be":"Unknown / JS-rendered","bc":"spa","gtm":[],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":47,"g":0,"b":"Kimpton","r":"ANZ","n":"Kimpton Margot Sydney","u":"https://www.kimptonmargotsydney.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-WZZ8WXZ"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":48,"g":0,"b":"Kimpton","r":"Europe","n":"Kimpton Fitzroy London","u":"https://www.kimptonfitzroylondon.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-KNDG3CK"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":49,"g":0,"b":"Kimpton","r":"Europe","n":"Kimpton De Witt Amsterdam (AMSNL)","u":"https://www.kimptondewitthotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5BVKVT","GTM-T6XLM2J"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":50,"g":0,"b":"Kimpton","r":"Europe","n":"Kimpton St Honore Paris","u":"https://www.kimptonsthonoreparis.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":51,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Seafire Resort + Spa","u":"https://www.seafireresortandspa.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":52,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Surfcomber Miami","u":"https://www.surfcomber.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":53,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Everly Hotel Hollywood","u":"https://www.everlyhotelhollywood.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":0,"sr":0,"hc":"","v":[]},{"i":54,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Monaco DC","u":"https://www.hotelmonaco-dc.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":55,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Monaco Seattle","u":"https://www.monaco-seattle.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":56,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Palomar Phoenix","u":"https://www.hotelpalomar-phoenix.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":0,"sr":1,"hc":"PHXPX","v":[]},{"i":57,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Tryon Park Charlotte","u":"https://www.tryonparkhotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":58,"g":0,"b":"Vignette Collection","r":"Americas","n":"Yours Truly DC (Vignette)","u":"https://www.yourstrulydc.com/","be":"Redirects directly to ihg.com","bc":"redir","gtm":[],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":59,"g":0,"b":"Vignette Collection","r":"East Asia","n":"Rihga Royal Hotel Osaka (Vignette)","u":"https://www.rihga.com/osaka","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-WSSGQWV"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":60,"g":0,"b":"Vignette Collection","r":"Europe","n":"Casa da Companhia Porto (Vignette)","u":"https://www.casadacompanhia.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-K983LXM"],"ga4":["G-ZD1XKGH0PG"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":61,"g":0,"b":"Vignette Collection","r":"Middle East","n":"Th8 Palm Dubai (Vignette)","u":"https://www.th8palmdubai.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-WBVDRB3R"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":1,"hc":"DXBPM","v":[]},{"i":62,"g":0,"b":"Hotel Indigo","r":"SEA","n":"Hotel Indigo Bangkok Wireless Road","u":"https://bangkok.hotelindigo.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":63,"g":0,"b":"Hotel Indigo","r":"SEA","n":"Hotel Indigo Phuket Patong","u":"https://phuketpatong.hotelindigo.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5BMV6V3"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":0,"hc":"PHUPP","v":[]},{"i":64,"g":0,"b":"Hotel Indigo","r":"East Asia","n":"Hotel Indigo Hakone Gora","u":"https://hakonegora.hotelindigo.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MWJZ3KB"],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Clarity"]},{"i":65,"g":0,"b":"Hotel Indigo","r":"East Asia","n":"Hotel Indigo Karuizawa","u":"https://karuizawa.hotelindigo.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-PWHXSD9"],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":66,"g":0,"b":"Hotel Indigo","r":"East Asia","n":"Hotel Indigo Tokyo Shibuya","u":"https://shibuya.hotelindigo.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":67,"g":0,"b":"Hotel Indigo","r":"East Asia","n":"Hotel Indigo Inuyama Urakuen Garden","u":"https://inuyama.hotelindigo.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-TK9SPPH"],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":68,"g":0,"b":"Hotel Indigo","r":"Middle East","n":"Hotel Indigo Dubai Downtown","u":"https://www.hotelindigodubai.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MGRB3PTQ","GTM-K83P3M2"],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Meta"]},{"i":69,"g":0,"b":"Crowne Plaza","r":"SEA","n":"Crowne Plaza Phu Quoc Starbay","u":"https://phuquoc.crowneplaza.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-T96S597","GTM-N6CKRX6"],"ga4":["G-9EB48LKCK0","G-271V257H0F","G-3ZC8XSSQ8J"],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":1,"hc":"","v":[]},{"i":70,"g":0,"b":"Crowne Plaza","r":"SEA","n":"Crowne Plaza Changi Airport","u":"https://changiairport.crowneplaza.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-TJPQL2"],"ga4":["G-V7GQQRK1MJ"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":71,"g":0,"b":"Crowne Plaza","r":"ANZ","n":"Crowne Plaza Melbourne","u":"https://melbourne.crowneplaza.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MR73CP"],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":72,"g":0,"b":"Crowne Plaza","r":"ANZ","n":"Crowne Plaza Adelaide","u":"https://adelaide.crowneplaza.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-N5BC64T"],"ga4":[],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Meta"]},{"i":73,"g":0,"b":"Crowne Plaza","r":"ANZ","n":"Crowne Plaza Queenstown","u":"https://queenstown.crowneplaza.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MFP99S"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":74,"g":0,"b":"Crowne Plaza","r":"ANZ","n":"Crowne Plaza Auckland","u":"https://auckland.crowneplaza.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":1,"hc":"AKLNZ","v":[]},{"i":75,"g":0,"b":"Crowne Plaza","r":"East Asia","n":"ANA Crowne Plaza Fukuoka","u":"https://www.anacrowneplaza-fukuoka.jp/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-N8LVBWTQ"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":76,"g":0,"b":"Holiday Inn Resort","r":"SEA","n":"Holiday Inn Resort Baruna Bali","u":"https://barunabali.holidayinnresorts.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-NKL5CPNV"],"ga4":["G-C85RKWPHR2"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":0,"hc":"DPSBH","v":[]},{"i":77,"g":0,"b":"Holiday Inn Resort","r":"SEA","n":"Holiday Inn Resort Vana Nava Hua Hin","u":"https://vananavahuahin.holidayinnresorts.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-K2MH5X4","GTM-TJPQL2","GTM-KQ88FVQ"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":0,"hc":"HHQHI","v":["Meta"]},{"i":78,"g":0,"b":"Holiday Inn","r":"SEA","n":"Holiday Inn Pattaya","u":"https://pattaya.holidayinn.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-NFT7ZX","GTM-KSMRM22"],"ga4":["G-216KJ60MQ5"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":79,"g":0,"b":"voco","r":"ANZ","n":"voco Auckland City Centre","u":"https://auckland.vocohotels.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-KFXL3BT"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":80,"g":0,"b":"voco","r":"ANZ","n":"voco Gold Coast","u":"https://goldcoast.vocohotels.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":81,"g":0,"b":"Ruby Hotels (IHG)","r":"Europe","n":"Ruby Hotels Global (IHG Acquired 2025)","u":"https://www.ruby-hotels.com/en","be":"Ruby Own BE (ruby-hotels.com / Apaleo)","bc":"own","gtm":["GTM-PM92DCW"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":82,"g":0,"b":"Ruby Hotels (IHG)","r":"Europe","n":"Ruby Stella London","u":"https://www.ruby-hotels.com/en/destinations/london/ruby-stella","be":"Redirects directly to ihg.com","bc":"redir","gtm":[],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":83,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Eventi New York","u":"https://www.hoteleventi.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":0,"sr":0,"hc":"","v":[]},{"i":84,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Theta New York","u":"https://www.hoteltheta.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":["Sojern"]},{"i":85,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Vintage Seattle","u":"https://www.hotelvintage-seattle.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":86,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Vintage Portland","u":"https://www.hotelvintage-portland.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":87,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Monaco Philadelphia","u":"https://www.monaco-philadelphia.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":1,"hc":"PHLPM","v":[]},{"i":88,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Monaco Pittsburgh","u":"https://www.monaco-pittsburgh.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":89,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Monaco Salt Lake City","u":"https://www.monaco-saltlakecity.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":90,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Monaco Denver","u":"https://www.monaco-denver.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":0,"sr":1,"hc":"DENDM","v":[]},{"i":91,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Palomar Philadelphia","u":"https://www.hotelpalomar-philadelphia.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":92,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Palomar Los Angeles","u":"https://www.hotelpalomar-beverlyhills.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":93,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Gray Hotel Chicago","u":"https://www.grayhotelchicago.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":1,"hc":"ORDTG","v":[]},{"i":94,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Journeyman Hotel Milwaukee","u":"https://www.journeymanhotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":95,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Schofield Hotel Cleveland","u":"https://www.theschofieldhotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":96,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Pittman Hotel Dallas","u":"https://www.pittmanhoteldallas.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":1,"sr":1,"hc":"DALTP","v":[]},{"i":97,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Hotel Fontenot New Orleans","u":"https://www.hotelfontenot.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":0,"sr":0,"hc":"","v":[]},{"i":98,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Brice Hotel Savannah","u":"https://www.bricehotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":99,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Marlowe Hotel Boston","u":"https://www.hotelmarlowe.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":100,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Alton Hotel San Francisco","u":"https://www.altonhotelsf.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":101,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Sawyer Hotel Sacramento","u":"https://www.sawyerhotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":102,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Goodland Fort Lauderdale","u":"https://www.thegoodland.com/","be":"Redirects directly to ihg.com","bc":"redir","gtm":[],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":103,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton EPIC Hotel Miami","u":"https://www.epichotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":104,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Vero Beach Hotel & Spa","u":"https://www.verobeachhotelandspa.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":0,"sr":0,"hc":"","v":[]},{"i":105,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton George Hotel Washington DC","u":"https://www.hotelgeorge.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":106,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Banneker Hotel DC","u":"https://www.thebanneker.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":107,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Shane Hotel Atlanta","u":"https://www.shanehotelatlanta.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":108,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Sylvan Hotel Atlanta","u":"https://www.thesylvanhotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":0,"sr":1,"hc":"ATLKM","v":[]},{"i":109,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Cottonwood Hotel Omaha","u":"https://www.thecottonwoodhotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":110,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton La Peer Hotel West Hollywood","u":"https://www.lapeerhotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":111,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Armory Hotel Bozeman","u":"https://www.armoryhotelbzn.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":112,"g":0,"b":"Kimpton","r":"Americas","n":"Kimpton Saint George Toronto","u":"https://www.kimptonsaintgeorge.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":1,"p99":0,"qp":0,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":113,"g":0,"b":"Kimpton","r":"Europe","n":"Kimpton Blythswood Square Glasgow","u":"https://www.kimptonblythswoodsquare.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-NS4V6MN","GTM-5BVKVT"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":1,"sr":1,"hc":"GLAPG","v":[]},{"i":114,"g":0,"b":"Kimpton","r":"Europe","n":"Kimpton Charlotte Square Edinburgh","u":"https://www.kimptoncharlottesquare.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5BH4FJN"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":[]},{"i":115,"g":0,"b":"Kimpton","r":"Europe","n":"Kimpton Clocktower Hotel Manchester","u":"https://www.kimptonclocktowerhotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MLXJ3FQ","GTM-5BVKVT"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":1,"sr":1,"hc":"MANOS","v":[]},{"i":116,"g":0,"b":"Kimpton","r":"Europe","n":"Kimpton Vividora Hotel Barcelona","u":"https://www.kimptonvividorahotel.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MDKGVWQC"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":1,"hc":"BCNKI","v":[]},{"i":117,"g":0,"b":"Kimpton","r":"Europe","n":"Kimpton Aysla Mallorca","u":"https://www.kimptonayslamallorca.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-WDDTXMZ7"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":0,"rd":0,"sr":1,"hc":"PMIMS","v":["Meta"]},{"i":118,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Bordeaux Le Grand Hotel","u":"https://bordeaux.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":["G-FG402HHLQB"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":119,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Marseille Hotel Dieu","u":"https://marseille.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-W42TSRPR"],"ga4":["G-4J047B981Q"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Meta"]},{"i":120,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Lyon Hotel Dieu","u":"https://lyon.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-NRJ5FTTD"],"ga4":["G-L2169DSKHN"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Clarity"]},{"i":121,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Berlin","u":"https://www.berlin.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-PFPSTCKS"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"BERHA","v":["THN"]},{"i":122,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Vienna","u":"https://vienna.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":123,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Rome Ambasciatori Palace","u":"https://rome.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":["G-K9JNBYP22L"],"ad":0,"p99":1,"qp":1,"cm":0,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":124,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Madrid","u":"https://madrid.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-P6GMKT93"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":125,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Edinburgh The George","u":"https://edinburgh.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-TS7QCRZ"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":1,"hc":"EDIGS","v":[]},{"i":126,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Dublin","u":"https://www.intercontinentaldublin.ie/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-KCH3X7HP","GTM-MFW4SDZ5"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":127,"g":0,"b":"InterContinental","r":"Europe","n":"InterContinental Malta","u":"https://malta.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-M59WLZC"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Meta"]},{"i":128,"g":0,"b":"InterContinental","r":"ANZ","n":"InterContinental Bora Bora Resort & Thalasso Spa","u":"https://thalasso.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5VSD8LL","GTM-TJPQL2"],"ga4":["G-MKPJCMK7M1"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":129,"g":0,"b":"InterContinental","r":"ANZ","n":"InterContinental Bora Bora Le Moana Resort","u":"https://lemoana.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-KQXW64R","GTM-TJPQL2"],"ga4":["G-G6YPYSNF5H"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":130,"g":0,"b":"InterContinental","r":"ANZ","n":"InterContinental Tahiti Resort & Spa","u":"https://tahiti.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5ZFLV4Q","GTM-TJPQL2"],"ga4":["G-5YR2TYYNG0"],"ad":0,"p99":1,"qp":0,"cm":0,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":131,"g":0,"b":"InterContinental","r":"East Asia","n":"InterContinental Yokohama Pier 8","u":"https://www.icyokohama-pier8.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-NHNRBKC"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":1,"hc":"TYOYH","v":[]},{"i":132,"g":0,"b":"InterContinental","r":"East Asia","n":"ANA InterContinental Appi Kogen Resort","u":"https://www.appi-japan.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-PZFQ7KF"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Meta"]},{"i":133,"g":0,"b":"InterContinental","r":"East Asia","n":"InterContinental Kaohsiung","u":"https://ickaohsiung.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-M2BMNBL"],"ga4":["G-6Q68P6RNTB"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":134,"g":0,"b":"InterContinental","r":"East Asia","n":"InterContinental Taichung","u":"https://ictaichung.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-58LTRL85"],"ga4":["G-88DD7CK5TQ"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":1,"hc":"RMQTT","v":[]},{"i":135,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Bali Sanur Resort","u":"https://balisanur.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-W8L5QGH"],"ga4":["G-W98GJ0V3PW"],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Meta"]},{"i":136,"g":0,"b":"InterContinental","r":"SEA","n":"InterContinental Bandung Dago Pakar","u":"https://bandung.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-K4KLQWC"],"ga4":["G-M455WYEEPN"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":["Meta"]},{"i":137,"g":0,"b":"InterContinental","r":"Middle East","n":"InterContinental Abu Dhabi","u":"https://abudhabi.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-T5LJFC3G"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":0,"sr":1,"hc":"AUHHA","v":[]},{"i":138,"g":0,"b":"InterContinental","r":"Middle East","n":"InterContinental Doha Beach & Spa","u":"https://doha.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":1,"hc":"DOHHA","v":[]},{"i":139,"g":0,"b":"InterContinental","r":"Americas","n":"InterContinental Montreal","u":"https://montreal.intercontinental.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":["G-ZK6TJNES2B"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":140,"g":0,"b":"Crowne Plaza","r":"East Asia","n":"ANA Crowne Plaza Kanazawa","u":"https://www.anacrowneplaza-kanazawa.jp/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5RBNLMS"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":141,"g":0,"b":"Crowne Plaza","r":"East Asia","n":"ANA Crowne Plaza Hiroshima","u":"https://www.anacrowneplaza-hiroshima.jp/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MSFXD6W","GTM-5N7RCTFG","GTM-W5BGR7DV","GTM-XXXXXXX"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":142,"g":0,"b":"Crowne Plaza","r":"East Asia","n":"ANA Crowne Plaza Nagasaki Gloverhill","u":"https://www.anacrowneplaza-nagasaki.jp/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-59Z28RS"],"ga4":["G-WN7KFC8EMM"],"ad":0,"p99":1,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":143,"g":0,"b":"Crowne Plaza","r":"East Asia","n":"ANA Crowne Plaza Narita","u":"https://www.anacrowneplaza-narita.jp/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-5KXS36QB","GTM-MVS5GWD","GTM-W5HTG8K","GTM-WV57KGK"],"ga4":[],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":0,"hc":"","v":[]},{"i":144,"g":0,"b":"Crowne Plaza","r":"East Asia","n":"ANA Crowne Plaza Grand Court Nagoya","u":"https://www.anacrowneplaza-nagoya.jp/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-WJPSFW5"],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":145,"g":0,"b":"Hotel Indigo","r":"Europe","n":"Hotel Indigo London Paddington","u":"https://www.indigopaddington.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MQL8WLN"],"ga4":["G-8VJ8KPD42J"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Meta","THN"]},{"i":146,"g":0,"b":"Hotel Indigo","r":"Europe","n":"Hotel Indigo York","u":"https://www.hotelindigoyork.co.uk/","be":"Redirects directly to ihg.com","bc":"redir","gtm":[],"ga4":[],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":[]},{"i":147,"g":0,"b":"Holiday Inn","r":"East Asia","n":"ANA Holiday Inn Resort Shinano-Omachi Kuroyon","u":"https://kuroyon.holidayinnresorts.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-N7W4XJ5"],"ga4":["G-ZXETCJ7JG4"],"ad":0,"p99":1,"qp":1,"cm":1,"rd":1,"sr":1,"hc":"QNGSH","v":[]},{"i":148,"g":0,"b":"Vignette Collection","r":"Europe","n":"The Halyard Liverpool (Vignette)","u":"https://www.thehalyardliverpool.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":[],"ga4":["G-REGBX200XZ"],"ad":0,"p99":0,"qp":0,"cm":1,"rd":0,"sr":1,"hc":"LPLDU","v":["Meta"]},{"i":149,"g":0,"b":"Vignette Collection","r":"Europe","n":"Verno House Budapest (Vignette)","u":"https://vernohouse.com/","be":"IHG Central BE (ihg.com)","bc":"ihg","gtm":["GTM-MJ6D8L9"],"ga4":["G-1C9VKTKD0T","G-CW52JFEJVS"],"ad":0,"p99":0,"qp":0,"cm":1,"rd":0,"sr":1,"hc":"BUDVH","v":[]},{"i":150,"g":0,"b":"Six Senses","r":"SEA","n":"Six Senses Ninh Van Bay (sixsenses.com)","u":"https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/vietnam/ninh-van-bay/","be":"Separate Non-IHG BE (sixsenses.com)","bc":"own","gtm":["GTM-TKQK5W6"],"ga4":["G-C8TKDE2SV9"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"CXRNV","v":["TrustArc","Akamai mPulse"]},{"i":151,"g":0,"b":"Iberostar Beachfront","r":"Global","n":"Iberostar Beachfront Resorts (iberostar.com)","u":"https://www.iberostar.com/en/","be":"Separate Non-IHG BE (iberostar.com)","bc":"own","gtm":[],"ga4":["G-7ZWP66B0D0","G-NQ0KVFP29T"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Tealium iQ","Bing UET"]},{"i":152,"g":0,"b":"Holiday Inn Club Vacations","r":"Americas","n":"Holiday Inn Club Vacations (holidayinnclub.com)","u":"https://www.holidayinnclub.com/","be":"Separate Non-IHG BE (holidayinnclub.com)","bc":"own","gtm":["GTM-K749MLL"],"ga4":["G-1ZZBYEDPKK"],"ad":0,"p99":0,"qp":0,"cm":0,"rd":0,"sr":0,"hc":"","v":["Server-side GTM (/gtm/g/collect)","Amplitude","Optimizely"]}];
+    const ihgState = { inited: false, q: "", brand: "ALL", region: "ALL", feat: "ALL" };
+
+    function ihgEmailText(p) {
+      const pmidLine = p.pmid.includes(",") ? `IATA / PMID source numbers ${p.pmid}` : `IATA / PMID source number ${p.pmid}`;
+      const hcLabel = p.hc.includes(",") ? `Hotel codes: ${p.hc}` : `Hotel code: ${p.hc}`;
+      return `Subject: ${p.n}: Monthly IHG vanity website booking & revenue report (${p.hc})
+
+Hi [Client Name],
+
+To measure direct room bookings and net revenue generated by ${p.d}, we have standardised our website tracking (GA4 event: click_book_now) and ensured booking links pass IHG's official independent-website source code (${pmidLine}).
+
+Because IHG's central booking engine (ihg.com) runs exclusively on IHG's corporate Adobe Analytics / Adobe Launch setup and does not allow property-level GA4 or GTM tags, the industry-standard way to report accurate room revenue is to match our monthly GA4 click_book_now traffic with your official IHG booking report.
+
+Could your revenue / e-commerce team please share a monthly export from IHG Concerto / PMS (around the 1st–5th of each month for the previous month) with the filter below?
+
+----------
+MONTHLY REPORT SPECIFICATION
+• Hotel: ${p.n}
+• ${hcLabel}
+• Source filter: ${pmidLine}
+• Fields needed:
+  1. Booking date & Stay dates (Check-in / Check-out)
+  2. Booking status (Confirmed vs. Cancelled)
+  3. Room nights
+  4. Net room revenue & currency (excluding cancelled reservations)
+  5. Campaign / cm_mmc code (if tracked)
+----------
+
+Optional check with your IHG Digital contact:
+1. Can we also be granted read-only access to the hotel's IHG Adobe Analytics / Concerto performance dashboard?
+2. Can IHG assign separate cm_mmc or PMID codes if we want to split vanity SEO vs. Paid Search revenue?
+
+We will blend this monthly report with GA4 and Ad Spend in our Looker Studio dashboard so you can see true Net Bookings, Net Revenue, and Blended ROAS in one view.
+
+Kind regards,
+[Your Name]`;
+    }
+
+    function copyTextWithFeedback(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.classList.add("copied");
+        btn.textContent = "Đã sao chép ✓";
+        setTimeout(() => { btn.classList.remove("copied"); btn.textContent = orig; }, 1400);
+      }).catch(() => {});
+    }
+
+    function getFilteredIhgSites() {
+      const q = ihgState.q.trim().toLowerCase();
+      return IHG_SITES.filter(s => {
+        if (ihgState.brand !== "ALL" && s.b !== ihgState.brand) return false;
+        if (ihgState.region !== "ALL" && s.r !== ihgState.region) return false;
+        if (ihgState.feat === "HOP" && !s.g) return false;
+        if (ihgState.feat === "BE_IHG" && s.bc !== "ihg") return false;
+        if (ihgState.feat === "BE_REDIR" && s.bc !== "redir") return false;
+        if (ihgState.feat === "BE_OWN" && s.bc !== "own" && s.bc !== "hybrid") return false;
+        if (ihgState.feat === "HAS_99502222" && !s.p99) return false;
+        if (ihgState.feat === "NO_99502222" && (s.p99 || s.bc === "redir" || s.bc === "own")) return false;
+        if (ihgState.feat === "HAS_REDIR" && !s.rd) return false;
+        if (ihgState.feat === "HAS_ADOBE" && !s.ad) return false;
+        if (ihgState.feat === "HAS_TJPQL2" && !s.gtm.includes("GTM-TJPQL2")) return false;
+        if (q) {
+          const hay = `${s.n} ${s.u} ${s.b} ${s.r} ${s.be} ${s.hc} ${s.gtm.join(" ")} ${s.ga4.join(" ")} ${s.v.join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderIhgSurveyTable() {
+      const list = getFilteredIhgSites();
+      document.getElementById("ihgSurveyCount").textContent = `Hiển thị ${list.length} / ${IHG_SITES.length} website IHG đã xác thực`;
+      const tbody = document.getElementById("ihgSurveyBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-[var(--muted-foreground)]">Không có website nào khớp bộ lọc.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(s => {
+        const beBadge = s.bc === "ihg" ? `<span class="px-2 py-0.5 rounded-full border tint-warning">ihg.com</span>`
+          : s.bc === "redir" ? `<span class="px-2 py-0.5 rounded-full border tint-error">Redirect → ihg.com</span>`
+          : s.bc === "own" ? `<span class="px-2 py-0.5 rounded-full border tint-success">BE riêng</span>`
+          : s.bc === "hybrid" ? `<span class="px-2 py-0.5 rounded-full border tint-chart1">Hybrid</span>`
+          : `<span class="px-2 py-0.5 rounded-full border tint-muted">SPA JS</span>`;
+        const tags = [];
+        if (s.ad) tags.push(`<span class="px-1.5 py-0 rounded border tint-chart1 font-mono text-[11px]">Adobe Launch IHG</span>`);
+        s.gtm.slice(0, 3).forEach(id => tags.push(`<span class="px-1.5 py-0 rounded border ${id === "GTM-TJPQL2" ? "tint-primary" : "border-[var(--card-border)] bg-[var(--content)]"} font-mono text-[11px]">${esc(id)}</span>`));
+        if (s.gtm.length > 3) tags.push(`<span class="text-[11px] text-[var(--muted-foreground)]">+${s.gtm.length - 3} GTM</span>`);
+        if (s.ga4.length) tags.push(`<span class="px-1.5 py-0 rounded border tint-muted font-mono text-[11px]">${esc(s.ga4[0])}${s.ga4.length > 1 ? " +" + (s.ga4.length - 1) : ""}</span>`);
+        if (!tags.length) tags.push(`<span class="text-[var(--muted-foreground)]">—</span>`);
+        const pmidBadge = s.p99 ? `<span class="px-2 py-0.5 rounded-full border tint-success font-medium">✓ 99502222</span>`
+          : s.bc === "own" || s.bc === "redir" ? `<span class="text-[var(--muted-foreground)]">—</span>`
+          : `<span class="px-2 py-0.5 rounded-full border tint-muted">Chưa thấy</span>`;
+        const linkParts = [];
+        if (s.sr) linkParts.push(`<span class="px-1.5 py-0 rounded border tint-success text-[11px]">select-roomrate</span>`);
+        if (s.rd) linkParts.push(`<span class="px-1.5 py-0 rounded border tint-error text-[11px]">/redirect?</span>`);
+        if (s.cm) linkParts.push(`<span class="px-1.5 py-0 rounded border tint-chart2 text-[11px]">cm_mmc</span>`);
+        if (!linkParts.length) linkParts.push(`<span class="text-[var(--muted-foreground)]">${s.bc === "own" ? "Native BE" : s.bc === "redir" ? "301/302" : "hoteldetail/widget"}</span>`);
+        return `<tr>
+          <td class="tabular-nums text-[var(--muted-foreground)]">${s.i}</td>
+          <td class="min-w-[210px]">
+            <div class="font-medium text-[var(--foreground)] flex flex-wrap items-center gap-1.5">
+              ${s.g ? `<span class="text-[10px] font-bold px-1.5 py-0 rounded-full border brand-hop">HOP</span>` : ""}
+              <span>${esc(s.n)}</span>
+              ${s.hc ? `<span class="font-mono text-[10.5px] px-1 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${esc(s.hc)}</span>` : ""}
+            </div>
+            <a href="${esc(s.u)}" target="_blank" rel="noopener" class="text-[11px] text-[var(--link)] hover:underline break-all">${esc(hostOf(s.u))} ↗</a>
+          </td>
+          <td class="whitespace-nowrap"><div>${esc(s.b)}</div><div class="text-[11px] text-[var(--muted-foreground)]">${esc(s.r)}</div></td>
+          <td class="whitespace-nowrap">${beBadge}<div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 max-w-[170px] truncate" title="${esc(s.be)}">${esc(s.be)}</div></td>
+          <td class="min-w-[180px]"><div class="flex flex-wrap gap-1">${tags.join("")}</div></td>
+          <td class="text-center whitespace-nowrap">${pmidBadge}</td>
+          <td class="text-center"><div class="flex flex-wrap justify-center gap-1">${linkParts.join("")}</div></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function exportIhgCsv() {
+      const list = getFilteredIhgSites();
+      const headers = ["STT","Nhom","Thuong hieu","Khu vuc","Ten khach san","URL","Booking Engine","GTM tren Web","GA4 trong HTML","IHG Adobe Launch","PMID 99502222","qIta/icdv/_PMID","cm_mmc","Link /redirect?","Link select-roomrate","Hotel Code","Vendor"];
+      const c = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [headers.map(c).join(",")];
+      list.forEach(s => lines.push([s.i, s.g ? "HOP-IHG" : "Global-IHG", s.b, s.r, s.n, s.u, s.be, s.gtm.join(" | "), s.ga4.join(" | "), s.ad ? "Yes" : "No", s.p99 ? "Yes" : "No", s.qp ? "Yes" : "No", s.cm ? "Yes" : "No", s.rd ? "Yes" : "No", s.sr ? "Yes" : "No", s.hc, s.v.join(" | ")].map(c).join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `khao_sat_IHG_${list.length}_websites.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function initIhgTab() {
+      if (ihgState.inited) return;
+      ihgState.inited = true;
+
+      // Populate 15 local IHG project audit table
+      document.getElementById("ihgLocalBody").innerHTML = IHG_LOCAL.map(p => {
+        const isHop = p.c.startsWith("HOP");
+        return `<tr>
+          <td class="min-w-[180px]">
+            ${isHop ? `<button type="button" data-ihg-open="${esc(p.c)}" class="text-left font-semibold text-[var(--link)] hover:underline border-0 bg-transparent p-0 cursor-pointer">${esc(p.c)} · ${esc(p.n)}</button>` : `<span class="font-semibold text-[var(--foreground)]">${esc(p.c)} · ${esc(p.n)}</span>`}
+            <div class="text-[11px] text-[var(--muted-foreground)]">${esc(p.d)}</div>
+          </td>
+          <td class="font-mono font-semibold whitespace-nowrap">${esc(p.hc)}</td>
+          <td class="font-mono whitespace-nowrap">${esc(p.pmid)}</td>
+          <td class="font-mono text-[11px]">${esc(p.ga4)}</td>
+          <td class="text-[11px]"><div class="font-mono">${esc(p.gtm)}</div><div class="text-[var(--muted-foreground)]">${esc(p.fl)}</div></td>
+          <td class="min-w-[240px]"><span class="inline-block px-1.5 py-0 rounded border tint-error text-[11px] font-medium mb-1">${esc(p.st)}</span><div>${esc(p.note)}</div></td>
+        </tr>`;
+      }).join("");
+
+      // Populate 13-brand breakdown
+      const byBrand = {};
+      IHG_SITES.forEach(s => {
+        const b = byBrand[s.b] = byBrand[s.b] || { n: 0, ihg: 0, own: 0, gtm: 0, ad: 0, p99: 0 };
+        b.n++;
+        if (s.bc === "ihg" || s.bc === "redir" || s.bc === "hybrid") b.ihg++;
+        if (s.bc === "own") b.own++;
+        if (s.gtm.length) b.gtm++;
+        if (s.ad) b.ad++;
+        if (s.p99) b.p99++;
+      });
+      document.getElementById("ihgBrandBody").innerHTML = Object.entries(byBrand).sort((a, b) => b[1].n - a[1].n).map(([name, d]) => `<tr>
+        <td class="font-medium">${esc(name)}</td>
+        <td class="text-right tabular-nums font-semibold">${d.n}</td>
+        <td class="text-right tabular-nums">${d.ihg}</td>
+        <td class="text-right tabular-nums">${d.own ? `<span class="px-1.5 py-0 rounded border tint-success font-semibold">${d.own}</span>` : "0"}</td>
+        <td class="text-right tabular-nums">${d.gtm}</td>
+        <td class="text-right tabular-nums">${d.ad ? `<span class="px-1.5 py-0 rounded border tint-chart1 font-semibold">${d.ad}</span>` : "0"}</td>
+        <td class="text-right tabular-nums">${d.p99}</td>
+      </tr>`).join("");
+
+      // Populate brand & region dropdowns
+      const selB = document.getElementById("ihgSelBrand");
+      Object.entries(byBrand).sort((a, b) => b[1].n - a[1].n).forEach(([b, d]) => {
+        const o = document.createElement("option"); o.value = b; o.textContent = `${b} (${d.n})`; selB.appendChild(o);
+      });
+      const byReg = {};
+      IHG_SITES.forEach(s => { byReg[s.r] = (byReg[s.r] || 0) + 1; });
+      const selR = document.getElementById("ihgSelRegion");
+      Object.entries(byReg).sort((a, b) => b[1] - a[1]).forEach(([r, c]) => {
+        const o = document.createElement("option"); o.value = r; o.textContent = `${r} (${c})`; selR.appendChild(o);
+      });
+
+      // Populate monthly email generator (14 HOP IHG projects)
+      const hopIhg = IHG_LOCAL.filter(p => p.c.startsWith("HOP"));
+      const selMail = document.getElementById("selIhgEmailHotel");
+      hopIhg.forEach((p, idx) => {
+        const o = document.createElement("option"); o.value = String(idx); o.textContent = `${p.c} — ${p.n} (${p.hc})`; selMail.appendChild(o);
+      });
+      const renderEmail = () => {
+        const p = hopIhg[Number(selMail.value) || 0];
+        document.getElementById("ihgEmailPreview").textContent = ihgEmailText(p);
+      };
+      selMail.addEventListener("change", renderEmail);
+      renderEmail();
+      document.getElementById("btnCopyIhgEmail").addEventListener("click", (e) => {
+        copyTextWithFeedback(document.getElementById("ihgEmailPreview").textContent, e.currentTarget);
+      });
+
+      // Copy buttons, jump links, open project detail
+      document.getElementById("viewIhg").addEventListener("click", (e) => {
+        const cp = e.target.closest("[data-copy-text]");
+        if (cp) { copyTextWithFeedback(cp.dataset.copyText, cp); return; }
+        const jump = e.target.closest("[data-ihg-jump]");
+        if (jump) { e.preventDefault(); const el = document.getElementById(jump.dataset.ihgJump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        const openBtn = e.target.closest("[data-ihg-open]");
+        if (openBtn) {
+          document.getElementById("btnReset").click();
+          setView("main", true);
+          state.selectedCode = openBtn.dataset.ihgOpen;
+          if (window.innerWidth < 1024) { state.mobileDetailOpen = true; updateMobilePaneVisibility(); }
+          renderTable(getFiltered());
+          document.getElementById("detailPane").scrollTop = 0;
+          document.getElementById("detailPane").scrollIntoView({ block: "start" });
+        }
+      });
+
+      // Filter bindings
+      document.getElementById("ihgSearch").addEventListener("input", e => { ihgState.q = e.target.value; renderIhgSurveyTable(); });
+      document.getElementById("ihgSelBrand").addEventListener("change", e => { ihgState.brand = e.target.value; renderIhgSurveyTable(); });
+      document.getElementById("ihgSelRegion").addEventListener("change", e => { ihgState.region = e.target.value; renderIhgSurveyTable(); });
+      document.getElementById("ihgSelFeat").addEventListener("change", e => { ihgState.feat = e.target.value; renderIhgSurveyTable(); });
+      document.getElementById("btnIhgReset").addEventListener("click", () => {
+        ihgState.q = ""; ihgState.brand = "ALL"; ihgState.region = "ALL"; ihgState.feat = "ALL";
+        document.getElementById("ihgSearch").value = "";
+        document.getElementById("ihgSelBrand").value = "ALL";
+        document.getElementById("ihgSelRegion").value = "ALL";
+        document.getElementById("ihgSelFeat").value = "ALL";
+        renderIhgSurveyTable();
+      });
+      document.getElementById("btnIhgCsv").addEventListener("click", exportIhgCsv);
+
+      renderIhgSurveyTable();
+    }
+
+    const fromHash = () => {
+      const h = location.hash;
+      if (h === "#ihg" || h.startsWith("#ihg-")) return "ihg";
+      if (!h.startsWith("#uu-tien")) return "main";
+      let p = ""; try { p = decodeURIComponent(h.slice(9)); } catch (e) { p = ""; }
+      plan.pic = DATA.some(d => d.z && d.p === p) ? p : "ALL";
+      return "plan";
+    };
+    const initView = fromHash();
+    if (initView !== "main") setView(initView);
+    addEventListener("hashchange", () => setView(fromHash()));
   </script>
 </body>
 </html>
